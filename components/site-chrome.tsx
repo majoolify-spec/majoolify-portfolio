@@ -4,6 +4,7 @@ import type { HomeContent, SiteSettings } from "../lib/schemas";
 import { alternateLocale, type Locale } from "../lib/locale";
 import { shouldShowAdminDashboardLink } from "../lib/admin-environment";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
+import { BrandMark } from "./brand-mark";
 
 type PublicHeaderProps = {
   locale: Locale;
@@ -49,10 +50,7 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
             href={base}
             className="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
           >
-            <span className="on-ink relative inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--foreground)] text-base font-bold">
-              M
-              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden />
-            </span>
+            <BrandMark className="h-11 w-11 shrink-0" />
             <div className="leading-tight">
               <p className="text-base font-bold tracking-[-0.02em] text-[var(--foreground)]">Majoolify</p>
               <p className="text-xs text-[var(--muted)]">
