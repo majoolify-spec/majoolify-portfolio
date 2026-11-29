@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import type { Locale } from "./locale";
 import type { SiteSettings } from "./schemas";
-import {
-  getLocalizedPageLanguageAlternates,
-  getLocalizedPageUrl,
-  toAbsoluteUrl,
-} from "./seo";
+import { getLocalizedPageLanguageAlternates, getLocalizedPageUrl, getOgLocale } from "./seo";
+import { ogImageEntries } from "./site-metadata";
 
 export const publicPageSegments = ["work", "services", "contact", "about", "privacy"] as const;
 
@@ -19,13 +16,13 @@ const pageCopy: Record<
     en: {
       title: "Work",
       description:
-        "Selected Majoolify case studies across Next.js delivery, frontend systems, AI prompt workflows, and redacted client work.",
+        "Case studies by Majoolify: Wishfora, PromptVar and ViewportKit, three products designed, built and launched in 2026, plus concepts and prototypes.",
       priority: 0.9,
     },
     fr: {
       title: "Réalisations",
       description:
-        "Études de cas Majoolify autour de Next.js, systèmes frontend, workflows de prompts IA et livraisons client anonymisées.",
+        "Études de cas Majoolify : Wishfora, PromptVar et ViewportKit, trois produits conçus, développés et lancés en 2026, ainsi que des concepts et prototypes.",
       priority: 0.85,
     },
   },
@@ -33,13 +30,13 @@ const pageCopy: Record<
     en: {
       title: "Services",
       description:
-        "Majoolify services for Next.js product engineering, frontend systems, design execution, and AI prompt workflow delivery.",
+        "Hire Majoolify to design and build web apps, Chrome extensions, Expo mobile apps and AI features, from the Figma file to launch.",
       priority: 0.85,
     },
     fr: {
       title: "Services",
       description:
-        "Services Majoolify pour l’ingénierie produit Next.js, les systèmes frontend, l’exécution design et les workflows IA.",
+        "Confiez à Majoolify la conception et le développement d’applications web, d’extensions Chrome, d’apps mobiles Expo et de fonctions IA, de Figma au lancement.",
       priority: 0.8,
     },
   },
@@ -47,13 +44,13 @@ const pageCopy: Record<
     en: {
       title: "Contact",
       description:
-        "Contact Majoolify for frontend product builds, Next.js implementation, AI workflow systems, and software delivery inquiries.",
+        "Send Majoolify a short project brief for a web app, Chrome extension or mobile app. Ahmed Majoul replies within 24 hours.",
       priority: 0.8,
     },
     fr: {
       title: "Contact",
       description:
-        "Contacter Majoolify pour des builds frontend, implémentations Next.js, systèmes IA et demandes de livraison logicielle.",
+        "Envoyez à Majoolify un brief court pour une application web, une extension Chrome ou une app mobile. Ahmed Majoul répond sous 24 heures.",
       priority: 0.75,
     },
   },
@@ -61,27 +58,25 @@ const pageCopy: Record<
     en: {
       title: "About",
       description:
-        "About Majoolify, Ahmed Majoul’s Tunisia-based software development studio for frontend products and AI workflow execution.",
+        "Ahmed Majoul is a product designer and engineer in Tunis. Majoolify is his studio for web apps, Chrome extensions and mobile apps.",
       priority: 0.75,
     },
     fr: {
       title: "À propos",
       description:
-        "À propos de Majoolify, le studio logiciel d’Ahmed Majoul basé en Tunisie pour les produits frontend et workflows IA.",
+        "Ahmed Majoul est designer produit et ingénieur à Tunis. Majoolify est son studio pour les applications web, extensions Chrome et apps mobiles.",
       priority: 0.7,
     },
   },
   privacy: {
     en: {
       title: "Privacy",
-      description:
-        "Majoolify privacy notice for contact form inquiries and project communication.",
-      priority: 0.35,
+      description: "How Majoolify handles the information you send through the contact form.",
+      priority: 0.3,
     },
     fr: {
       title: "Confidentialité",
-      description:
-        "Notice de confidentialité Majoolify pour les demandes envoyées via le formulaire de contact.",
+      description: "Comment Majoolify traite les informations envoyées via le formulaire de contact.",
       priority: 0.3,
     },
   },
@@ -98,7 +93,7 @@ export function buildPublicPageMetadata(
 ): Metadata {
   const copy = getPublicPageCopy(segment, locale);
   const canonicalUrl = getLocalizedPageUrl(site.seo.siteUrl, locale, segment);
-  const ogImage = toAbsoluteUrl(site.seo.siteUrl, site.seo.defaultOgImage);
+  const images = ogImageEntries(site, locale, `${site.brand.name}: ${copy.title}`);
 
   return {
     title: copy.title,
@@ -108,21 +103,18 @@ export function buildPublicPageMetadata(
       languages: getLocalizedPageLanguageAlternates(site.seo.siteUrl, segment),
     },
     openGraph: {
-      title: copy.title,
+      type: "website",
+      title: `${copy.title} | ${site.brand.name}`,
       description: copy.description,
       url: canonicalUrl,
-      images: [
-        {
-          url: ogImage,
-          alt: `${site.brand.name} ${copy.title}`,
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
-      title: copy.title,
+      title: `${copy.title} | ${site.brand.name}`,
       description: copy.description,
-      images: [ogImage],
+      images: images.twitter,
     },
   };
 }

@@ -25,20 +25,13 @@
   ],
   "previewMedia": [
     {
-      "src": "/uploads/portfolio/video-task-automation.png",
-      "alt": "Video task automation preview",
-      "width": 1440,
-      "height": 1447
-    }
-  ],
-  "gallery": [
-    {
       "src": "/uploads/portfolio/taskclip-review.webp",
-      "alt": "TaskClip extension reviewing tasks extracted from a recording",
+      "alt": "TaskClip extension with a finished recording and its transcript",
       "width": 390,
       "height": 600
     }
   ],
+  "gallery": [],
   "title": {
     "en": "TaskClip",
     "fr": "TaskClip"

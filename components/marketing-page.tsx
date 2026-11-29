@@ -7,7 +7,7 @@ import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
 import { localizeCopy, localizeText, type Locale } from "../lib/locale";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
-import { getCaseStudyUrl } from "../lib/seo";
+import { buildSiteJsonLd, serializeJsonLd } from "../lib/site-metadata";
 import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
 import { BUTTON_ACCENT, BUTTON_PRIMARY, BUTTON_SECONDARY, PANEL_SPACIOUS } from "../lib/ui-classes";
 
@@ -29,36 +29,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
   const { shipped, other } = splitCaseStudies(caseStudies);
   const t = (en: string, fr: string) => (locale === "en" ? en : fr);
 
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.brand.name,
-    legalName: site.brand.legalName,
-    url: site.seo.siteUrl,
-    founder: { "@type": "Person", name: site.brand.founder },
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: site.brand.country,
-      addressLocality: site.brand.location,
-    },
-    sameAs: site.socials.filter((social) => social.href.startsWith("http")).map((social) => social.href),
-    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: site.contact.email }],
-  };
-  const workJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: caseStudies.slice(0, 6).map((study, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: localizeCopy(study.title, locale),
-        description: localizeCopy(study.summary, locale),
-        url: getCaseStudyUrl(site.seo.siteUrl, locale, study.slug),
-        creator: { "@type": "Person", name: site.brand.founder },
-      },
-    })),
-  };
+  const siteJsonLd = buildSiteJsonLd(site, locale, shipped);
 
   // Put the final word of the headline in the accent colour.
   const titleWords = home.hero.title.trim().split(" ");
@@ -72,11 +43,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
       </a>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(workJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
       />
       <InteractiveLayer />
       <PublicHeader locale={locale} home={home} />

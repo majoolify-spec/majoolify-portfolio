@@ -9,6 +9,7 @@ test("@smoke renders the English homepage", async ({ page }) => {
 
 test("@smoke renders the French homepage", async ({ page }) => {
   await page.goto("/fr");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 
   await expect(page.getByRole("heading", { name: /Je conçois, développe et lance/i })).toBeVisible();
 });
@@ -56,4 +57,19 @@ test("@smoke supports a mocked admin publish flow", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Majoolify backoffice/i })).toBeVisible();
   await page.getByRole("button", { name: /Publish site config/i }).click();
   await expect(page.getByText(/site saved/i)).toBeVisible();
+});
+
+test("@smoke redirects the root and serves icons and the manifest", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  for (const path of ["/favicon.ico", "/icon.svg", "/apple-icon.png", "/manifest.webmanifest", "/og/home-en.jpg"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});
+
+test("@smoke returns 404 for unknown pages", async ({ request }) => {
+  expect((await request.get("/en/work/does-not-exist")).status()).toBe(404);
+  expect((await request.get("/en/old/nested/page")).status()).toBe(404);
 });

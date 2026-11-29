@@ -49,6 +49,7 @@ export function getCaseStudyLanguageAlternates(siteUrl: string, slug: string) {
   return {
     en: getCaseStudyUrl(siteUrl, "en", slug),
     fr: getCaseStudyUrl(siteUrl, "fr", slug),
+    "x-default": getCaseStudyUrl(siteUrl, "en", slug),
   };
 }
 

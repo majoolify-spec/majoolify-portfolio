@@ -13,7 +13,7 @@ Agency-first portfolio for **Majoolify** (Ahmed Majoul), built with Next.js App 
 
 ## Routes
 
-- `/` redirects to `/en`
+- `/` redirects to `/en` (set in `next.config.ts`; each locale has its own root layout so `<html lang>` is correct)
 - `/en` and `/fr` localized homepage
 - `/[locale]/work/[slug]` case-study detail page
 - `/admin` backoffice
@@ -29,6 +29,16 @@ Agency-first portfolio for **Majoolify** (Ahmed Majoul), built with Next.js App 
 - `content/case-studies/<slug>/en.mdx`
 - `content/case-studies/<slug>/fr.mdx`
 - `public/uploads/portfolio/*`
+
+## Icons and share images
+
+Favicons, app icons and the 1200x630 Open Graph images in `public/og/` are generated from the brand colours, the hero copy and each case study:
+
+```bash
+python scripts/generate-brand-assets.py
+```
+
+Re-run it after changing a case study title, summary or preview image, then commit the regenerated files (including `lib/og-images.generated.ts`). Requires Python with Pillow.
 
 ## Local setup
 

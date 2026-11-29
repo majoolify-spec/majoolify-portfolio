@@ -4,18 +4,19 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import {
   getCaseStudyDetail,
+  getCaseStudyMeta,
   getVisibleCaseStudySlugs,
   getSiteSettings,
   resolveLocale,
 } from "../../../../lib/content";
-import { alternateLocale, localizeText, locales } from "../../../../lib/locale";
+import { alternateLocale, isLocale, localizeText, locales } from "../../../../lib/locale";
 import {
   getCaseStudyLanguageAlternates,
   getCaseStudyPath,
   getCaseStudyUrl,
   getOgLocale,
-  toAbsoluteUrl,
 } from "../../../../lib/seo";
+import { buildCaseStudyJsonLd, ogImageEntries, serializeJsonLd } from "../../../../lib/site-metadata";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../../../../lib/ui-classes";
 import { hostnameOf } from "../../../../lib/case-study-order";
 import { shouldShowAdminDashboardLink } from "../../../../lib/admin-environment";
@@ -33,42 +34,48 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const resolvedLocale = resolveLocale(locale);
-  const [detail, site] = await Promise.all([
-    getCaseStudyDetail(slug, resolvedLocale),
+  if (!isLocale(locale)) {
+    // The page renders the 404; throwing here would bypass app/[locale]/not-found.tsx.
+    return {};
+  }
+  const resolvedLocale = locale;
+  const [meta, site] = await Promise.all([
+    getCaseStudyMeta(slug).catch(() => null),
     getSiteSettings(),
   ]);
+  if (!meta || meta.status === "draft") {
+    return {};
+  }
 
   const canonicalUrl = getCaseStudyUrl(site.seo.siteUrl, resolvedLocale, slug);
-  const preview = detail.meta.previewMedia[0];
-  const previewImage = toAbsoluteUrl(site.seo.siteUrl, preview.src);
+  const title = meta.title[resolvedLocale];
+  const description = meta.summary[resolvedLocale];
+  const pageTitle = `${title}: ${resolvedLocale === "en" ? "case study" : "étude de cas"}`;
+  const images = ogImageEntries(site, resolvedLocale, pageTitle, slug);
 
   return {
-    title: detail.meta.title[resolvedLocale],
-    description: detail.meta.summary[resolvedLocale],
+    title: pageTitle,
+    description,
     alternates: {
       canonical: canonicalUrl,
       languages: getCaseStudyLanguageAlternates(site.seo.siteUrl, slug),
     },
+    keywords: [title, ...meta.stack, site.brand.name, site.brand.founder],
     openGraph: {
       type: "article",
-      title: detail.meta.title[resolvedLocale],
-      description: detail.meta.summary[resolvedLocale],
+      title: pageTitle,
+      description,
       url: canonicalUrl,
       locale: getOgLocale(resolvedLocale),
       alternateLocale: [getOgLocale(alternateLocale(resolvedLocale))],
-      images: [
-        {
-          url: previewImage,
-          alt: preview.alt,
-        },
-      ],
+      authors: [site.brand.founder],
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
-      title: detail.meta.title[resolvedLocale],
-      description: detail.meta.summary[resolvedLocale],
-      images: [previewImage],
+      title: pageTitle,
+      description,
+      images: images.twitter,
     },
   };
 }
@@ -88,34 +95,13 @@ export default async function CaseStudyPage({
   const preview = meta.previewMedia[0];
   const en = resolvedLocale === "en";
   const isRedacted = meta.privacy === "redacted";
-  const canonicalUrl = getCaseStudyUrl(site.seo.siteUrl, resolvedLocale, slug);
-  const caseStudyJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: meta.title[resolvedLocale],
-    description: meta.summary[resolvedLocale],
-    inLanguage: resolvedLocale,
-    creator: {
-      "@type": "Person",
-      name: site.brand.founder,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: site.brand.legalName,
-      url: site.seo.siteUrl,
-    },
-    url: canonicalUrl,
-    datePublished: `${meta.year}-01-01`,
-    dateModified: `${meta.year}-12-31`,
-    keywords: meta.stack.join(", "),
-    image: meta.previewMedia.map((asset) => toAbsoluteUrl(site.seo.siteUrl, asset.src)),
-  };
+  const caseStudyJsonLd = buildCaseStudyJsonLd(site, resolvedLocale, meta);
 
   return (
     <main className="min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(caseStudyJsonLd) }}
       />
       <header className="border-b border-black/5 bg-[rgba(243,241,236,0.86)] backdrop-blur-md">
         <div className="shell flex flex-wrap items-center justify-between gap-3 py-4">

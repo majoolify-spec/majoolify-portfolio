@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AboutPage } from "../../../components/standalone-pages";
 import { getHomeContent, getSiteSettings, resolveLocale } from "../../../lib/content";
-import { locales } from "../../../lib/locale";
+import { isLocale, locales } from "../../../lib/locale";
 import { buildPublicPageMetadata } from "../../../lib/public-page-metadata";
 
 export async function generateStaticParams() {
@@ -14,7 +14,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const resolvedLocale = resolveLocale(locale);
+  if (!isLocale(locale)) {
+    // The page renders the 404; throwing here would bypass app/[locale]/not-found.tsx.
+    return {};
+  }
+  const resolvedLocale = locale;
   const site = await getSiteSettings();
   return buildPublicPageMetadata(site, resolvedLocale, "about");
 }

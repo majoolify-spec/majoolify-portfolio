@@ -15,8 +15,11 @@ import {
 
 const CONTENT_ROOT = join(process.cwd(), "content");
 const IS_DEV = process.env.NODE_ENV !== "production";
-// Bump when the content schema changes so cached entries from older builds are never reused.
-const CACHE_VERSION = "2026-11-redesign";
+// Content ships with the code, so each deployment gets its own cache keys: the persisted data cache
+// must never serve content from an older build. Admin publishes still revalidate by tag within a deployment.
+// Locally there is no deployment id, so every server start uses fresh keys.
+const CACHE_VERSION =
+  process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? `local-${Date.now()}`;
 
 const mdxComponents: MDXComponents = {
   a: (props) => (

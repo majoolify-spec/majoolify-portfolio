@@ -144,16 +144,21 @@
     "siteUrl": "https://majoolify.com",
     "defaultTitle": "Majoolify | Product studio for web apps, Chrome extensions and mobile apps",
     "defaultDescription": "Majoolify is Ahmed Majoul's independent product studio in Tunis. It designs, builds and ships web apps, Chrome extensions and mobile apps, including Wishfora, PromptVar and ViewportKit.",
-    "defaultOgImage": "/uploads/portfolio/default-preview.svg",
+    "defaultOgImage": "/og/home-en.jpg",
     "keywords": [
       "Ahmed Majoul",
       "Majoolify",
       "product studio",
+      "freelance product designer",
       "Next.js developer",
       "Chrome extension developer",
-      "Expo mobile apps",
-      "freelance product designer",
-      "software studio Tunisia"
+      "Expo mobile app developer",
+      "Supabase developer",
+      "web app development Tunisia",
+      "développeur freelance Tunis",
+      "Wishfora",
+      "PromptVar",
+      "ViewportKit"
     ]
   },
   "admin": {

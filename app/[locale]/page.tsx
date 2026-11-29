@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { getHomeContent, getSiteSettings, getVisibleCaseStudies, resolveLocale } from "../../lib/content";
-import { locales } from "../../lib/locale";
-import {
-  getHomeLanguageAlternates,
-  getLocaleHomeUrl,
-  getOgLocale,
-  toAbsoluteUrl,
-} from "../../lib/seo";
+import { isLocale, locales } from "../../lib/locale";
+import { getHomeLanguageAlternates, getLocaleHomeUrl, getOgLocale } from "../../lib/seo";
+import { ogImageEntries } from "../../lib/site-metadata";
 import { MarketingPage } from "../../components/marketing-page";
 
 export async function generateStaticParams() {
@@ -19,16 +15,21 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const resolvedLocale = resolveLocale(locale);
+  if (!isLocale(locale)) {
+    // The page renders the 404; throwing here would bypass app/[locale]/not-found.tsx.
+    return {};
+  }
+  const resolvedLocale = locale;
   const [home, site] = await Promise.all([
     getHomeContent(resolvedLocale),
     getSiteSettings(),
   ]);
   const canonicalUrl = getLocaleHomeUrl(site.seo.siteUrl, resolvedLocale);
-  const ogImage = toAbsoluteUrl(site.seo.siteUrl, site.seo.defaultOgImage);
+  const images = ogImageEntries(site, resolvedLocale, `${site.brand.name}: ${site.brand.taglines[resolvedLocale]}`);
 
   return {
-    title: home.seo.title,
+    // The home title already names the studio, so skip the "| Majoolify" template.
+    title: { absolute: home.seo.title },
     description: home.seo.description,
     alternates: {
       canonical: canonicalUrl,
@@ -36,23 +37,19 @@ export async function generateMetadata({
     },
     keywords: site.seo.keywords,
     openGraph: {
+      type: "website",
       title: home.seo.title,
       description: home.seo.description,
       url: canonicalUrl,
       locale: getOgLocale(resolvedLocale),
       alternateLocale: [getOgLocale(resolvedLocale === "en" ? "fr" : "en")],
-      images: [
-        {
-          url: ogImage,
-          alt: `${site.brand.name} showcase`,
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: home.seo.title,
       description: home.seo.description,
-      images: [ogImage],
+      images: images.twitter,
     },
   };
 }

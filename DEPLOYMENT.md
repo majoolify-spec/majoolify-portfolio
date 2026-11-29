@@ -4,7 +4,7 @@
 
 Create a GitHub OAuth app and configure:
 
-- Homepage URL: your production domain (example: `https://majoolify.dev`)
+- Homepage URL: your production domain (example: `https://majoolify.com`)
 - Authorization callback URL: `https://<your-domain>/api/auth/callback/github`
 
 Copy values:

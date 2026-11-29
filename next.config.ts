@@ -21,11 +21,15 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
-    return Object.entries(retiredCaseStudies).map(([from, to]) => ({
-      source: `/:locale(en|fr)/work/${from}`,
-      destination: `/:locale/work/${to}`,
-      permanent: true,
-    }));
+    return [
+      // There is no root page: each locale has its own root layout with the right <html lang>.
+      { source: "/", destination: "/en", permanent: false },
+      ...Object.entries(retiredCaseStudies).map(([from, to]) => ({
+        source: `/:locale(en|fr)/work/${from}`,
+        destination: `/:locale/work/${to}`,
+        permanent: true,
+      })),
+    ];
   },
 };
 
