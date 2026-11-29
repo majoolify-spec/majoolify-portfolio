@@ -27,5 +27,8 @@ jobs:
       - name: Run verify
         run: npm run verify
 
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
       - name: Run smoke tests
         run: npm run e2e:smoke
