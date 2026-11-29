@@ -1,0 +1,109 @@
+{
+  "slug": "viewportkit",
+  "status": "live",
+  "privacy": "public",
+  "featured": true,
+  "order": 3,
+  "year": 2026,
+  "clientLabel": {
+    "en": "Own product · web + Chrome extension",
+    "fr": "Produit maison · web + extension Chrome"
+  },
+  "role": {
+    "en": "Product design, full-stack and extension engineering",
+    "fr": "Design produit, développement full-stack et extension"
+  },
+  "icon": "/uploads/portfolio/viewportkit-icon.png",
+  "services": [
+    "Web apps, end to end",
+    "Chrome extensions"
+  ],
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Chrome MV3",
+    "Supabase",
+    "Browserless",
+    "Playwright"
+  ],
+  "previewMedia": [
+    {
+      "src": "/uploads/portfolio/viewportkit-compare.webp",
+      "alt": "ViewportKit comparing two captures of a page with a difference overlay",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/uploads/portfolio/viewportkit-viewports.webp",
+      "alt": "ViewportKit popup with device widths and light and dark themes selected",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "src": "/uploads/portfolio/viewportkit-viewer.webp",
+      "alt": "ViewportKit viewer showing full-page screenshots",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "title": {
+    "en": "ViewportKit",
+    "fr": "ViewportKit"
+  },
+  "summary": {
+    "en": "Full-page screenshots at several device widths, in light and dark mode, from one click. Compare captures over time to spot layout changes before your users do.",
+    "fr": "Des captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en un clic. Comparez les captures dans le temps pour repérer les changements de mise en page avant vos utilisateurs."
+  },
+  "outcomes": [
+    {
+      "label": {
+        "en": "Demo capture",
+        "fr": "Capture de démo"
+      },
+      "value": {
+        "en": "6 shots in ~56 s",
+        "fr": "6 captures en ~56 s"
+      }
+    },
+    {
+      "label": {
+        "en": "Automated tests",
+        "fr": "Tests automatisés"
+      },
+      "value": "781"
+    },
+    {
+      "label": {
+        "en": "Platforms",
+        "fr": "Plateformes"
+      },
+      "value": {
+        "en": "Web + Chrome",
+        "fr": "Web + Chrome"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "en": "Full-page captures at several device widths, in light and dark mode, in one run.",
+      "fr": "Captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en une seule fois."
+    },
+    {
+      "en": "Compare the previous and latest capture side by side with a difference overlay.",
+      "fr": "Comparaison côte à côte de la capture précédente et de la dernière, avec un calque de différences."
+    },
+    {
+      "en": "Chrome extension that captures the current tab and saves it to your account.",
+      "fr": "Extension Chrome qui capture l’onglet actif et l’enregistre dans votre compte."
+    },
+    {
+      "en": "Recurring captures, Smart Cut cropping, exports and an MCP integration for AI agents.",
+      "fr": "Captures récurrentes, recadrage Smart Cut, exports et intégration MCP pour les agents IA."
+    }
+  ],
+  "publicLinks": {
+    "liveUrl": "https://www.viewportkit.com"
+  }
+}

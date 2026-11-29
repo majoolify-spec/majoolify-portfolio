@@ -13,3 +13,7 @@ export function alternateLocale(locale: Locale): Locale {
 export function localizeCopy<T>(value: Record<Locale, T>, locale: Locale): T {
   return value[locale];
 }
+
+export function localizeText(value: string | Record<Locale, string>, locale: Locale): string {
+  return typeof value === "string" ? value : value[locale];
+}

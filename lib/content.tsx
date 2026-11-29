@@ -15,6 +15,8 @@ import {
 
 const CONTENT_ROOT = join(process.cwd(), "content");
 const IS_DEV = process.env.NODE_ENV !== "production";
+// Bump when the content schema changes so cached entries from older builds are never reused.
+const CACHE_VERSION = "2026-11-redesign";
 
 const mdxComponents: MDXComponents = {
   a: (props) => (
@@ -38,7 +40,7 @@ async function readJson<T>(filePath: string, parser: { parse: (value: unknown) =
 
 const getSiteSettingsCached = unstable_cache(
   async () => readJson(join(CONTENT_ROOT, "site.json"), siteSettingsSchema),
-  ["site-settings"],
+  ["site-settings", CACHE_VERSION],
   { tags: ["site"] },
 );
 
@@ -64,7 +66,7 @@ export async function getHomeContent(locale: Locale) {
         join(CONTENT_ROOT, "locales", locale, "home.json"),
         homeContentSchema,
       ),
-    [`home-${locale}`],
+    [`home-${locale}`, CACHE_VERSION],
     {
       tags: ["site", `home:${locale}`],
     },
@@ -95,7 +97,7 @@ export async function getCaseStudyMeta(slug: string) {
         join(CONTENT_ROOT, "case-studies", slug, "meta.json"),
         caseStudyMetaSchema,
       ),
-    [`case-study-meta-${slug}`],
+    [`case-study-meta-${slug}`, CACHE_VERSION],
     {
       tags: ["site", "case-study:index", `case-study:${slug}:en`, `case-study:${slug}:fr`],
     },
@@ -112,7 +114,7 @@ export async function getCaseStudyBodySource(slug: string, locale: Locale) {
   const cached = unstable_cache(
     async () =>
       readFile(join(CONTENT_ROOT, "case-studies", slug, `${locale}.mdx`), "utf8"),
-    [`case-study-body-${slug}-${locale}`],
+    [`case-study-body-${slug}-${locale}`, CACHE_VERSION],
     {
       tags: ["site", `case-study:${slug}:${locale}`],
     },

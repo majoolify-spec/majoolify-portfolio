@@ -1,0 +1,23 @@
+## Le produit
+
+La plupart des invitations numériques ressemblent à un formulaire web. Wishfora leur redonne la sensation du courrier. L’invité reçoit un lien, voit une enveloppe scellée, brise le sceau de cire et l’invitation s’ouvre. Il peut répondre directement dans le navigateur, sans créer de compte.
+
+Le produit couvre les anniversaires, mariages, baby showers et fêtes de fin d’année, ainsi que des cartes de vœux avec diaporama photo et petits jeux. Après l’événement, les hôtes peuvent rassembler les photos dans un album.
+
+## Ce que j’ai construit
+
+- **Tout le design produit**, de l’animation d’enveloppe et du choix de papeterie jusqu’au parcours de réponse et au tableau de bord de l’hôte.
+- **Une application web Next.js 16** sur l’App Router avec React 19, appuyée sur des edge functions Supabase.
+- **Une application Android avec Expo**, qui partage la logique métier, les traductions et le thème avec l’application web grâce à des packages communs.
+- **Une localisation en 42 langues.** Plus d’un millier de pages publiques sont vérifiées par un test de contrat automatisé avant chaque mise en production.
+- **Le lancement** : fiche Google Play, visuels store, vidéo de démo, analytics sans cookies et outils de signalement de contenu.
+
+## Les décisions importantes
+
+- **Pas de compte pour les invités.** Chaque étape en plus fait perdre des invités, donc la réponse se fait dans le navigateur en quelques gestes.
+- **Une seule base pour les règles.** Le web et le mobile lisent les mêmes packages partagés : une correction de la logique d’invitation part sur les deux.
+- **Un ton chaleureux et simple.** Les textes évitent les superlatifs, ce qui garde aussi la fiche store conforme aux règles de Google Play.
+
+## Où en est le projet
+
+L’application web est en ligne sur [wishfora.com](https://www.wishfora.com). L’application Android est en test fermé sur Google Play, et une campagne pour les fêtes est en cours.

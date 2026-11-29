@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Majoolify | Software developer, frontend engineer, and AI prompt execution",
-    "description": "Agency-first portfolio for Majoolify, Ahmed Majoul's Tunisia-based software development studio focused on Next.js, frontend systems, and AI prompt workflows."
+    "title": "Majoolify | Design, build and ship web apps, Chrome extensions and mobile apps",
+    "description": "Ahmed Majoul's product studio in Tunis. Web apps, Chrome extensions and Expo mobile apps, from Figma to launch, with three of its own products live."
   },
   "nav": {
     "work": "Work",
@@ -11,93 +11,102 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Majoolify • software development agency",
-    "title": "Beautiful software products, sharp frontend systems, and AI workflows that actually ship.",
-    "intro": "Majoolify is the operating studio of Ahmed Majoul, a frontend-focused software developer and engineer from Tunisia. I build with Next.js, design for clarity, and shape AI prompt systems around real product constraints instead of demo energy.",
+    "eyebrow": "Majoolify · independent product studio · Tunis",
+    "title": "I design, build and ship software products.",
+    "intro": "Web apps, Chrome extensions and mobile apps, from the first Figma frame to launch day. Majoolify is my studio, and in 2026 it shipped three products of its own.",
     "primaryCtaLabel": "Start a project",
-    "secondaryCtaLabel": "See selected work",
+    "secondaryCtaLabel": "See shipped products",
     "stats": [
       {
-        "value": "Next.js",
-        "label": "Primary implementation environment"
+        "value": "3",
+        "label": "products live on their own domains"
       },
       {
-        "value": "EN / FR",
-        "label": "Bilingual product communication"
+        "value": "2",
+        "label": "Chrome extensions built and packaged"
       },
       {
-        "value": "Majoolify",
-        "label": "Registered delivery entity"
+        "value": "42",
+        "label": "languages supported by Wishfora"
+      },
+      {
+        "value": "2,400+",
+        "label": "automated tests in PromptVar and ViewportKit"
       }
     ]
   },
   "credibility": {
-    "eyebrow": "Trust and legal framing",
-    "title": "Independent, registered, execution-first.",
+    "eyebrow": "Why a studio that ships its own products",
+    "title": "I've already made the launch mistakes, on my own products.",
     "items": [
-      "Majoolify is a legal individual software development agency structure operated by Ahmed Majoul from Tunisia.",
-      "The studio works across freelance delivery, product implementation, and agency-style execution for frontend-heavy software.",
-      "Projects can be public, partially redacted, or private by default depending on client sensitivity and launch timing."
+      "Every service on this page is something I've shipped on a live product, not something I learned for your project.",
+      "One person owns design and code, so nothing gets lost between a designer, a developer and a project manager.",
+      "Majoolify is a registered software studio in Tunisia. I work remotely in English or French, with working preview links instead of status reports."
     ]
   },
   "services": {
-    "eyebrow": "What Majoolify does",
-    "title": "Builds for teams that care about the product surface, not just the codebase.",
-    "intro": "The emphasis is on fast execution with a clean visual point of view: editorial landing pages, operational dashboards, content systems, and AI-assisted flows that still feel intentionally designed."
+    "eyebrow": "Services",
+    "title": "What I can build for you.",
+    "intro": "Four kinds of work, each one backed by a product I designed, built and launched myself."
   },
   "work": {
-    "eyebrow": "Selected work",
-    "title": "Case studies with signals, not filler.",
-    "intro": "A mix of public work, product experiments, and redacted delivery where the implementation is real but the client details stay private."
+    "eyebrow": "Shipped in 2026",
+    "title": "Three products, live on their own domains.",
+    "intro": "I designed, built and launched each one myself: the interface, the backend, the extension or mobile app, and the store listings. They're the clearest proof of what I can do for you."
+  },
+  "otherWork": {
+    "eyebrow": "Concepts and earlier work",
+    "title": "Prototypes, concepts and side projects.",
+    "intro": "Smaller or paused projects where I explored an idea in Figma or code before deciding what to ship."
   },
   "process": {
-    "eyebrow": "How work runs",
-    "title": "Shape, systemize, ship.",
-    "intro": "The workflow is designed to reduce drift between vision, interface, and production reality.",
+    "eyebrow": "Process",
+    "title": "From brief to launch in four steps.",
+    "intro": "The same process I use on my own products, so you always see working software, not just updates.",
     "steps": [
       {
-        "title": "1. Frame the product edge",
-        "description": "Clarify who the build is for, what it needs to prove, and which interface decisions actually move the outcome."
+        "title": "Scope and design",
+        "description": "We agree what the first version has to prove. I design it in Figma so you can click through it before any code is written."
       },
       {
-        "title": "2. Build the system, not only the screen",
-        "description": "Translate the concept into route structure, reusable patterns, content model, and implementation constraints."
+        "title": "Build in small slices",
+        "description": "Next.js, Supabase, an extension or an Expo app, delivered in reviewable steps with preview links and tests from day one."
       },
       {
-        "title": "3. Refine until it feels authored",
-        "description": "Polish typography, pacing, motion, and hierarchy so the result feels deliberate rather than template-driven."
+        "title": "Launch",
+        "description": "Domain, analytics, store listings, screenshots and a demo video: everything needed to put the product in front of people."
+      },
+      {
+        "title": "Improve",
+        "description": "Audits, fixes and new features after launch, based on what real users actually do."
       }
     ]
   },
   "expertise": {
-    "eyebrow": "Execution profile",
-    "title": "Frontend-heavy delivery with strong AI product instincts.",
-    "intro": "The strongest fit is where product clarity, UI taste, and technical execution need to exist in the same person or studio.",
+    "eyebrow": "How I work",
+    "title": "Fast with AI, careful with tests.",
+    "intro": "I use AI agents to move quickly, and tests and audits to make sure that speed doesn't break anything.",
     "points": [
-      "Next.js App Router products with structured server-side and content workflows.",
-      "Case-study and landing-page systems that need to look premium without collapsing into generic SaaS polish.",
-      "Prompt architecture for admin surfaces, copilots, and internal workflows that need repeatability, not novelty."
+      "AI coding agents for routine work, with a written plan for which model does what, so I spend my time on design and decisions.",
+      "Multi-agent audits before each launch, covering security, accessibility, performance and copy, with every finding checked by hand.",
+      "Unit tests and Playwright end-to-end checks on every product: more than 2,400 tests across PromptVar and ViewportKit.",
+      "My own MCP server for Supabase data, with allow-listed tables and no free-form SQL, so AI tools can help without risking the database."
     ]
   },
   "story": {
-    "eyebrow": "Founder and studio",
-    "title": "Ahmed Majoul builds as an engineer, refines like a product owner.",
+    "eyebrow": "About Ahmed Majoul",
+    "title": "One person, the whole product.",
     "body": [
-      "I work mainly on frontend-heavy software with Next.js, but the real value is not limited to coding screens. I help shape how the product is presented, how the content is structured, and how the system keeps making sense as it grows.",
-      "Prompt engineering is part of that same discipline. The useful version is not just generating output; it is defining the interfaces, guardrails, and review loops that make AI features operational.",
-      "Majoolify exists as the agency layer around that work: a legal, client-facing vehicle for delivery, communication, and long-term software execution."
+      "I'm Ahmed, based in Tunis. Majoolify is my registered studio. I take a product from a Figma file to a live web app, browser extension or mobile app, and I also handle the work around the code: copy, store listings, screenshots and launch.",
+      "In 2026 I did that three times for my own products. Wishfora, PromptVar and ViewportKit each run on their own domain, two of them come with a Chrome extension, and Wishfora also has an Android app.",
+      "Clients get the same approach: one person who owns both design and code, writes in English or French, and shows progress with working builds."
     ]
   },
-  "testimonials": {
-    "eyebrow": "What collaborators notice",
-    "title": "The common feedback is clarity under pressure.",
-    "intro": "Speed matters, but only if the product still feels composed. That is usually where the strongest client signal comes from."
-  },
   "contact": {
-    "eyebrow": "Inquiry-first",
-    "title": "Need a frontend partner or AI-minded builder who can execute directly?",
-    "intro": "Send the project brief, current constraints, and what needs to be true after launch. If the fit is right, I’ll propose the fastest practical path.",
-    "submitLabel": "Send inquiry",
-    "formSuccess": "Inquiry received. Ahmed will review it and get back to you."
+    "eyebrow": "Start a project",
+    "title": "Have a product to build? Let's talk.",
+    "intro": "Send a short brief: what you're building, where it stands today, and when you'd like to launch. I'll reply within 24 hours with questions or a first plan.",
+    "submitLabel": "Send brief",
+    "formSuccess": "Thanks, your brief is in. I'll reply within 24 hours."
   }
 }

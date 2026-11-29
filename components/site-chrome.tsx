@@ -3,7 +3,7 @@ import { ArrowUpRight, Globe2, ShieldCheck } from "lucide-react";
 import type { HomeContent, SiteSettings } from "../lib/schemas";
 import { alternateLocale, type Locale } from "../lib/locale";
 import { shouldShowAdminDashboardLink } from "../lib/admin-environment";
-import { BUTTON_SECONDARY } from "../lib/ui-classes";
+import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
 
 type PublicHeaderProps = {
   locale: Locale;
@@ -42,21 +42,22 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-black/5 bg-[rgba(247,240,228,0.8)] backdrop-blur-xl">
-      <div className="shell py-4">
+    <header className="sticky top-0 z-30 border-b border-black/5 bg-[rgba(243,241,236,0.86)] backdrop-blur-md">
+      <div className="shell py-3 lg:py-4">
         <div className="flex items-center justify-between gap-4">
           <Link
             href={base}
             className="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
           >
-            <span className="on-ink inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--foreground)] text-sm font-semibold">
+            <span className="on-ink relative inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--foreground)] text-base font-bold">
               M
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden />
             </span>
-            <div>
-              <p className="text-sm font-semibold tracking-[0.16em] text-[var(--muted)]">
-                MAJOOLIFY
+            <div className="leading-tight">
+              <p className="text-base font-bold tracking-[-0.02em] text-[var(--foreground)]">Majoolify</p>
+              <p className="text-xs text-[var(--muted)]">
+                {locale === "en" ? "Product studio · Tunis" : "Studio produit · Tunis"}
               </p>
-              <p className="text-xs text-[var(--muted)]">Engineering studio</p>
             </div>
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-5 text-sm text-[var(--muted)] lg:flex">
@@ -64,13 +65,18 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
               <a
                 key={item.key}
                 href={item.href}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 transition hover:bg-white/60 hover:text-[var(--foreground)]"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-medium transition hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <a href={`${base}#contact`} className={BUTTON_PRIMARY}>
+                {locale === "en" ? "Start a project" : "Lancer un projet"}
+              </a>
+            </div>
             <LocaleSwitch locale={locale} href={localeHref ?? `/${alternateLocale(locale)}`} />
             {shouldShowAdminDashboardLink() ? (
               <div className="hidden md:block">
@@ -87,13 +93,13 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
 
         <nav
           aria-label="Sections"
-          className="mt-3 flex flex-wrap gap-2 lg:hidden"
+          className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:hidden"
         >
           {navItems.map((item) => (
             <a
               key={item.key}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-[var(--border)] bg-white/65 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-[var(--muted)] transition hover:border-[rgba(15,118,110,0.3)] hover:text-[var(--accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-[var(--muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
             >
               {item.label}
             </a>
@@ -132,11 +138,11 @@ export function PublicFooter({
   ];
 
   return (
-    <footer className="mt-20 border-t border-black/5 pb-10 pt-8">
+    <footer className="mt-24 border-t border-[var(--border)] pb-10 pt-10">
       <div className="shell flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">
-          <p className="section-kicker">Majoolify</p>
-          <p className="mt-3 text-pretty text-sm text-[var(--muted)]">
+          <p className="text-2xl font-bold tracking-[-0.03em]">Majoolify</p>
+          <p className="mt-3 text-pretty text-sm leading-6 text-[var(--muted)]">
             {locale === "en"
               ? site.brand.legalBlurb.en
               : site.brand.legalBlurb.fr}

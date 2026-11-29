@@ -1,0 +1,25 @@
+## Le produit
+
+Vérifier une mise en page responsive, c’est souvent redimensionner le navigateur sans fin ou ouvrir cinq émulateurs. ViewportKit capture la page entière sur plusieurs largeurs d’écran, en mode clair et sombre, en une seule fois. On peut ensuite comparer la dernière capture à la précédente pour voir exactement ce qui a bougé.
+
+Le projet a commencé comme un concept Figma d’outil de revue UI plus rapide, puis il est devenu une application web avec une extension Chrome.
+
+## Ce que j’ai construit
+
+- **Le design produit et interface** de l’application web, du popup de l’extension et de la visionneuse de captures.
+- **Une application web Next.js 16** avec React 19 pour les projets, l’historique des captures, les exports et les réglages.
+- **Une extension Chrome Manifest V3** qui capture l’onglet actif et enregistre les captures dans le compte de l’utilisateur.
+- **Un service de capture** basé sur Browserless et des edge functions Supabase, pour des captures planifiées et récurrentes.
+- **Une vue de comparaison** qui affiche deux versions côte à côte avec un calque de différences.
+- **Le recadrage Smart Cut, les exports et une intégration MCP**, pour que les agents IA puissent aussi demander des captures.
+- **781 tests automatisés** et une checklist de préparation au store de plus de 200 points.
+
+## Les décisions importantes
+
+- **Clair et sombre dans la même capture.** Les bugs du mode sombre sont ceux qu’on découvre en dernier, donc ils ont droit à la même capture que le thème par défaut.
+- **L’historique avant les fonctionnalités.** Enregistrer chaque capture a rendu la comparaison possible, et c’est la fonctionnalité que les gens comprennent le plus vite.
+- **Un budget de performance pour les pages publiques,** vérifié par les tests, pour que le site reste rapide quand les fonctionnalités s’ajoutent.
+
+## Où en est le projet
+
+L’application web est en ligne sur [viewportkit.com](https://www.viewportkit.com), et l’extension Chrome est packagée pour le Chrome Web Store. Lors d’une démo enregistrée, elle a produit six captures pleine page (trois largeurs, clair et sombre) en environ 56 secondes.

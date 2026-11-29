@@ -48,14 +48,14 @@ function PageHero({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="shell py-10 md:py-16">
-      <div className="grid gap-6 lg:grid-cols-[1fr_0.52fr] lg:items-end">
+    <section className="shell py-12 md:py-20">
+      <div className="grid gap-8 lg:grid-cols-[1fr_0.42fr] lg:items-end">
         <div>
           <p className="section-kicker">{eyebrow}</p>
-          <h1 className="section-title mt-4 max-w-5xl text-[3.1rem] md:text-[5rem]">
+          <h1 className="display-title mt-6 max-w-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-[var(--muted)]">
+          <p className="mt-7 max-w-3xl text-pretty text-lg leading-8 text-[var(--muted)] md:text-xl md:leading-9">
             {intro}
           </p>
         </div>
@@ -75,13 +75,13 @@ export function WorkIndexPage({ locale, site, home, caseStudies }: WorkIndexPage
         aside={
           <>
             <p className="section-kicker">
-              {locale === "en" ? "Portfolio map" : "Carte du portfolio"}
+              {locale === "en" ? "Portfolio" : "Portfolio"}
             </p>
-            <p className="mt-3 text-4xl font-semibold">{caseStudies.length}</p>
+            <p className="stat-value mt-3">{caseStudies.length}</p>
             <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
               {locale === "en"
-                ? "Public and redacted case studies with real delivery signal."
-                : "Études de cas publiques et anonymisées avec du signal réel de livraison."}
+                ? "Case studies, from launched products to concepts and prototypes."
+                : "Études de cas, des produits lancés aux concepts et prototypes."}
             </p>
           </>
         }
@@ -103,26 +103,21 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
         aside={
           <>
             <p className="section-kicker">
-              {locale === "en" ? "Best fit" : "Meilleur fit"}
+              {locale === "en" ? "Best fit" : "Idéal pour"}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
               {locale === "en"
-                ? "Frontend-heavy products where interface quality, route structure, content systems, and AI workflows all matter at the same time."
-                : "Des produits très frontend où qualité d’interface, structure de routes, systèmes de contenu et workflows IA comptent ensemble."}
+                ? "Founders and small teams who want one person to take a product from design to launch: web app, extension or mobile app."
+                : "Fondateurs et petites équipes qui veulent une seule personne pour mener un produit du design au lancement : application web, extension ou mobile."}
             </p>
           </>
         }
       />
-      <section className="shell grid gap-4 pb-16 lg:grid-cols-3">
+      <section className="shell grid gap-4 pb-16 md:grid-cols-2">
         {site.services.map((service) => (
-          <article key={service.slug} className={`${PANEL_SPACIOUS} flex flex-col`}>
+          <article key={service.slug} className="service-card">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-2xl font-semibold">{service.name}</h2>
-              {service.featured ? (
-                <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-strong)]">
-                  {locale === "en" ? "Core" : "Central"}
-                </span>
-              ) : null}
+              <h2 className="text-2xl font-bold tracking-[-0.025em]">{service.name}</h2>
             </div>
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
               {localizeCopy(service.summary, locale)}
@@ -135,7 +130,7 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
                 </li>
               ))}
             </ul>
-            <Link href={`/${locale}/contact`} className={`${BUTTON_SECONDARY} mt-7 w-fit`}>
+            <Link href={`/${locale}/contact`} className={`${BUTTON_SECONDARY} mt-8 w-fit`}>
               {locale === "en" ? "Discuss this service" : "Discuter ce service"}
               <ArrowRight className="h-4 w-4" />
             </Link>

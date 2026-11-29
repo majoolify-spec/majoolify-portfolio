@@ -1,0 +1,110 @@
+{
+  "slug": "promptvar",
+  "status": "live",
+  "privacy": "public",
+  "featured": true,
+  "order": 2,
+  "year": 2026,
+  "clientLabel": {
+    "en": "Own product · web + Chrome extension",
+    "fr": "Produit maison · web + extension Chrome"
+  },
+  "role": {
+    "en": "Product design, full-stack and extension engineering",
+    "fr": "Design produit, développement full-stack et extension"
+  },
+  "icon": "/uploads/portfolio/promptvar-icon.png",
+  "services": [
+    "Web apps, end to end",
+    "Chrome extensions",
+    "AI features and workflows"
+  ],
+  "stack": [
+    "Next.js 16",
+    "React",
+    "Chrome MV3",
+    "Vite",
+    "Supabase",
+    "Playwright"
+  ],
+  "previewMedia": [
+    {
+      "src": "/uploads/portfolio/promptvar-paste.webp",
+      "alt": "PromptVar side panel filling a cold-email template next to Perplexity",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/uploads/portfolio/promptvar-templates.webp",
+      "alt": "PromptVar template library in the Chrome side panel",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "src": "/uploads/portfolio/promptvar-fill.webp",
+      "alt": "PromptVar filling typed variables before pasting a prompt",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "title": {
+    "en": "PromptVar",
+    "fr": "PromptVar"
+  },
+  "summary": {
+    "en": "Reusable AI prompt templates with typed variables. A Chrome side panel fills the template and pastes the finished prompt into ChatGPT, Claude, Gemini or Perplexity.",
+    "fr": "Des templates de prompts IA réutilisables à variables typées. Un panneau latéral Chrome remplit le template et colle le prompt final dans ChatGPT, Claude, Gemini ou Perplexity."
+  },
+  "outcomes": [
+    {
+      "label": {
+        "en": "AI chat sites",
+        "fr": "Sites de chat IA"
+      },
+      "value": "4"
+    },
+    {
+      "label": {
+        "en": "Automated tests",
+        "fr": "Tests automatisés"
+      },
+      "value": {
+        "en": "1,690+",
+        "fr": "1 690+"
+      }
+    },
+    {
+      "label": {
+        "en": "Platforms",
+        "fr": "Plateformes"
+      },
+      "value": {
+        "en": "Web + Chrome",
+        "fr": "Web + Chrome"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "en": "Prompt templates with typed variables, libraries and shared workspaces.",
+      "fr": "Templates de prompts à variables typées, bibliothèques et espaces de travail partagés."
+    },
+    {
+      "en": "Chrome side panel that fills a template and pastes it into the chat box. It never sends anything for you.",
+      "fr": "Panneau latéral Chrome qui remplit un template et le colle dans la zone de chat, sans jamais rien envoyer à votre place."
+    },
+    {
+      "en": "Bring-your-own-key AI actions that turn a plain prompt into a template or improve it.",
+      "fr": "Actions IA avec votre propre clé API pour transformer un prompt simple en template ou l’améliorer."
+    },
+    {
+      "en": "Google sign-in shared by the extension and web app, plus a public template gallery and blog.",
+      "fr": "Connexion Google partagée entre l’extension et l’application web, avec une galerie publique de templates et un blog."
+    }
+  ],
+  "publicLinks": {
+    "liveUrl": "https://promptvar.com"
+  }
+}

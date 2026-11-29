@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Majoolify | Développeur logiciel, ingénieur frontend et exécution IA",
-    "description": "Portfolio orienté agence pour Majoolify, le studio logiciel d’Ahmed Majoul basé en Tunisie, spécialisé en Next.js, systèmes frontend et workflows IA."
+    "title": "Majoolify | Conception, développement et lancement d’applications web, extensions Chrome et apps mobiles",
+    "description": "Le studio produit d’Ahmed Majoul à Tunis. Applications web, extensions Chrome et applications mobiles Expo, de Figma au lancement, avec trois produits maison en ligne."
   },
   "nav": {
     "work": "Réalisations",
@@ -11,93 +11,102 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Majoolify • agence de développement logiciel",
-    "title": "Des produits logiciels beaux, des systèmes frontend solides et des workflows IA réellement livrables.",
-    "intro": "Majoolify est le studio opérationnel d’Ahmed Majoul, développeur logiciel et ingénieur orienté frontend basé en Tunisie. Je construis avec Next.js, je conçois avec clarté, et je structure des systèmes de prompts IA autour de contraintes produit réelles plutôt qu’autour de simples démos.",
+    "eyebrow": "Majoolify · studio produit indépendant · Tunis",
+    "title": "Je conçois, développe et lance des produits logiciels.",
+    "intro": "Applications web, extensions Chrome et applications mobiles, de la première maquette Figma jusqu’au jour du lancement. Majoolify est mon studio, et il a lancé trois produits à lui en 2026.",
     "primaryCtaLabel": "Lancer un projet",
-    "secondaryCtaLabel": "Voir les réalisations",
+    "secondaryCtaLabel": "Voir les produits lancés",
     "stats": [
       {
-        "value": "Next.js",
-        "label": "Environnement principal d’implémentation"
+        "value": "3",
+        "label": "produits en ligne sur leur propre domaine"
       },
       {
-        "value": "EN / FR",
-        "label": "Communication produit bilingue"
+        "value": "2",
+        "label": "extensions Chrome développées et packagées"
       },
       {
-        "value": "Majoolify",
-        "label": "Entité légale de livraison"
+        "value": "42",
+        "label": "langues prises en charge par Wishfora"
+      },
+      {
+        "value": "2 400+",
+        "label": "tests automatisés dans PromptVar et ViewportKit"
       }
     ]
   },
   "credibility": {
-    "eyebrow": "Confiance et cadre légal",
-    "title": "Indépendant, enregistré, orienté exécution.",
+    "eyebrow": "Pourquoi un studio qui lance ses propres produits",
+    "title": "Les erreurs de lancement, je les ai déjà faites, sur mes propres produits.",
     "items": [
-      "Majoolify est une structure légale individuelle de développement logiciel opérée par Ahmed Majoul depuis la Tunisie.",
-      "Le studio intervient sur des livraisons freelance, des implémentations produit et une exécution de style agence pour des logiciels très orientés frontend.",
-      "Les projets peuvent être publics, partiellement anonymisés ou privés selon la sensibilité client et le calendrier de lancement."
+      "Chaque service de cette page correspond à quelque chose que j’ai livré sur un produit en ligne, pas à une compétence apprise pour votre projet.",
+      "Une seule personne porte le design et le code : rien ne se perd entre un designer, un développeur et un chef de projet.",
+      "Majoolify est un studio logiciel enregistré en Tunisie. Je travaille à distance, en français ou en anglais, avec des liens de préversion fonctionnels plutôt que des rapports d’avancement."
     ]
   },
   "services": {
-    "eyebrow": "Ce que fait Majoolify",
-    "title": "Des builds pour des équipes qui se soucient de la surface produit, pas seulement du code.",
-    "intro": "L’accent est mis sur une exécution rapide avec un vrai point de vue visuel : landing pages éditoriales, dashboards opérationnels, systèmes de contenu et flows assistés par IA qui restent intentionnellement conçus."
+    "eyebrow": "Services",
+    "title": "Ce que je peux construire pour vous.",
+    "intro": "Quatre types de missions, chacun appuyé sur un produit que j’ai conçu, développé et lancé moi-même."
   },
   "work": {
-    "eyebrow": "Travaux sélectionnés",
-    "title": "Des études de cas avec du signal, pas du remplissage.",
-    "intro": "Un mélange de travaux publics, d’expérimentations produit et de livraisons anonymisées où l’implémentation est réelle mais les détails client restent privés."
+    "eyebrow": "Lancés en 2026",
+    "title": "Trois produits, en ligne sur leur propre domaine.",
+    "intro": "Je les ai conçus, développés et lancés seul : l’interface, le backend, l’extension ou l’application mobile, et les fiches store. C’est la preuve la plus claire de ce que je peux faire pour vous."
+  },
+  "otherWork": {
+    "eyebrow": "Concepts et travaux antérieurs",
+    "title": "Prototypes, concepts et projets parallèles.",
+    "intro": "Des projets plus petits ou en pause, où j’ai exploré une idée dans Figma ou en code avant de décider quoi lancer."
   },
   "process": {
-    "eyebrow": "Méthode de travail",
-    "title": "Cadrer, systémiser, livrer.",
-    "intro": "Le workflow est conçu pour réduire l’écart entre la vision, l’interface et la réalité de production.",
+    "eyebrow": "Process",
+    "title": "Du brief au lancement en quatre étapes.",
+    "intro": "Le même process que pour mes propres produits : vous voyez toujours un logiciel qui fonctionne, pas seulement des comptes rendus.",
     "steps": [
       {
-        "title": "1. Cadrer l’arête produit",
-        "description": "Clarifier pour qui le build existe, ce qu’il doit prouver et quelles décisions d’interface font réellement bouger le résultat."
+        "title": "Cadrage et design",
+        "description": "Nous définissons ce que la première version doit prouver. Je la conçois dans Figma pour que vous puissiez cliquer dedans avant la moindre ligne de code."
       },
       {
-        "title": "2. Construire le système, pas seulement l’écran",
-        "description": "Traduire le concept en structure de routes, patterns réutilisables, modèle de contenu et contraintes d’implémentation."
+        "title": "Développement par étapes",
+        "description": "Next.js, Supabase, une extension ou une app Expo, livrés par petites étapes avec des liens de préversion et des tests dès le premier jour."
       },
       {
-        "title": "3. Raffiner jusqu’à ce que cela semble signé",
-        "description": "Polir la typographie, le rythme, le motion et la hiérarchie pour que le résultat paraisse délibéré plutôt que générique."
+        "title": "Lancement",
+        "description": "Domaine, analytics, fiches store, captures et vidéo de démo : tout ce qu’il faut pour mettre le produit devant des utilisateurs."
+      },
+      {
+        "title": "Amélioration",
+        "description": "Audits, corrections et nouvelles fonctionnalités après le lancement, selon ce que font vraiment les utilisateurs."
       }
     ]
   },
   "expertise": {
-    "eyebrow": "Profil d’exécution",
-    "title": "Une livraison très frontend avec de vrais instincts produit IA.",
-    "intro": "Le meilleur terrain est celui où la clarté produit, le goût UI et l’exécution technique doivent exister dans la même personne ou le même studio.",
+    "eyebrow": "Ma façon de travailler",
+    "title": "Rapide grâce à l’IA, rigoureux grâce aux tests.",
+    "intro": "J’utilise des agents IA pour avancer vite, et des tests et audits pour que cette vitesse ne casse rien.",
     "points": [
-      "Produits Next.js App Router avec des workflows structurés côté serveur et côté contenu.",
-      "Systèmes de landing pages et d’études de cas qui doivent paraître premium sans tomber dans une esthétique SaaS générique.",
-      "Architecture de prompts pour des surfaces admin, copilotes et workflows internes qui demandent de la répétabilité plutôt que de la nouveauté."
+      "Des agents de code IA pour le travail répétitif, avec un plan écrit qui fixe quel modèle fait quoi, pour garder mon temps pour le design et les décisions.",
+      "Des audits multi-agents avant chaque lancement (sécurité, accessibilité, performance et textes), avec chaque point vérifié à la main.",
+      "Des tests unitaires et des tests de bout en bout Playwright sur chaque produit : plus de 2 400 tests dans PromptVar et ViewportKit.",
+      "Mon propre serveur MCP pour les données Supabase, avec des tables autorisées et aucun SQL libre, pour que les outils IA aident sans risque pour la base."
     ]
   },
   "story": {
-    "eyebrow": "Fondateur et studio",
-    "title": "Ahmed Majoul construit comme un ingénieur, affine comme un responsable produit.",
+    "eyebrow": "À propos d’Ahmed Majoul",
+    "title": "Une seule personne, tout le produit.",
     "body": [
-      "Je travaille surtout sur des logiciels très orientés frontend avec Next.js, mais la valeur réelle ne se limite pas au code des écrans. J’aide à structurer la présentation du produit, l’organisation du contenu et la cohérence du système au fur et à mesure qu’il grandit.",
-      "Le prompt engineering fait partie de cette même discipline. La version utile ne consiste pas seulement à générer un résultat ; elle consiste à définir les interfaces, les garde-fous et les boucles de revue qui rendent les fonctions IA réellement opérables.",
-      "Majoolify existe comme couche agence autour de ce travail : un véhicule légal et client-facing pour la livraison, la communication et l’exécution logicielle sur le long terme."
+      "Je m’appelle Ahmed et je suis basé à Tunis. Majoolify est mon studio enregistré. Je mène un produit d’un fichier Figma jusqu’à une application web, une extension de navigateur ou une application mobile en ligne, et je m’occupe aussi de tout ce qui entoure le code : textes, fiches store, captures et lancement.",
+      "En 2026, je l’ai fait trois fois pour mes propres produits. Wishfora, PromptVar et ViewportKit ont chacun leur domaine, deux d’entre eux ont une extension Chrome, et Wishfora a aussi une application Android.",
+      "Mes clients profitent de la même approche : une seule personne responsable du design et du code, qui écrit en français ou en anglais et montre l’avancement avec des versions qui fonctionnent."
     ]
   },
-  "testimonials": {
-    "eyebrow": "Ce que les collaborateurs remarquent",
-    "title": "Le retour le plus fréquent : de la clarté sous pression.",
-    "intro": "La vitesse compte, mais seulement si le produit reste composé. C’est souvent là que le signal client devient le plus fort."
-  },
   "contact": {
-    "eyebrow": "Prise de contact",
-    "title": "Besoin d’un partenaire frontend ou d’un builder orienté IA capable d’exécuter directement ?",
-    "intro": "Envoyez le brief, les contraintes actuelles et ce qui doit être vrai après le lancement. Si l’adéquation est bonne, je proposerai le chemin le plus pratique et le plus rapide.",
-    "submitLabel": "Envoyer la demande",
-    "formSuccess": "Demande reçue. Ahmed l’examinera et reviendra vers vous."
+    "eyebrow": "Lancer un projet",
+    "title": "Un produit à construire ? Parlons-en.",
+    "intro": "Envoyez un brief court : ce que vous construisez, où en est le projet et quand vous voulez lancer. Je réponds sous 24 heures avec des questions ou un premier plan.",
+    "submitLabel": "Envoyer le brief",
+    "formSuccess": "Merci, votre brief est bien arrivé. Je vous réponds sous 24 heures."
   }
 }

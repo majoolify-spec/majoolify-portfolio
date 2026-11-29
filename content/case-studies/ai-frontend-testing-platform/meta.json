@@ -2,21 +2,23 @@
   "slug": "ai-frontend-testing-platform",
   "status": "live",
   "privacy": "public",
-  "featured": true,
+  "featured": false,
   "year": 2026,
-  "clientLabel": "AI Frontend Testing Platform",
-  "role": "Product design execution, frontend architecture, and delivery",
+  "clientLabel": {
+    "en": "Concept · Figma",
+    "fr": "Concept · Figma"
+  },
+  "role": {
+    "en": "Product and interface design",
+    "fr": "Design produit et interface"
+  },
   "services": [
-    "Next.js product engineering",
-    "Frontend systems",
-    "AI prompt workflow design"
+    "Web apps, end to end"
   ],
   "stack": [
-    "Next.js",
-    "TypeScript",
-    "Playwright",
-    "Supabase",
-    "Prompt design"
+    "Figma",
+    "Product design",
+    "QA workflows"
   ],
   "previewMedia": [
     {
@@ -45,27 +47,33 @@
   "outcomes": [
     {
       "label": {
-        "en": "Outcome",
-        "fr": "Résultat"
+        "en": "Format",
+        "fr": "Format"
       },
-      "value": "Unified testing workspace"
+      "value": {
+        "en": "Figma concept",
+        "fr": "Concept Figma"
+      }
     },
     {
       "label": {
         "en": "Focus",
         "fr": "Focus"
       },
-      "value": "Review speed + UX clarity"
+      "value": {
+        "en": "Faster UI review",
+        "fr": "Revue UI plus rapide"
+      }
     },
     {
       "label": {
-        "en": "Positioning",
-        "fr": "Positionnement"
+        "en": "Led to",
+        "fr": "A mené à"
       },
-      "value": "AI-assisted QA flow"
+      "value": "ViewportKit"
     }
   ],
   "publicLinks": {
-    "demoUrl": "https://www.figma.com/design/ar2wZ4yTq96pK0utIogxNc/AI-Frontend-Testing-Platform"
+    "designUrl": "https://www.figma.com/design/ar2wZ4yTq96pK0utIogxNc/AI-Frontend-Testing-Platform"
   }
 }

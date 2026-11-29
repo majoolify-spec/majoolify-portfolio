@@ -15,8 +15,8 @@ describe("content loading", () => {
     const homeFr = homeContentSchema.parse(await readJson("content/locales/fr/home.json"));
 
     expect(site.brand.name).toBe("Majoolify");
-    expect(homeEn.hero.title).toContain("Beautiful software products");
-    expect(homeFr.hero.title).toContain("Des produits logiciels");
+    expect(homeEn.hero.title).toContain("ship software products");
+    expect(homeFr.hero.title).toContain("produits logiciels");
   });
 
   it("parses all case study directories and validates required files", async () => {

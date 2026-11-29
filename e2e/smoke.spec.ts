@@ -3,38 +3,40 @@ import { expect, test } from "@playwright/test";
 test("@smoke renders the English homepage", async ({ page }) => {
   await page.goto("/en");
 
-  await expect(page.getByRole("heading", { name: /Beautiful software products/i })).toBeVisible();
-  await expect(page.getByText("Majoolify • software development agency")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /design, build and ship/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Visit wishfora\.com/i })).toBeVisible();
 });
 
 test("@smoke renders the French homepage", async ({ page }) => {
   await page.goto("/fr");
 
-  await expect(page.getByRole("heading", { name: /Des produits logiciels beaux/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Je conçois, développe et lance/i })).toBeVisible();
 });
 
-test("@smoke renders case studies and handles redacted content", async ({ page }) => {
-  await page.goto("/en/work/ai-frontend-testing-platform");
-  await expect(page.getByRole("heading", { name: /AI frontend testing platform/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Live demo/i })).toBeVisible();
+test("@smoke renders case studies and redirects retired slugs", async ({ page }) => {
+  await page.goto("/en/work/viewportkit");
+  await expect(page.getByRole("heading", { level: 1, name: /ViewportKit/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Visit viewportkit\.com/i })).toBeVisible();
 
-  await page.goto("/en/work/website-screenshot-tool-expectation-alignment");
-  await expect(page.getByText(/Some client details are intentionally withheld/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: /Live demo/i })).toHaveCount(0);
+  await page.goto("/en/work/ai-frontend-testing-platform");
+  await expect(page.getByRole("link", { name: /Figma file/i })).toBeVisible();
+
+  await page.goto("/en/work/website-screenshot-tool");
+  await expect(page).toHaveURL(/\/en\/work\/viewportkit$/);
 });
 
 test("@smoke renders standalone public pages", async ({ page }) => {
   await page.goto("/en/work");
-  await expect(page.getByRole("heading", { name: /Case studies with signals/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Three products, live/i })).toBeVisible();
 
   await page.goto("/fr/services");
-  await expect(page.getByRole("heading", { name: /Des builds pour des équipes/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Ce que je peux construire/i })).toBeVisible();
 
   await page.goto("/en/contact");
-  await expect(page.getByRole("heading", { name: /Need a frontend partner/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Have a product to build/i })).toBeVisible();
 
   await page.goto("/fr/about");
-  await expect(page.getByRole("heading", { name: /Ahmed Majoul construit/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Une seule personne, tout le produit/i })).toBeVisible();
 
   await page.goto("/en/privacy");
   await expect(page.getByRole("heading", { name: /Privacy notice/i })).toBeVisible();

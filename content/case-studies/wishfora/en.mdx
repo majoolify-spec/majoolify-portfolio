@@ -1,0 +1,23 @@
+## The product
+
+Most digital invitations look like a web form. Wishfora makes them feel like mail again. The guest gets one link, sees a sealed envelope, breaks the wax seal and the invitation opens. They can RSVP straight from the browser, without creating an account.
+
+It covers birthdays, weddings, baby showers and holidays, plus greeting cards with photo slides and small games. Hosts can collect photos in an album after the event.
+
+## What I built
+
+- **The whole product design**, from the envelope animation and stationery picker to the RSVP flow and the host dashboard.
+- **A Next.js 16 web app** on the App Router with React 19, backed by Supabase edge functions.
+- **An Android app with Expo** that shares the core logic, translations and theme with the web app through shared packages, so both stay in sync.
+- **Localization in 42 languages.** More than a thousand public pages are checked by an automated contract test before each release.
+- **Launch work**: Google Play listing, store graphics, a demo video, cookie-free analytics and content-reporting tools.
+
+## Decisions that mattered
+
+- **No guest accounts.** Every extra step loses guests, so RSVP happens in the browser in a few taps.
+- **One codebase for the rules.** Web and mobile read from the same shared packages, so a fix to the invitation logic ships to both.
+- **A warm, plain tone.** The copy avoids hype words, which also keeps the store listing within Google Play's rules.
+
+## Where it is now
+
+The web app is live at [wishfora.com](https://www.wishfora.com). The Android app is in closed testing on Google Play, and a holiday campaign is under way.

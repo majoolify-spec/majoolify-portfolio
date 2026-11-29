@@ -6,16 +6,16 @@
     "location": "Tunis, Tunisia",
     "country": "Tunisia",
     "taglines": {
-      "en": "Next.js engineering, frontend systems, and AI prompt execution.",
-      "fr": "Ingénierie Next.js, systèmes frontend et exécution IA orientée prompts."
+      "en": "Web apps, Chrome extensions and mobile apps, designed, built and shipped.",
+      "fr": "Applications web, extensions Chrome et applications mobiles, conçues, développées et lancées."
     },
     "overview": {
-      "en": "Majoolify is Ahmed Majoul's legal software development studio for shipping premium frontend products, AI-assisted workflows, and execution-focused web platforms.",
-      "fr": "Majoolify est le studio légal de développement logiciel d’Ahmed Majoul pour livrer des produits frontend premium, des workflows assistés par IA et des plateformes web orientées exécution."
+      "en": "Majoolify is Ahmed Majoul's independent product studio in Tunis. It takes products from the first Figma frame to a live web app, browser extension or mobile app, and in 2026 it shipped three products of its own.",
+      "fr": "Majoolify est le studio produit indépendant d’Ahmed Majoul à Tunis. Il mène un produit de la première maquette Figma jusqu’à une application web, une extension de navigateur ou une application mobile en ligne, et il a lancé trois produits à lui en 2026."
     },
     "legalBlurb": {
-      "en": "Majoolify is Ahmed Majoul's registered independent software development agency in Tunisia. The studio handles product builds, UI systems, frontend implementation, and AI workflow delivery.",
-      "fr": "Majoolify est l’agence indépendante de développement logiciel enregistrée d’Ahmed Majoul en Tunisie. Le studio prend en charge des produits, systèmes UI, implémentations frontend et workflows IA."
+      "en": "Majoolify is Ahmed Majoul's registered independent software development studio in Tunisia. It designs, builds and launches web apps, Chrome extensions and mobile apps for clients and for itself.",
+      "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il conçoit, développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même."
     }
   },
   "contact": {
@@ -23,12 +23,12 @@
     "whatsapp": "+216 58 728 083",
     "calendly": "",
     "responseTime": {
-      "en": "Typical response time: within 24 hours for qualified project inquiries.",
-      "fr": "Temps de réponse habituel : sous 24 heures pour les demandes projet qualifiées."
+      "en": "I reply to every project brief within 24 hours.",
+      "fr": "Je réponds à chaque brief projet sous 24 heures."
     },
     "availabilityNote": {
-      "en": "Open to freelance product work, long-term frontend delivery, and AI-focused implementation missions.",
-      "fr": "Disponible pour des missions freelance produit, des collaborations frontend long terme et des implémentations orientées IA."
+      "en": "Open to freelance product builds, extension and mobile work, and long-term collaborations.",
+      "fr": "Disponible pour des missions freelance produit, extension ou mobile, et des collaborations long terme."
     }
   },
   "socials": [
@@ -47,116 +47,113 @@
   ],
   "services": [
     {
-      "slug": "nextjs-engineering",
-      "name": "Next.js product engineering",
+      "slug": "web-apps",
+      "name": "Web apps, end to end",
       "summary": {
-        "en": "From concept shaping to production-ready product surfaces, with attention to speed, editorial UI, and business clarity.",
-        "fr": "De la structuration du concept jusqu’aux interfaces prêtes pour la production, avec une attention particulière à la vitesse, à l’éditorial UI et à la clarté business."
+        "en": "From the Figma file to a live product: interface, backend, sign-in, payments and launch, built by the same person.",
+        "fr": "Du fichier Figma au produit en ligne : interface, backend, connexion, paiements et lancement, réalisés par la même personne."
       },
       "bullets": [
         {
-          "en": "App Router builds, server actions, and production-grade routing patterns.",
-          "fr": "Builds App Router, server actions et patterns de routing prêts pour la production."
+          "en": "UI and UX design in Figma, with a clickable prototype before any code.",
+          "fr": "Design UI et UX dans Figma, avec un prototype cliquable avant la moindre ligne de code."
         },
         {
-          "en": "Landing pages, internal tools, dashboards, and SaaS interfaces.",
-          "fr": "Landing pages, outils internes, dashboards et interfaces SaaS."
+          "en": "Next.js and React builds with Supabase auth, edge functions and payments.",
+          "fr": "Développement Next.js et React avec authentification Supabase, edge functions et paiements."
         },
         {
-          "en": "Performance-minded implementation without generic visual output.",
-          "fr": "Implémentation orientée performance sans rendu visuel générique."
+          "en": "Multilingual SEO at scale: one of my products runs in 42 languages.",
+          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues."
         }
       ],
       "featured": true
     },
     {
-      "slug": "frontend-systems",
-      "name": "Frontend systems and design execution",
+      "slug": "chrome-extensions",
+      "name": "Chrome extensions",
       "summary": {
-        "en": "UI architecture that keeps product teams fast: reusable components, clean information hierarchy, and deliberate motion.",
-        "fr": "Une architecture UI qui garde les équipes produit rapides : composants réutilisables, hiérarchie de l’information claire et motion intentionnelle."
+        "en": "Manifest V3 extensions that work alongside your web app: side panels, popups and capture tools that sign in with the same account.",
+        "fr": "Des extensions Manifest V3 qui fonctionnent avec votre application web : panneaux latéraux, popups et outils de capture connectés au même compte."
       },
       "bullets": [
         {
-          "en": "Component libraries, content structures, and scalable page systems.",
-          "fr": "Libraries de composants, structures de contenu et systèmes de pages scalables."
+          "en": "Side panels, popups and content scripts built with React and Vite.",
+          "fr": "Panneaux latéraux, popups et content scripts développés avec React et Vite."
         },
         {
-          "en": "Refinement passes for visual sharpness across desktop and mobile.",
-          "fr": "Passes de raffinement pour une netteté visuelle sur desktop et mobile."
+          "en": "Google sign-in shared between the extension and the web app.",
+          "fr": "Connexion Google partagée entre l’extension et l’application web."
         },
         {
-          "en": "Execution from messy briefs into coherent user-facing products.",
-          "fr": "Exécution depuis des briefs imparfaits vers des produits cohérents côté utilisateur."
+          "en": "Chrome Web Store listing, screenshots, demo video and review preparation.",
+          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la revue."
         }
       ],
       "featured": true
     },
     {
-      "slug": "ai-prompt-workflows",
-      "name": "AI prompt workflow design",
+      "slug": "mobile-apps",
+      "name": "Mobile apps with Expo",
       "summary": {
-        "en": "Prompt engineering anchored in product logic, UX constraints, and repeatable operational flows.",
-        "fr": "Prompt engineering ancré dans la logique produit, les contraintes UX et des flows opérationnels reproductibles."
+        "en": "Android and iOS apps that share code, translations and design tokens with your web app, so both stay in sync.",
+        "fr": "Des applications Android et iOS qui partagent code, traductions et design tokens avec votre application web, pour que les deux restent alignées."
       },
       "bullets": [
         {
-          "en": "Prompt systems for internal tools, copilots, and content generation surfaces.",
-          "fr": "Systèmes de prompts pour outils internes, copilotes et interfaces de génération de contenu."
+          "en": "Expo Router apps on a shared core, i18n and theme packages.",
+          "fr": "Applications Expo Router sur des packages partagés : cœur métier, i18n et thème."
         },
         {
-          "en": "Human-in-the-loop flows with guardrails instead of one-shot demos.",
-          "fr": "Flows avec validation humaine et garde-fous plutôt que des démos one-shot."
+          "en": "EAS builds, Google Play Console setup and closed testing.",
+          "fr": "Builds EAS, configuration de la Google Play Console et tests fermés."
         },
         {
-          "en": "Delivery across UI, admin, and operational layers.",
-          "fr": "Livraison à travers les couches UI, admin et opérationnelles."
+          "en": "Store listing copy and graphics that follow store policies.",
+          "fr": "Textes et visuels de fiche store conformes aux règles des stores."
+        }
+      ],
+      "featured": false
+    },
+    {
+      "slug": "ai-features",
+      "name": "AI features and workflows",
+      "summary": {
+        "en": "AI inside the product where it saves people time, with clear limits, human review and costs you can predict.",
+        "fr": "De l’IA dans le produit là où elle fait gagner du temps, avec des limites claires, une validation humaine et des coûts prévisibles."
+      },
+      "bullets": [
+        {
+          "en": "Prompt templates with typed variables, and bring-your-own-key AI actions.",
+          "fr": "Templates de prompts à variables typées et actions IA avec votre propre clé API."
+        },
+        {
+          "en": "MCP servers that give AI agents safe, allow-listed access to your data.",
+          "fr": "Serveurs MCP qui donnent aux agents IA un accès sûr et limité à vos données."
+        },
+        {
+          "en": "AI-assisted engineering with agents, audits and tests to move faster safely.",
+          "fr": "Ingénierie assistée par IA, avec agents, audits et tests pour aller vite sans casser."
         }
       ],
       "featured": false
     }
   ],
-  "testimonials": [
-    {
-      "name": "Private founder",
-      "role": "Startup operator",
-      "company": "Confidential SaaS",
-      "quote": {
-        "en": "Ahmed moves fast without making the product look rushed. The implementation quality is disciplined, and the UI ends up sharper than the original brief.",
-        "fr": "Ahmed avance vite sans donner l’impression d’un produit bâclé. La qualité d’implémentation est disciplinée et l’UI finit plus précise que le brief initial."
-      }
-    },
-    {
-      "name": "Product collaborator",
-      "role": "Design and growth lead",
-      "company": "Independent software team",
-      "quote": {
-        "en": "He bridges design intent and actual shipping constraints very well. That matters a lot when the scope changes fast.",
-        "fr": "Il relie très bien l’intention design aux contraintes réelles de livraison. C’est essentiel quand le périmètre change vite."
-      }
-    },
-    {
-      "name": "AI workflow client",
-      "role": "Operations manager",
-      "company": "Automation project",
-      "quote": {
-        "en": "The prompt workflow was not just clever, it was usable. We got a system we could actually operate and iterate on.",
-        "fr": "Le workflow de prompts n’était pas seulement malin, il était utilisable. Nous avons obtenu un système réellement exploitable et améliorable."
-      }
-    }
-  ],
+  "testimonials": [],
   "seo": {
-    "siteUrl": "https://majoolify.dev",
-    "defaultTitle": "Majoolify | Next.js engineering and AI workflow delivery",
-    "defaultDescription": "Majoolify is Ahmed Majoul's Tunisia-based software development studio for Next.js engineering, frontend systems, and AI prompt design.",
+    "siteUrl": "https://majoolify.com",
+    "defaultTitle": "Majoolify | Product studio for web apps, Chrome extensions and mobile apps",
+    "defaultDescription": "Majoolify is Ahmed Majoul's independent product studio in Tunis. It designs, builds and ships web apps, Chrome extensions and mobile apps, including Wishfora, PromptVar and ViewportKit.",
     "defaultOgImage": "/uploads/portfolio/default-preview.svg",
     "keywords": [
       "Ahmed Majoul",
       "Majoolify",
+      "product studio",
       "Next.js developer",
-      "frontend engineer",
-      "AI prompt engineer",
-      "software agency Tunisia"
+      "Chrome extension developer",
+      "Expo mobile apps",
+      "freelance product designer",
+      "software studio Tunisia"
     ]
   },
   "admin": {

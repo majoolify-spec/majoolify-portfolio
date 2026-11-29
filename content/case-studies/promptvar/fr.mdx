@@ -1,0 +1,24 @@
+## Le produit
+
+Les personnes qui utilisent ChatGPT, Claude, Gemini ou Perplexity tous les jours finissent par retaper les mêmes prompts avec de petites variations. PromptVar transforme ces prompts en templates à variables typées : une liste pour le ton, un champ pour un nom, un autre pour un produit.
+
+Dans le panneau latéral Chrome, on choisit un template, on remplit les variables et on clique une fois. Le prompt final est collé dans la zone de chat. PromptVar n’envoie jamais le message à votre place : vous relisez toujours le texte d’abord.
+
+## Ce que j’ai construit
+
+- **Le design produit et interface** de l’application web et du panneau latéral, avec bibliothèques de templates et espaces de travail partagés.
+- **Une application web Next.js 16** avec routes localisées, galerie publique de templates et blog pour le référencement.
+- **Une extension Chrome Manifest V3** développée avec React et Vite, qui s’ouvre en panneau latéral et colle le texte dans les sites de chat pris en charge.
+- **Une connexion Google partagée entre l’extension et l’application web** : un seul compte pour les deux.
+- **Des actions IA optionnelles** pour transformer un prompt simple en template ou l’améliorer, avec la clé API de l’utilisateur ou des crédits.
+- **Plus de 1 690 tests automatisés**, plus des tests de bout en bout avec Playwright.
+
+## Les décisions importantes
+
+- **Coller, pas envoyer.** L’envoi automatique serait plus rapide, mais les gens veulent relire le prompt, et cela limite les permissions de l’extension.
+- **Des variables typées plutôt que du texte libre.** Des listes et des champs courts rendent les templates faciles à partager en équipe.
+- **Votre propre clé API.** Les gros utilisateurs gardent la maîtrise de leurs coûts IA.
+
+## Où en est le projet
+
+L’application web est en ligne sur [promptvar.com](https://promptvar.com), et l’extension Chrome est packagée pour le Chrome Web Store.

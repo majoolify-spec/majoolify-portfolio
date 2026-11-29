@@ -1,0 +1,115 @@
+{
+  "slug": "wishfora",
+  "status": "live",
+  "privacy": "public",
+  "featured": true,
+  "order": 1,
+  "year": 2026,
+  "clientLabel": {
+    "en": "Own product · web + Android",
+    "fr": "Produit maison · web + Android"
+  },
+  "role": {
+    "en": "Product design, web and mobile engineering, launch",
+    "fr": "Design produit, développement web et mobile, lancement"
+  },
+  "icon": "/uploads/portfolio/wishfora-icon.png",
+  "services": [
+    "Web apps, end to end",
+    "Mobile apps with Expo"
+  ],
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Supabase",
+    "Expo",
+    "TypeScript",
+    "Playwright"
+  ],
+  "previewMedia": [
+    {
+      "src": "/uploads/portfolio/wishfora-envelope.webp",
+      "alt": "Wishfora invitation with a green holly envelope and a red wax seal",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/uploads/portfolio/wishfora-feature.webp",
+      "alt": "Wishfora feature graphic: a red envelope with a gold wax seal",
+      "width": 1024,
+      "height": 500
+    },
+    {
+      "src": "/uploads/portfolio/wishfora-mobile-essentials.webp",
+      "alt": "Wishfora Android app: invitation essentials editor",
+      "width": 486,
+      "height": 864
+    },
+    {
+      "src": "/uploads/portfolio/wishfora-mobile-details.webp",
+      "alt": "Wishfora Android app: event details screen",
+      "width": 486,
+      "height": 864
+    }
+  ],
+  "title": {
+    "en": "Wishfora",
+    "fr": "Wishfora"
+  },
+  "summary": {
+    "en": "Digital invitations and greeting cards that open like real mail. Guests open an envelope, break the wax seal and RSVP in the browser, with no account needed.",
+    "fr": "Des invitations et cartes de vœux numériques qui s’ouvrent comme du vrai courrier. Les invités ouvrent l’enveloppe, brisent le sceau de cire et répondent dans le navigateur, sans créer de compte."
+  },
+  "outcomes": [
+    {
+      "label": {
+        "en": "Languages",
+        "fr": "Langues"
+      },
+      "value": "42"
+    },
+    {
+      "label": {
+        "en": "Platforms",
+        "fr": "Plateformes"
+      },
+      "value": {
+        "en": "Web + Android",
+        "fr": "Web + Android"
+      }
+    },
+    {
+      "label": {
+        "en": "Status",
+        "fr": "Statut"
+      },
+      "value": {
+        "en": "Web live, Android in testing",
+        "fr": "Web en ligne, Android en test"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "en": "Envelope-opening invitation pages with wax seals, stationery and eight envelope styles.",
+      "fr": "Pages d’invitation qui s’ouvrent comme une enveloppe, avec sceaux de cire, papeterie et huit styles d’enveloppe."
+    },
+    {
+      "en": "Guests RSVP in the browser without an account; hosts get post-event photo albums.",
+      "fr": "Les invités répondent dans le navigateur sans compte ; les hôtes reçoivent un album photo après l’événement."
+    },
+    {
+      "en": "Expo Android app sharing core logic, translations and theme with the Next.js web app.",
+      "fr": "Application Android Expo qui partage la logique, les traductions et le thème avec l’application web Next.js."
+    },
+    {
+      "en": "42 languages and more than a thousand localized public pages, checked by an automated contract test.",
+      "fr": "42 langues et plus d’un millier de pages publiques localisées, vérifiées par un test de contrat automatisé."
+    }
+  ],
+  "publicLinks": {
+    "liveUrl": "https://www.wishfora.com"
+  }
+}

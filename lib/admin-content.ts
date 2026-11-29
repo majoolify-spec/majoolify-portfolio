@@ -91,6 +91,7 @@ export function getDefaultCaseStudyMeta(slug: string): CaseStudyMeta {
         value: "TBD",
       },
     ],
+    highlights: [],
     publicLinks: {},
   };
 }

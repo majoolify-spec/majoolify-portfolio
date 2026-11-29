@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDeferredValue, useState, startTransition } from "react";
 import { ArrowRight } from "lucide-react";
-import { localizeCopy, type Locale } from "../lib/locale";
+import { localizeCopy, localizeText, type Locale } from "../lib/locale";
 import type { CaseStudyMeta } from "../lib/schemas";
-import { BUTTON_ACCENT } from "../lib/ui-classes";
 
 type WorkShowcaseProps = {
   locale: Locale;
   caseStudies: CaseStudyMeta[];
+  showFilters?: boolean;
 };
 
 type FilterOption = {
@@ -35,7 +35,17 @@ function buildFilters(locale: Locale, studies: CaseStudyMeta[]): FilterOption[] 
   return [...base, ...serviceFilters];
 }
 
-export function WorkShowcase({ locale, caseStudies }: WorkShowcaseProps) {
+function statusLabel(study: CaseStudyMeta, locale: Locale) {
+  if (study.status === "coming-soon") {
+    return { label: locale === "en" ? "Coming soon" : "Bientôt", live: false };
+  }
+  if (study.publicLinks.liveUrl) {
+    return { label: locale === "en" ? "Live" : "En ligne", live: true };
+  }
+  return null;
+}
+
+export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkShowcaseProps) {
   const filters = buildFilters(locale, caseStudies);
   const [activeFilter, setActiveFilter] = useState<string>(filters[0]?.key ?? "all");
   const deferredFilter = useDeferredValue(activeFilter);
@@ -47,101 +57,95 @@ export function WorkShowcase({ locale, caseStudies }: WorkShowcaseProps) {
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        {filters.map((filter) => {
-          const isActive = filter.key === activeFilter;
-          return (
-            <button
-              key={filter.key}
-              type="button"
-              onClick={() => {
-                startTransition(() => {
-                  setActiveFilter(filter.key);
-                });
-              }}
-              className={`filter-chip ${isActive ? "is-active" : ""}`}
-              aria-pressed={isActive}
-            >
-              {filter.label}
-            </button>
-          );
-        })}
-      </div>
+      {showFilters ? (
+        <>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            {filters.map((filter) => {
+              const isActive = filter.key === activeFilter;
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  onClick={() => {
+                    startTransition(() => {
+                      setActiveFilter(filter.key);
+                    });
+                  }}
+                  className={`filter-chip ${isActive ? "is-active" : ""}`}
+                  aria-pressed={isActive}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
 
-      <div className="mt-3 text-sm text-[var(--muted)]" role="status" aria-live="polite">
-        {locale === "en"
-          ? `${filteredStudies.length} projects shown`
-          : `${filteredStudies.length} projets affichés`}
-      </div>
+          <div className="mt-3 text-sm text-[var(--muted)]" role="status" aria-live="polite">
+            {locale === "en"
+              ? `${filteredStudies.length} projects shown`
+              : `${filteredStudies.length} projets affichés`}
+          </div>
+        </>
+      ) : null}
 
-      <div className="work-grid mt-8 grid gap-5 lg:grid-cols-3" data-filtering={isFiltering}>
+      <div className="work-grid mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-filtering={isFiltering}>
         {filteredStudies.map((study, index) => {
           const preview = study.previewMedia[0];
           const isRedacted = study.privacy === "redacted";
-          const challenge = study.outcomes[1] ?? study.outcomes[0];
+          const status = statusLabel(study, locale);
+          const href = `/${locale}/work/${study.slug}`;
 
           return (
             <article
               key={study.slug}
-              className="work-card glass-panel group overflow-hidden rounded-[2rem]"
+              className="work-card glass-panel group relative flex flex-col overflow-hidden rounded-[1.25rem]"
             >
-              <div className="relative aspect-[16/11] overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--border)] bg-[var(--background-strong)]">
                 <Image
                   src={preview.src}
                   alt={preview.alt}
                   fill
-                  className="object-cover transition duration-500 group-hover:scale-[1.045]"
-                  sizes="(min-width: 1024px) 33vw, 100vw"
-                  priority={index === 0}
+                  className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  priority={index === 0 && showFilters}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f1724]/60 via-transparent to-transparent" />
-                <div className="work-card-pulse absolute right-3 top-3 h-20 w-20 rounded-full bg-teal-300/20 blur-2xl lg:-right-8 lg:-top-8 lg:h-28 lg:w-28" />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 text-white">
-                  <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]">
-                    {study.status}
-                  </span>
+                <div className="absolute left-3 top-3 flex gap-2">
+                  {status ? (
+                    <span className="chip gap-1.5 bg-[var(--surface)]/95 text-xs font-semibold">
+                      {status.live ? <span className="live-dot" aria-hidden /> : null}
+                      {status.label}
+                    </span>
+                  ) : null}
                   {isRedacted ? (
-                    <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1 text-xs font-semibold">
-                      {locale === "en" ? "Redacted" : "Confidentiel"}
+                    <span className="chip bg-[var(--surface)]/95 text-xs font-semibold">
+                      {locale === "en" ? "Confidential" : "Confidentiel"}
                     </span>
                   ) : null}
                 </div>
               </div>
-              <div className="p-6">
-                <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-                  {study.clientLabel} • {study.year}
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
+                  {localizeText(study.clientLabel, locale)} · {study.year}
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold text-balance">
-                  {localizeCopy(study.title, locale)}
+                <h3 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-balance">
+                  <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+                    {localizeCopy(study.title, locale)}
+                  </Link>
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                <p className="mt-3 flex-1 text-pretty text-sm leading-7 text-[var(--muted)]">
                   {localizeCopy(study.summary, locale)}
                 </p>
-                <div className="mt-4 rounded-2xl border border-black/10 bg-white/64 p-3">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                    {locale === "en" ? "Engineering challenge" : "Défi d’ingénierie"}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
-                    {localizeCopy(challenge.label, locale)}: {challenge.value}
-                  </p>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-1.5">
                   {study.stack.slice(0, 4).map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent-strong)]"
-                    >
+                    <span key={item} className="chip">
                       {item}
                     </span>
                   ))}
                 </div>
-                <Link
-                  href={`/${locale}/work/${study.slug}`}
-                  className={`${BUTTON_ACCENT} mt-6 group-hover:translate-x-1`}
-                >
+                <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-strong)]">
                   {locale === "en" ? "Open case study" : "Voir l’étude de cas"}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </p>
               </div>
             </article>
           );

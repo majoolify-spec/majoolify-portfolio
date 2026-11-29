@@ -1,13 +1,14 @@
-## Contexte du projet
+## L’idée
 
-Cette étude de cas suit l’avancement de l’espace Video Task Automation.
+Les rapports de bug et les demandes de fonctionnalité arrivent souvent sous forme d’enregistrements d’écran, et quelqu’un doit les regarder pour écrire les tâches à la main. TaskClip transforme un enregistrement en liste de tâches à valider, chacune reliée au moment et à l’endroit de l’écran d’où elle vient.
 
-## Périmètre
+## Ce que j’ai construit
 
-- Construire une UI opérationnelle claire pour les tâches du pipeline vidéo.
-- Réduire la coordination manuelle via des transitions de tâches basées sur des règles.
-- Garder un flux compréhensible pour des profils non techniques.
+- Une **extension Chrome avec overlay d’enregistrement**, qui capture l’écran et les gestes du curseur.
+- Des **transcriptions et des ancres visuelles** qui relient chaque tâche à un horodatage et à une position dans l’enregistrement.
+- Un **tableau de tâches et un tableau de bord support**, sur un backend React et Supabase.
+- Une interface **localisée en 20 langues**, sur le site, le popup et l’overlay, avec des tests Playwright pour l’extension.
 
-## Statut
+## Où en est le projet
 
-Le contenu public de l’étude de cas est en « coming soon » pendant la consolidation des détails d’implémentation.
+TaskClip fonctionne comme prototype. Je l’ai mis en pause mi-2026 pour me concentrer sur le lancement de Wishfora, PromptVar et ViewportKit, et une bonne partie de ce que j’y ai appris sur les extensions a servi directement pour leurs deux extensions Chrome.

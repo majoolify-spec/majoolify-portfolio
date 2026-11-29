@@ -52,7 +52,7 @@ export const siteSettingsSchema = z.object({
   }),
   socials: z.array(socialLinkSchema).min(1),
   services: z.array(serviceOfferingSchema).min(1),
-  testimonials: z.array(testimonialSchema).min(1),
+  testimonials: z.array(testimonialSchema).default([]),
   seo: z.object({
     siteUrl: z.string().url(),
     defaultTitle: z.string().min(1),
@@ -128,7 +128,14 @@ export const homeContentSchema = z.object({
     title: z.string().min(1),
     body: z.array(z.string().min(1)).min(1),
   }),
-  testimonials: z.object({
+  testimonials: z
+    .object({
+      eyebrow: z.string().min(1),
+      title: z.string().min(1),
+      intro: z.string().min(1),
+    })
+    .optional(),
+  otherWork: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
     intro: z.string().min(1),
@@ -142,9 +149,11 @@ export const homeContentSchema = z.object({
   }),
 });
 
+const localizableTextSchema = z.union([z.string().min(1), localeTextSchema]);
+
 const caseStudyOutcomeSchema = z.object({
   label: localeTextSchema,
-  value: z.string().min(1),
+  value: localizableTextSchema,
 });
 
 export const caseStudyMetaSchema = z.object({
@@ -152,9 +161,11 @@ export const caseStudyMetaSchema = z.object({
   status: z.enum(["live", "draft", "coming-soon"]),
   privacy: z.enum(["public", "redacted"]),
   featured: z.boolean(),
+  order: z.number().int().optional(),
   year: z.number().int().positive(),
-  clientLabel: z.string().min(1),
-  role: z.string().min(1),
+  clientLabel: localizableTextSchema,
+  role: localizableTextSchema,
+  icon: z.string().startsWith("/").optional(),
   services: z.array(z.string().min(1)).min(1),
   stack: z.array(z.string().min(1)).min(1),
   previewMedia: z.array(mediaAssetSchema).min(1),
@@ -162,7 +173,10 @@ export const caseStudyMetaSchema = z.object({
   title: localeTextSchema,
   summary: localeTextSchema,
   outcomes: z.array(caseStudyOutcomeSchema).min(1),
+  highlights: z.array(localeTextSchema).default([]),
   publicLinks: z.object({
+    liveUrl: z.string().url().optional(),
+    designUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
     repoUrl: z.string().url().optional(),
   }),
@@ -175,6 +189,7 @@ export type Testimonial = z.infer<typeof testimonialSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type CaseStudyMeta = z.infer<typeof caseStudyMetaSchema>;
+export type LocalizableText = z.infer<typeof localizableTextSchema>;
 export type CaseStudyBody = {
   en: string;
   fr: string;

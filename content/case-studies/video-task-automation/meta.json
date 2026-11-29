@@ -2,18 +2,26 @@
   "slug": "video-task-automation",
   "status": "live",
   "privacy": "public",
-  "featured": true,
+  "featured": false,
   "year": 2026,
-  "clientLabel": "Video Task Automation",
-  "role": "Workflow architecture and frontend orchestration",
+  "clientLabel": {
+    "en": "Own product · paused prototype",
+    "fr": "Produit maison · prototype en pause"
+  },
+  "role": {
+    "en": "Product design and extension prototype",
+    "fr": "Design produit et prototype d’extension"
+  },
   "services": [
-    "AI prompt workflow design",
-    "Next.js product engineering"
+    "Chrome extensions",
+    "AI features and workflows"
   ],
   "stack": [
-    "Next.js",
-    "Automation workflows",
-    "Task orchestration"
+    "React",
+    "Vite",
+    "Chrome extension",
+    "Supabase",
+    "Playwright"
   ],
   "previewMedia": [
     {
@@ -23,39 +31,52 @@
       "height": 1447
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "/uploads/portfolio/taskclip-review.webp",
+      "alt": "TaskClip extension reviewing tasks extracted from a recording",
+      "width": 390,
+      "height": 600
+    }
+  ],
   "title": {
-    "en": "Video Task Automation",
-    "fr": "Automatisation des tâches vidéo"
+    "en": "TaskClip",
+    "fr": "TaskClip"
   },
   "summary": {
-    "en": "An automation-oriented product concept for managing repeatable video workflows from task intake to output delivery.",
-    "fr": "Un concept produit orienté automatisation pour gérer des workflows vidéo répétables, de l’entrée des tâches jusqu’à la livraison."
+    "en": "A workspace that turns screen recordings into reviewable tasks, with a recording overlay, transcripts and a task board. Built as a working prototype in 20 languages, then paused to focus on the three launched products.",
+    "fr": "Un espace de travail qui transforme des enregistrements d’écran en tâches à valider, avec overlay d’enregistrement, transcriptions et tableau de tâches. Prototype fonctionnel en 20 langues, mis en pause pour se concentrer sur les trois produits lancés."
   },
   "outcomes": [
     {
       "label": {
-        "en": "Outcome",
-        "fr": "Résultat"
+        "en": "Languages",
+        "fr": "Langues"
       },
-      "value": "Workflow automation blueprint"
+      "value": "20"
     },
     {
       "label": {
-        "en": "Focus",
-        "fr": "Focus"
+        "en": "Format",
+        "fr": "Format"
       },
-      "value": "Task reliability and throughput"
+      "value": {
+        "en": "Extension + web",
+        "fr": "Extension + web"
+      }
     },
     {
       "label": {
-        "en": "Positioning",
-        "fr": "Positionnement"
+        "en": "Status",
+        "fr": "Statut"
       },
-      "value": "Productized operations concept"
+      "value": {
+        "en": "Paused prototype",
+        "fr": "Prototype en pause"
+      }
     }
   ],
   "publicLinks": {
-    "demoUrl": "https://www.figma.com/design/xJfJiMX6WDEOC8UgfSwdPm/Video-Task-Automation5"
+    "designUrl": "https://www.figma.com/design/xJfJiMX6WDEOC8UgfSwdPm/Video-Task-Automation5"
   }
 }

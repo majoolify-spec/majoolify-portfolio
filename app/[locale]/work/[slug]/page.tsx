@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import {
   getCaseStudyDetail,
   getVisibleCaseStudySlugs,
   getSiteSettings,
   resolveLocale,
 } from "../../../../lib/content";
-import { alternateLocale, locales } from "../../../../lib/locale";
+import { alternateLocale, localizeText, locales } from "../../../../lib/locale";
 import {
   getCaseStudyLanguageAlternates,
   getCaseStudyPath,
@@ -17,6 +17,7 @@ import {
   toAbsoluteUrl,
 } from "../../../../lib/seo";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../../../../lib/ui-classes";
+import { hostnameOf } from "../../../../lib/case-study-order";
 import { shouldShowAdminDashboardLink } from "../../../../lib/admin-environment";
 import { LocaleSwitch, PublicFooter } from "../../../../components/site-chrome";
 
@@ -85,6 +86,7 @@ export default async function CaseStudyPage({
   ]);
 
   const preview = meta.previewMedia[0];
+  const en = resolvedLocale === "en";
   const isRedacted = meta.privacy === "redacted";
   const canonicalUrl = getCaseStudyUrl(site.seo.siteUrl, resolvedLocale, slug);
   const caseStudyJsonLd = {
@@ -115,7 +117,7 @@ export default async function CaseStudyPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
       />
-      <header className="border-b border-black/5 bg-[rgba(247,240,228,0.8)] backdrop-blur-xl">
+      <header className="border-b border-black/5 bg-[rgba(243,241,236,0.86)] backdrop-blur-md">
         <div className="shell flex flex-wrap items-center justify-between gap-3 py-4">
           <Link
             href={`/${resolvedLocale}`}
@@ -135,95 +137,89 @@ export default async function CaseStudyPage({
         </div>
       </header>
 
-      <div className="shell py-10">
-        <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+      <div className="shell py-10 md:py-14">
+        <section>
+          <div className="flex items-center gap-3">
+            {meta.icon ? (
+              <Image src={meta.icon} alt="" width={44} height={44} className="rounded-[11px] border border-[var(--border)]" />
+            ) : null}
             <p className="section-kicker">
-              {meta.clientLabel} • {meta.year}
+              {localizeText(meta.clientLabel, resolvedLocale)} · {meta.year}
             </p>
-            <h1 className="section-title mt-4 text-[3rem] md:text-[4.6rem]">
-              {meta.title[resolvedLocale]}
-            </h1>
-            <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-[var(--muted)]">
+          </div>
+          <h1 className="display-title mt-6">{meta.title[resolvedLocale]}</h1>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <p className="max-w-2xl text-pretty text-lg leading-8 text-[var(--muted)] md:text-xl md:leading-9">
               {meta.summary[resolvedLocale]}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {meta.stack.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-strong)]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              {!isRedacted && meta.publicLinks.liveUrl ? (
+                <a href={meta.publicLinks.liveUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
+                  {en ? "Visit" : "Visiter"} {hostnameOf(meta.publicLinks.liveUrl)}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : null}
               {!isRedacted && meta.publicLinks.demoUrl ? (
-                <a
-                  href={meta.publicLinks.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={BUTTON_PRIMARY}
-                >
-                  Live demo
+                <a href={meta.publicLinks.demoUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
+                  {en ? "Live demo" : "Démo en ligne"}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : null}
+              {!isRedacted && meta.publicLinks.designUrl ? (
+                <a href={meta.publicLinks.designUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_SECONDARY}>
+                  {en ? "Figma file" : "Fichier Figma"}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
               {!isRedacted && meta.publicLinks.repoUrl ? (
-                <a
-                  href={meta.publicLinks.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={BUTTON_SECONDARY}
-                >
-                  Repository
+                <a href={meta.publicLinks.repoUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_SECONDARY}>
+                  {en ? "Repository" : "Dépôt"}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
             </div>
           </div>
 
-          <div className="glass-panel overflow-hidden rounded-[2rem]">
-            <div className="relative aspect-[16/11]">
-              <Image
-                src={preview.src}
-                alt={preview.alt}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                priority
-              />
-            </div>
-            <div className="grid gap-4 p-6 md:grid-cols-2">
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-                  {resolvedLocale === "en" ? "Role" : "Rôle"}
-                </p>
-                <p className="mt-2 font-semibold">{meta.role}</p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-                  {resolvedLocale === "en" ? "Services" : "Services"}
-                </p>
-                <p className="mt-2 font-semibold">{meta.services.join(" • ")}</p>
-              </div>
-            </div>
+          <div className="product-media mt-10">
+            <Image
+              src={preview.src}
+              alt={preview.alt}
+              width={preview.width}
+              height={preview.height}
+              className="block h-auto w-full"
+              sizes="(min-width: 1240px) 1240px, 100vw"
+              priority
+            />
           </div>
         </section>
 
-        <section className="mt-8 grid gap-4 md:grid-cols-3">
-          {meta.outcomes.map((outcome) => (
-            <div key={`${outcome.label.en}-${outcome.value}`} className="glass-panel rounded-[1.6rem] p-5">
-              <p className="text-sm uppercase tracking-[0.18em] text-[var(--muted)]">
+        <section className="stat-band mt-10">
+          {meta.outcomes.slice(0, 3).map((outcome) => (
+            <div key={outcome.label.en}>
+              <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
                 {outcome.label[resolvedLocale]}
               </p>
-              <p className="mt-3 text-2xl font-semibold">{outcome.value}</p>
+              <p className="mt-2 text-2xl font-bold tracking-[-0.03em]">
+                {localizeText(outcome.value, resolvedLocale)}
+              </p>
             </div>
           ))}
+          <div>
+            <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">{en ? "Role" : "Rôle"}</p>
+            <p className="mt-2 font-semibold leading-snug">{localizeText(meta.role, resolvedLocale)}</p>
+          </div>
         </section>
 
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {meta.stack.map((item) => (
+            <span key={item} className="chip">
+              {item}
+            </span>
+          ))}
+        </div>
+
         {isRedacted ? (
-          <section className="glass-panel mt-8 rounded-[1.8rem] p-5">
+          <section className="glass-panel mt-8 rounded-[1.25rem] p-5">
             <div className="flex gap-3">
               <Lock className="mt-1 h-5 w-5 text-[var(--secondary)]" />
               <div>
@@ -246,26 +242,49 @@ export default async function CaseStudyPage({
 
         {meta.gallery.length > 0 ? (
           <section className="mt-14">
-            <h2 className="section-title text-[2.4rem] md:text-[3.2rem]">
+            <h2 className="section-title">
               {resolvedLocale === "en" ? "Selected visuals" : "Visuels sélectionnés"}
             </h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {meta.gallery.map((asset) => (
-                <div key={asset.src} className="glass-panel overflow-hidden rounded-[1.8rem]">
-                  <div className="relative aspect-[16/10]">
+            <div className="mt-8 grid grid-cols-2 items-start gap-4 md:grid-cols-4">
+              {meta.gallery.map((asset) => {
+                const isPortrait = asset.height > asset.width;
+                return (
+                  <div
+                    key={asset.src}
+                    className={`product-media ${isPortrait ? "col-span-1" : "col-span-2"}`}
+                  >
                     <Image
                       src={asset.src}
                       alt={asset.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={asset.width}
+                      height={asset.height}
+                      className="block h-auto w-full"
+                      sizes={isPortrait ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 768px) 50vw, 100vw"}
                     />
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         ) : null}
+
+        <section className="ink-panel mt-20 rounded-[1.5rem] p-7 md:p-12">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="section-kicker on-ink-soft">{en ? "Your product next" : "Votre produit ensuite"}</p>
+              <h2 className="section-title mt-5 max-w-2xl text-white">
+                {en ? "Want something like this built?" : "Envie d’un produit comme celui-ci ?"}
+              </h2>
+            </div>
+            <Link
+              href={`/${resolvedLocale}#contact`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[var(--foreground)]"
+            >
+              {en ? "Start a project" : "Lancer un projet"}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
       </div>
 
       <PublicFooter locale={resolvedLocale} site={site} />
