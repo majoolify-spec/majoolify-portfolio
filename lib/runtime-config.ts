@@ -35,7 +35,7 @@ export function getRuntimeConfigStatus(): RuntimeConfigStatus {
   ]);
 
   const contactMissing = collectMissing([
-    "RESEND_API_KEY",
+    "BREVO_API_KEY",
     "CONTACT_FROM_EMAIL",
     "CONTACT_TO_EMAIL",
   ]);

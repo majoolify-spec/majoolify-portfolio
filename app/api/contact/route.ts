@@ -1,5 +1,6 @@
-import { Resend } from "resend";
 import { z } from "zod";
+
+const BREVO_SEND_URL = "https://api.brevo.com/v3/smtp/email";
 
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -82,26 +83,37 @@ export async function POST(request: Request) {
       : `Nouvelle demande Majoolify de ${name}`;
 
   if (
-    process.env.RESEND_API_KEY &&
+    process.env.BREVO_API_KEY &&
     process.env.CONTACT_FROM_EMAIL &&
     process.env.CONTACT_TO_EMAIL
   ) {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-
     try {
-      await resend.emails.send({
-        from: process.env.CONTACT_FROM_EMAIL,
-        to: process.env.CONTACT_TO_EMAIL,
-        replyTo: email,
-        subject,
-        text: [
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Company: ${company || "n/a"}`,
-          "",
-          brief,
-        ].join("\n"),
+      const response = await fetch(BREVO_SEND_URL, {
+        method: "POST",
+        headers: {
+          accept: "application/json",
+          "content-type": "application/json",
+          "api-key": process.env.BREVO_API_KEY,
+        },
+        body: JSON.stringify({
+          sender: { name: "Majoolify portfolio", email: process.env.CONTACT_FROM_EMAIL },
+          to: [{ email: process.env.CONTACT_TO_EMAIL }],
+          replyTo: { email, name },
+          subject,
+          textContent: [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Company: ${company || "n/a"}`,
+            "",
+            brief,
+          ].join("\n"),
+        }),
       });
+
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        throw new Error(`Brevo responded ${response.status}: ${detail.slice(0, 300)}`);
+      }
     } catch (error) {
       console.error("[contact] delivery failed", {
         message: error instanceof Error ? error.message : "Unknown error",

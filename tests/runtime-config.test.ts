@@ -20,9 +20,9 @@ describe("getRuntimeConfigStatus", () => {
     process.env.GITHUB_CONTENTS_TOKEN = "token";
     process.env.GITHUB_REPO_OWNER = "owner";
     process.env.GITHUB_REPO_NAME = "repo";
-    process.env.RESEND_API_KEY = "resend";
-    process.env.CONTACT_FROM_EMAIL = "portfolio@majoolify.com";
-    process.env.CONTACT_TO_EMAIL = "ahmed@majoolify.com";
+    process.env.BREVO_API_KEY = "brevo";
+    process.env.CONTACT_FROM_EMAIL = "noreply@promptvar.com";
+    process.env.CONTACT_TO_EMAIL = "majoolify@gmail.com";
     process.env.ADMIN_PUBLISH_DRY_RUN = "0";
 
     const status = getRuntimeConfigStatus();

@@ -39,7 +39,7 @@ Set in Vercel (Production environment):
 - `GITHUB_REPO_OWNER`
 - `GITHUB_REPO_NAME`
 - `GITHUB_REPO_BRANCH` (optional)
-- `RESEND_API_KEY`
+- `BREVO_API_KEY`
 - `CONTACT_FROM_EMAIL`
 - `CONTACT_TO_EMAIL`
 
@@ -48,10 +48,10 @@ Do not set development-only toggles in production:
 - `ADMIN_BYPASS_TOKEN`
 - `ADMIN_PUBLISH_DRY_RUN`
 
-## 4) Configure Resend sender
+## 4) Configure Brevo sender
 
-- Verify the sending domain in Resend.
-- Ensure `CONTACT_FROM_EMAIL` belongs to that verified domain.
+- Use a sender verified in Brevo (currently `noreply@promptvar.com`).
+- Set `CONTACT_FROM_EMAIL` to that sender. If the Brevo key has IP restrictions, allow Vercel or turn them off.
 - Test an inquiry submission from `/en` or `/fr`.
 
 ## 5) Deploy

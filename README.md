@@ -9,7 +9,7 @@ Agency-first portfolio for **Majoolify** (Ahmed Majoul), built with Next.js App 
 - Auth.js (GitHub OAuth)
 - Zod validation
 - MDX case-study bodies
-- Resend contact delivery
+- Brevo contact delivery
 
 ## Routes
 
@@ -72,7 +72,7 @@ Required for GitHub content publishing:
 - optional: `GITHUB_REPO_BRANCH`
 
 Required for contact email delivery:
-- `RESEND_API_KEY`
+- `BREVO_API_KEY`
 - `CONTACT_FROM_EMAIL`
 - `CONTACT_TO_EMAIL`
 
