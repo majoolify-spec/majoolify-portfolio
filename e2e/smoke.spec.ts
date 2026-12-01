@@ -43,6 +43,30 @@ test("@smoke renders standalone public pages", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Privacy notice/i })).toBeVisible();
 });
 
+test("@smoke switches theme and remembers it across pages", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/en");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+
+  await page.getByRole("button", { name: /Switch to dark mode/i }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+
+  await page.goto("/en/about");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: /Switch to light mode/i })).toBeVisible();
+});
+
+test("@smoke presents Ahmed and his skills", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { name: /I design the product, then I build it/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Browser extensions/i })).toBeVisible();
+
+  await page.goto("/en/about");
+  await expect(page.getByRole("heading", { level: 1, name: /Ahmed Majoul/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What I can do for your product/i })).toBeVisible();
+});
+
 test("@smoke opens the dev admin route without authentication", async ({ page }) => {
   await page.goto("/admin");
   await expect(page.getByRole("heading", { name: /Majoolify backoffice/i })).toBeVisible();

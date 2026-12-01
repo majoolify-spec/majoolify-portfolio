@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { trackEvent } from "../lib/analytics";
 import { BUTTON_PRIMARY_DISABLED, PANEL_SPACIOUS } from "../lib/ui-classes";
 
 type ContactFormProps = {
@@ -69,6 +70,7 @@ export function ContactForm({
 
       setStatus("success");
       setMessage(successMessage);
+      trackEvent("generate_lead", { form: "contact", locale });
       formRef.current?.reset();
     } catch (error) {
       setStatus("error");
@@ -99,7 +101,7 @@ export function ContactForm({
             name="name"
             autoComplete="name"
             maxLength={120}
-            className="w-full rounded-full border border-[var(--border)] bg-white/80 px-4 py-3"
+            className="w-full rounded-full field px-4 py-3"
           />
         </label>
         <label className="block">
@@ -110,7 +112,7 @@ export function ContactForm({
             name="email"
             autoComplete="email"
             maxLength={120}
-            className="w-full rounded-full border border-[var(--border)] bg-white/80 px-4 py-3"
+            className="w-full rounded-full field px-4 py-3"
           />
         </label>
       </div>
@@ -120,7 +122,7 @@ export function ContactForm({
           name="company"
           autoComplete="organization"
           maxLength={160}
-          className="w-full rounded-full border border-[var(--border)] bg-white/80 px-4 py-3"
+          className="w-full rounded-full field px-4 py-3"
         />
       </label>
       <label className="mt-4 block">
@@ -130,7 +132,7 @@ export function ContactForm({
           name="brief"
           rows={6}
           maxLength={5000}
-          className="w-full rounded-[1.5rem] border border-[var(--border)] bg-white/80 px-4 py-3"
+          className="w-full rounded-[1.5rem] field px-4 py-3"
         />
       </label>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

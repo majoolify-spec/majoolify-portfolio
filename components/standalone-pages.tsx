@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { ContactForm } from "./contact-form";
+import { CapabilityGrid, ProfileCard, ProfileFacts } from "./profile-sections";
+import { AnalyticsConsentControls } from "./site-analytics";
 import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
-import { alternateLocale, localizeCopy, type Locale } from "../lib/locale";
+import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
+import { alternateLocale, localizeCopy, localizeText, type Locale } from "../lib/locale";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
-import { BUTTON_SECONDARY, PANEL_SPACIOUS, PANEL_STANDARD } from "../lib/ui-classes";
+import { buildProfileJsonLd, serializeJsonLd } from "../lib/site-metadata";
+import { BUTTON_SECONDARY, PANEL_STANDARD } from "../lib/ui-classes";
 
 type SharedPageProps = {
   locale: Locale;
@@ -200,41 +204,128 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
   );
 }
 
-export function AboutPage({ locale, site, home }: SharedPageProps) {
+export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProps) {
+  const en = locale === "en";
+  const { shipped } = splitCaseStudies(caseStudies);
+  const profileJsonLd = buildProfileJsonLd(site, locale);
+
   return (
     <PageShell locale={locale} site={site} home={home} segment="about">
-      <PageHero
-        eyebrow={home.story.eyebrow}
-        title={home.story.title}
-        intro={localizeCopy(site.brand.overview, locale)}
-        aside={
-          <>
-            <p className="section-kicker">
-              {locale === "en" ? "Studio" : "Studio"}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd) }} />
+
+      <section className="shell py-12 md:py-20">
+        <div className="profile-grid">
+          <div className="lg:order-2">
+            <p className="section-kicker">{home.story.eyebrow}</p>
+            <h1 className="display-title mt-6">
+              {site.brand.founder}
+              <span className="mt-4 block text-[clamp(1.4rem,2.6vw,2.1rem)] leading-tight tracking-[-0.03em] text-[var(--accent-strong)]">
+                {localizeCopy(site.profile.role, locale)}
+              </span>
+            </h1>
+            <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-[var(--muted)] md:text-xl md:leading-9">
+              {localizeCopy(site.profile.intro, locale)}
             </p>
-            <p className="mt-3 text-xl font-semibold">{site.brand.legalName}</p>
-            <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-              {site.brand.founder} - {site.brand.location}
-            </p>
-          </>
-        }
-      />
-      <section className="shell grid gap-6 pb-16 lg:grid-cols-[1.05fr_0.95fr]">
-        <article className={PANEL_SPACIOUS}>
-          <p className="section-kicker">{home.story.eyebrow}</p>
-          <div className="mt-5 space-y-5 text-base leading-8 text-[var(--muted)]">
+          </div>
+          <div className="lg:order-1">
+            <ProfileCard site={site} locale={locale} />
+          </div>
+        </div>
+      </section>
+
+      <section className="shell grid gap-10 pb-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <article>
+          <h2 className="section-title text-[clamp(2rem,3.4vw,2.9rem)]">{home.story.title}</h2>
+          <div className="mt-6 space-y-5 text-pretty text-base leading-8 text-[var(--muted)]">
             {home.story.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </article>
-        <div className="space-y-4">
-          {home.credibility.items.map((item) => (
-            <div key={item} className={PANEL_STANDARD}>
-              <ShieldCheck className="h-5 w-5 text-[var(--accent-strong)]" />
+        <div className="lg:pt-3">
+          <ProfileFacts site={site} locale={locale} />
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title" className="shell scroll-mt-28 py-16">
+        <p className="section-kicker">{en ? "Skills" : "Compétences"}</p>
+        <h2 id="skills-title" className="section-title mt-5">
+          {en ? "What I can do for your product." : "Ce que je peux faire pour votre produit."}
+        </h2>
+        <div className="mt-10">
+          <CapabilityGrid capabilities={site.profile.capabilities} locale={locale} />
+        </div>
+      </section>
+
+      {shipped.length > 0 ? (
+        <section aria-labelledby="track-record-title" className="shell py-12">
+          <p className="section-kicker">{en ? "Track record" : "Réalisations"}</p>
+          <h2 id="track-record-title" className="section-title mt-5">
+            {en ? "Proof, live on the web." : "La preuve, en ligne."}
+          </h2>
+          <ol className="mt-10 border-t border-[var(--foreground)]">
+            {shipped.map((study) => (
+              <li
+                key={study.slug}
+                className="grid gap-3 border-b border-[var(--border)] py-6 md:grid-cols-[6rem_1fr_auto] md:items-center md:gap-8"
+              >
+                <p className="text-sm font-semibold tracking-[0.12em] text-[var(--accent-strong)]">{study.year}</p>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-bold tracking-[-0.02em]">
+                    <Link href={`/${locale}/work/${study.slug}`} className="hover:text-[var(--accent-strong)]">
+                      {localizeCopy(study.title, locale)}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-pretty text-sm leading-6 text-[var(--muted)]">
+                    {localizeText(study.role, locale)}
+                  </p>
+                </div>
+                {study.publicLinks.liveUrl ? (
+                  <a
+                    href={study.publicLinks.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${BUTTON_SECONDARY} w-fit`}
+                  >
+                    {hostnameOf(study.publicLinks.liveUrl)}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <section className="shell grid gap-4 py-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p className="section-kicker">{home.expertise.eyebrow}</p>
+          <h2 className="section-title mt-5 text-[clamp(2rem,3.4vw,2.9rem)]">{home.expertise.title}</h2>
+          <p className="mt-4 text-pretty leading-7 text-[var(--muted)]">{home.expertise.intro}</p>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {[...home.expertise.points, ...home.credibility.items.slice(1)].map((item) => (
+            <li key={item} className={PANEL_STANDARD}>
+              <ShieldCheck className="h-5 w-5 text-[var(--accent-strong)]" aria-hidden />
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{item}</p>
-            </div>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      <section className="shell pt-12">
+        <div className="ink-panel flex flex-col gap-6 rounded-[1.5rem] p-7 md:flex-row md:items-end md:justify-between md:p-12">
+          <div>
+            <p className="section-kicker on-ink-soft">{home.contact.eyebrow}</p>
+            <h2 className="section-title mt-5 max-w-2xl text-white">{home.contact.title}</h2>
+          </div>
+          <Link
+            href={`/${locale}/contact`}
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
+          >
+            {home.hero.primaryCtaLabel}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
     </PageShell>
@@ -299,6 +390,38 @@ export function PrivacyPage({ locale, site, home }: SharedPageProps) {
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{section.body}</p>
           </article>
         ))}
+        <article id="analytics" className={`${PANEL_STANDARD} scroll-mt-28 md:col-span-2`}>
+          <h2 className="text-2xl font-semibold">{locale === "en" ? "Analytics" : "Mesure d’audience"}</h2>
+          <div className="mt-4 max-w-3xl space-y-3 text-sm leading-7 text-[var(--muted)]">
+            {locale === "en" ? (
+              <>
+                <p>
+                  With your permission, Google Analytics sets cookies to count visits and see which pages are read.
+                  It is never used for advertising, and nothing loads until you choose Allow.
+                </p>
+                <p>
+                  A cookie-free counter (Umami) may record page views and contact-form submissions without
+                  identifying you. It stays off if you decline below or your browser sends Global Privacy Control.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Avec votre accord, Google Analytics dépose des cookies pour compter les visites et voir quelles pages
+                  sont lues. Il n’est jamais utilisé à des fins publicitaires, et rien ne se charge avant votre accord.
+                </p>
+                <p>
+                  Un compteur sans cookie (Umami) peut enregistrer les pages vues et les envois du formulaire de
+                  contact sans vous identifier. Il reste désactivé si vous refusez ci-dessous ou si votre navigateur
+                  envoie le signal Global Privacy Control.
+                </p>
+              </>
+            )}
+          </div>
+          <div className="mt-6">
+            <AnalyticsConsentControls locale={locale} />
+          </div>
+        </article>
       </section>
     </PageShell>
   );

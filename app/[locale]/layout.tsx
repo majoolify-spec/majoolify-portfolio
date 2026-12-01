@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { SiteAnalytics } from "../../components/site-analytics";
 import { getSiteSettings } from "../../lib/content";
 import { fontClassNames } from "../../lib/fonts";
 import { isLocale, locales, type Locale } from "../../lib/locale";
-import { buildRootMetadata, siteViewport } from "../../lib/site-metadata";
+import { buildRootMetadata, publicSiteViewport } from "../../lib/site-metadata";
+import { themeInitScript } from "../../lib/theme";
 import "../globals.css";
 
 // The public site's root layout lives under [locale] so <html lang> matches the page language.
-export const viewport = siteViewport;
+export const viewport = publicSiteViewport;
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -35,14 +37,23 @@ export default async function LocaleRootLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
+  const resolvedLocale = toLocale(locale);
 
   return (
+    // The theme script sets data-theme before hydration, so React must not flag the difference.
     <html
-      lang={toLocale(locale)}
+      lang={resolvedLocale}
       className={`${fontClassNames} h-full scroll-smooth antialiased`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
-      <body className="min-h-full">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full">
+        {children}
+        <SiteAnalytics locale={resolvedLocale} />
+      </body>
     </html>
   );
 }

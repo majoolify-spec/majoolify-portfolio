@@ -2,7 +2,7 @@
 // scripts/generate-brand-assets.py draws the same geometry for the icons and share images; keep them in sync.
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden focusable="false">
+    <svg viewBox="0 0 100 100" className={`brand-mark ${className ?? ""}`} aria-hidden focusable="false">
       <rect width="100" height="100" rx="20" fill="#141414" />
       <rect x="8" y="26" width="84" height="66" rx="12" fill="#ffffff" />
       <circle cx="18" cy="14" r="5" fill="#e5481c" />

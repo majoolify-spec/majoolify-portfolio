@@ -18,6 +18,116 @@
       "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il conçoit, développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même."
     }
   },
+  "profile": {
+    "role": {
+      "en": "Product designer and full-stack engineer",
+      "fr": "Designer produit et ingénieur full-stack"
+    },
+    "headline": {
+      "en": "I design the product, then I build it.",
+      "fr": "Je conçois le produit, puis je le développe."
+    },
+    "intro": {
+      "en": "I'm Ahmed Majoul. I design products in Figma and build them myself: the web app, the backend, the Chrome extension and the mobile app. Because one person owns both design and code, decisions get made once and ship fast.",
+      "fr": "Je suis Ahmed Majoul. Je conçois des produits dans Figma et je les développe moi-même : l’application web, le backend, l’extension Chrome et l’application mobile. Comme une seule personne porte le design et le code, chaque décision n’est prise qu’une fois et part vite en production."
+    },
+    "languages": [
+      { "en": "English", "fr": "Anglais" },
+      { "en": "French", "fr": "Français" }
+    ],
+    "facts": [
+      {
+        "label": { "en": "Based in", "fr": "Basé à" },
+        "value": { "en": "Tunis, Tunisia · works remotely", "fr": "Tunis, Tunisie · en télétravail" }
+      },
+      {
+        "label": { "en": "Shipped in 2026", "fr": "Lancés en 2026" },
+        "value": { "en": "3 products, 2 Chrome extensions, 1 Android app", "fr": "3 produits, 2 extensions Chrome, 1 app Android" }
+      },
+      {
+        "label": { "en": "Automated tests written", "fr": "Tests automatisés écrits" },
+        "value": { "en": "2,400+ across PromptVar and ViewportKit", "fr": "Plus de 2 400 dans PromptVar et ViewportKit" }
+      },
+      {
+        "label": { "en": "Replies within", "fr": "Répond sous" },
+        "value": { "en": "24 hours", "fr": "24 heures" }
+      }
+    ],
+    "capabilities": [
+      {
+        "slug": "product-design",
+        "title": { "en": "Product and UI design", "fr": "Design produit et UI" },
+        "summary": {
+          "en": "User flows, interfaces and design systems in Figma, tested as clickable prototypes before any code.",
+          "fr": "Parcours, interfaces et design systems dans Figma, testés en prototype cliquable avant la moindre ligne de code."
+        },
+        "tools": ["Figma", "FigJam", "Design systems", "Prototyping", "UX writing"]
+      },
+      {
+        "slug": "frontend",
+        "title": { "en": "Front-end engineering", "fr": "Développement front-end" },
+        "summary": {
+          "en": "Fast, accessible and multilingual interfaces in React and Next.js, typed end to end.",
+          "fr": "Des interfaces rapides, accessibles et multilingues en React et Next.js, typées de bout en bout."
+        },
+        "tools": ["TypeScript", "React 19", "Next.js 16", "Tailwind CSS", "Vite"]
+      },
+      {
+        "slug": "backend",
+        "title": { "en": "Back-end, data and auth", "fr": "Backend, données et authentification" },
+        "summary": {
+          "en": "Postgres schemas, sign-in, edge functions, storage, payments and transactional email.",
+          "fr": "Schémas Postgres, connexion, edge functions, stockage, paiements et e-mails transactionnels."
+        },
+        "tools": ["Supabase", "PostgreSQL", "Edge Functions", "Node.js", "Paddle", "Brevo"]
+      },
+      {
+        "slug": "extensions",
+        "title": { "en": "Browser extensions", "fr": "Extensions de navigateur" },
+        "summary": {
+          "en": "Manifest V3 Chrome extensions with side panels, content scripts and sign-in shared with the web app.",
+          "fr": "Extensions Chrome Manifest V3 avec panneaux latéraux, content scripts et connexion partagée avec l’application web."
+        },
+        "tools": ["Chrome MV3", "Side Panel API", "Content scripts", "Chrome Web Store"]
+      },
+      {
+        "slug": "mobile",
+        "title": { "en": "Mobile apps", "fr": "Applications mobiles" },
+        "summary": {
+          "en": "Android and iOS apps that share code, translations and design tokens with the web app.",
+          "fr": "Des apps Android et iOS qui partagent code, traductions et design tokens avec l’application web."
+        },
+        "tools": ["Expo", "React Native", "Expo Router", "EAS Build", "Capacitor", "Google Play"]
+      },
+      {
+        "slug": "ai",
+        "title": { "en": "AI features and automation", "fr": "IA et automatisation" },
+        "summary": {
+          "en": "LLM features, MCP servers and agent workflows, with guardrails, human review and predictable costs.",
+          "fr": "Fonctions LLM, serveurs MCP et workflows d’agents, avec garde-fous, validation humaine et coûts prévisibles."
+        },
+        "tools": ["LLM APIs", "MCP servers", "Prompt design", "AI coding agents"]
+      },
+      {
+        "slug": "quality",
+        "title": { "en": "Testing and quality", "fr": "Tests et qualité" },
+        "summary": {
+          "en": "Unit and end-to-end tests, plus accessibility, security and performance audits before each release.",
+          "fr": "Tests unitaires et de bout en bout, plus des audits d’accessibilité, de sécurité et de performance avant chaque version."
+        },
+        "tools": ["Vitest", "Playwright", "Lighthouse", "Accessibility audits"]
+      },
+      {
+        "slug": "launch",
+        "title": { "en": "Launch, SEO and growth", "fr": "Lancement, SEO et croissance" },
+        "summary": {
+          "en": "Deployment, domains, multilingual SEO, analytics, store listings and launch assets.",
+          "fr": "Déploiement, domaines, SEO multilingue, mesure d’audience, fiches store et visuels de lancement."
+        },
+        "tools": ["Vercel", "Search Console", "SEO in 42 languages", "Analytics", "Store listings"]
+      }
+    ]
+  },
   "contact": {
     "email": "majoolify@gmail.com",
     "whatsapp": "+216 92 036 046",

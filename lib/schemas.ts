@@ -32,6 +32,24 @@ export const testimonialSchema = z.object({
   quote: localeTextSchema,
 });
 
+export const capabilitySchema = z.object({
+  slug: z.string().min(1),
+  title: localeTextSchema,
+  summary: localeTextSchema,
+  tools: z.array(z.string().min(1)).min(1),
+});
+
+/** Who is behind the studio: shown on the home page and the about page. */
+export const profileSchema = z.object({
+  role: localeTextSchema,
+  headline: localeTextSchema,
+  intro: localeTextSchema,
+  portrait: mediaAssetSchema.optional(),
+  languages: z.array(localeTextSchema).min(1),
+  facts: z.array(z.object({ label: localeTextSchema, value: localeTextSchema })).default([]),
+  capabilities: z.array(capabilitySchema).min(1),
+});
+
 export const siteSettingsSchema = z.object({
   brand: z.object({
     name: z.string().min(1),
@@ -43,6 +61,7 @@ export const siteSettingsSchema = z.object({
     overview: localeTextSchema,
     legalBlurb: localeTextSchema,
   }),
+  profile: profileSchema,
   contact: z.object({
     email: z.string().email(),
     whatsapp: z.string().min(1),
@@ -187,6 +206,8 @@ export type MediaAsset = z.infer<typeof mediaAssetSchema>;
 export type ServiceOffering = z.infer<typeof serviceOfferingSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
+export type Profile = z.infer<typeof profileSchema>;
+export type Capability = z.infer<typeof capabilitySchema>;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type CaseStudyMeta = z.infer<typeof caseStudyMetaSchema>;
 export type LocalizableText = z.infer<typeof localizableTextSchema>;

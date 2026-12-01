@@ -54,6 +54,17 @@ Do not set development-only toggles in production:
 - Set `CONTACT_FROM_EMAIL` to that sender. If the Brevo key has IP restrictions, allow Vercel or turn them off.
 - Test an inquiry submission from `/en` or `/fr`.
 
+## 4b) Search Console and analytics (optional, all off when unset)
+
+- `GOOGLE_SITE_VERIFICATION`: the `content` value of Google's HTML-tag verification. Not needed when the
+  `majoolify.com` Domain property is verified by DNS TXT record (DNS is on Vercel).
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (`G-…`): Google Analytics 4. It loads only after a visitor clicks Allow in
+  the consent banner; the choice can be changed at `/en/privacy#analytics`. Contact-form sends are tracked as
+  `generate_lead`, so mark that event as a key event in GA.
+- `NEXT_PUBLIC_UMAMI_WEBSITE_ID`: optional cookieless counter. Off for declined visitors, GPC browsers and localhost.
+- `NEXT_PUBLIC_*` values are inlined at build time: redeploy after changing them.
+- After deploy, submit `https://majoolify.com/sitemap.xml` in Search Console.
+
 ## 5) Deploy
 
 1. Connect repo to Vercel.
