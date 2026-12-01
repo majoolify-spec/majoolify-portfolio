@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AboutPage } from "../../../components/standalone-pages";
-import { getHomeContent, getSiteSettings, resolveLocale } from "../../../lib/content";
+import { getHomeContent, getSiteSettings, getVisibleCaseStudies, resolveLocale } from "../../../lib/content";
 import { isLocale, locales } from "../../../lib/locale";
 import { buildPublicPageMetadata } from "../../../lib/public-page-metadata";
 
@@ -30,10 +30,11 @@ export default async function AboutRoutePage({
 }) {
   const { locale } = await params;
   const resolvedLocale = resolveLocale(locale);
-  const [site, home] = await Promise.all([
+  const [site, home, caseStudies] = await Promise.all([
     getSiteSettings(),
     getHomeContent(resolvedLocale),
+    getVisibleCaseStudies(),
   ]);
 
-  return <AboutPage locale={resolvedLocale} site={site} home={home} />;
+  return <AboutPage locale={resolvedLocale} site={site} home={home} caseStudies={caseStudies} />;
 }

@@ -21,6 +21,7 @@ import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../../../../lib/ui-classes";
 import { hostnameOf } from "../../../../lib/case-study-order";
 import { shouldShowAdminDashboardLink } from "../../../../lib/admin-environment";
 import { LocaleSwitch, PublicFooter } from "../../../../components/site-chrome";
+import { ThemeToggle } from "../../../../components/theme-toggle";
 
 export async function generateStaticParams() {
   const slugs = await getVisibleCaseStudySlugs();
@@ -103,7 +104,7 @@ export default async function CaseStudyPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(caseStudyJsonLd) }}
       />
-      <header className="border-b border-black/5 bg-[rgba(243,241,236,0.86)] backdrop-blur-md">
+      <header className="site-header backdrop-blur-md">
         <div className="shell flex flex-wrap items-center justify-between gap-3 py-4">
           <Link
             href={`/${resolvedLocale}`}
@@ -113,6 +114,7 @@ export default async function CaseStudyPage({
             {resolvedLocale === "en" ? "Back to portfolio" : "Retour au portfolio"}
           </Link>
           <div className="flex items-center gap-3">
+            <ThemeToggle locale={resolvedLocale} />
             <LocaleSwitch locale={resolvedLocale} href={getCaseStudyPath(alternateLocale(resolvedLocale), slug)} />
             {shouldShowAdminDashboardLink() ? (
               <Link href="/admin" className={BUTTON_SECONDARY}>
@@ -264,7 +266,7 @@ export default async function CaseStudyPage({
             </div>
             <Link
               href={`/${resolvedLocale}#contact`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[var(--foreground)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
             >
               {en ? "Start a project" : "Lancer un projet"}
               <ArrowRight className="h-4 w-4" />

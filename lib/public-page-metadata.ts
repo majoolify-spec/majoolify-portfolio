@@ -56,27 +56,27 @@ const pageCopy: Record<
   },
   about: {
     en: {
-      title: "About",
+      title: "About Ahmed Majoul",
       description:
-        "Ahmed Majoul is a product designer and engineer in Tunis. Majoolify is his studio for web apps, Chrome extensions and mobile apps.",
+        "Ahmed Majoul is a product designer and full-stack engineer in Tunis: Figma, Next.js, Supabase, Chrome extensions, Expo apps, AI features and SEO.",
       priority: 0.75,
     },
     fr: {
-      title: "À propos",
+      title: "À propos d’Ahmed Majoul",
       description:
-        "Ahmed Majoul est designer produit et ingénieur à Tunis. Majoolify est son studio pour les applications web, extensions Chrome et apps mobiles.",
+        "Ahmed Majoul est designer produit et ingénieur full-stack à Tunis : Figma, Next.js, Supabase, extensions Chrome, apps Expo, IA et SEO.",
       priority: 0.7,
     },
   },
   privacy: {
     en: {
       title: "Privacy",
-      description: "How Majoolify handles the information you send through the contact form.",
+      description: "How Majoolify handles contact-form information and optional, consent-based analytics.",
       priority: 0.3,
     },
     fr: {
       title: "Confidentialité",
-      description: "Comment Majoolify traite les informations envoyées via le formulaire de contact.",
+      description: "Comment Majoolify traite les informations du formulaire de contact et la mesure d’audience facultative.",
       priority: 0.3,
     },
   },

@@ -5,6 +5,7 @@ import { alternateLocale, type Locale } from "../lib/locale";
 import { shouldShowAdminDashboardLink } from "../lib/admin-environment";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
 import { BrandMark } from "./brand-mark";
+import { ThemeToggle } from "./theme-toggle";
 
 type PublicHeaderProps = {
   locale: Locale;
@@ -43,7 +44,7 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-black/5 bg-[rgba(243,241,236,0.86)] backdrop-blur-md">
+    <header className="site-header sticky top-0 z-30 backdrop-blur-md">
       <div className="shell py-3 lg:py-4">
         <div className="flex items-center justify-between gap-4">
           <Link
@@ -75,6 +76,7 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
                 {locale === "en" ? "Start a project" : "Lancer un projet"}
               </a>
             </div>
+            <ThemeToggle locale={locale} />
             <LocaleSwitch locale={locale} href={localeHref ?? `/${alternateLocale(locale)}`} />
             {shouldShowAdminDashboardLink() ? (
               <div className="hidden md:block">
@@ -126,6 +128,10 @@ export function PublicFooter({
       href: `/${locale}/services`,
     },
     {
+      label: locale === "en" ? "About" : "À propos",
+      href: `/${locale}/about`,
+    },
+    {
       label: locale === "en" ? "Contact" : "Contact",
       href: `/${locale}/contact`,
     },
@@ -167,8 +173,16 @@ export function PublicFooter({
         </div>
       </div>
       <div className="shell mt-6 flex flex-col gap-3 text-xs text-[var(--muted)] md:flex-row md:items-center md:justify-between">
-        <p>
-          © {new Date().getFullYear()} {site.brand.legalName}
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>
+            © {new Date().getFullYear()} {site.brand.legalName}
+          </span>
+          <Link
+            href={`/${locale}/privacy#analytics`}
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--foreground)]"
+          >
+            {locale === "en" ? "Analytics settings" : "Paramètres d’analyse"}
+          </Link>
         </p>
         <p className="inline-flex items-center gap-2">
           <ShieldCheck className="h-4 w-4" />

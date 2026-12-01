@@ -3,6 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { InteractiveLayer } from "./interactive-layer";
+import { CapabilityGrid, ProfileCard, ProfileFacts } from "./profile-sections";
 import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
 import { localizeCopy, localizeText, type Locale } from "../lib/locale";
@@ -138,6 +139,42 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
           </section>
         ) : null}
 
+        {/* ---------- About me ---------- */}
+        <section id="about-me" aria-labelledby="about-me-title" className="scroll-mt-28 pt-24">
+          <div className="profile-grid">
+            <ProfileCard site={site} locale={locale} showAboutLink />
+            <div>
+              <p className="section-kicker">{t("About me", "À propos de moi")}</p>
+              <h2 id="about-me-title" className="section-title mt-5">
+                {localizeCopy(site.profile.headline, locale)}
+              </h2>
+              <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-[var(--muted)]">
+                {localizeCopy(site.profile.intro, locale)}
+              </p>
+              <div className="mt-8">
+                <ProfileFacts site={site} locale={locale} />
+              </div>
+            </div>
+          </div>
+
+          <div id="skills" className="scroll-mt-28 pt-14">
+            <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+              <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-tight tracking-[-0.03em]">
+                {t("What I can do for your product", "Ce que je peux faire pour votre produit")}
+              </h3>
+              <p className="max-w-xl text-pretty leading-7 text-[var(--muted)]">
+                {t(
+                  "Eight disciplines I practise on live products, with the tools I use every week.",
+                  "Huit disciplines que je pratique sur des produits en ligne, avec les outils que j’utilise chaque semaine.",
+                )}
+              </p>
+            </div>
+            <div className="mt-8">
+              <CapabilityGrid capabilities={site.profile.capabilities} locale={locale} headingLevel="h3" />
+            </div>
+          </div>
+        </section>
+
         {/* ---------- Shipped products ---------- */}
         <section id="work" className="scroll-mt-28 pt-24">
           <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
@@ -223,34 +260,19 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
           </ol>
         </section>
 
-        {/* ---------- How I work + About ---------- */}
-        <section className="grid gap-4 py-8 lg:grid-cols-2">
-          <article className="glass-panel rounded-[1.5rem] p-7 md:p-10">
-            <p className="section-kicker">{home.expertise.eyebrow}</p>
-            <h2 className="section-title mt-5 text-[clamp(2rem,3.4vw,2.9rem)]">{home.expertise.title}</h2>
-            <p className="mt-4 text-pretty leading-7 text-[var(--muted)]">{home.expertise.intro}</p>
-            <ul className="highlight-list mt-7 space-y-4 leading-7">
+        {/* ---------- How I work ---------- */}
+        <section className="py-8">
+          <article className="glass-panel grid gap-8 rounded-[1.5rem] p-7 md:p-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="section-kicker">{home.expertise.eyebrow}</p>
+              <h2 className="section-title mt-5 text-[clamp(2rem,3.4vw,2.9rem)]">{home.expertise.title}</h2>
+              <p className="mt-4 text-pretty leading-7 text-[var(--muted)]">{home.expertise.intro}</p>
+            </div>
+            <ul className="highlight-list grid gap-4 leading-7 md:grid-cols-2">
               {home.expertise.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-          </article>
-
-          <article id="about" className="glass-panel scroll-mt-28 rounded-[1.5rem] p-7 md:p-10">
-            <p className="section-kicker">{home.story.eyebrow}</p>
-            <h2 className="section-title mt-5 text-[clamp(2rem,3.4vw,2.9rem)]">{home.story.title}</h2>
-            <div className="mt-5 space-y-4 leading-7 text-[var(--muted)]">
-              {home.story.body.map((paragraph) => (
-                <p key={paragraph} className="text-pretty">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-            <p className="mt-7 text-sm text-[var(--muted)]">
-              <span className="font-semibold text-[var(--foreground)]">{site.brand.legalName}</span>
-              {" · "}
-              {site.brand.location}
-            </p>
           </article>
         </section>
 

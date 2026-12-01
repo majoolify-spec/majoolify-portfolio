@@ -25,11 +25,60 @@
   --ink-text: #f3f1ec;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -28px rgba(20, 20, 20, 0.35);
   --shadow-lift: 0 30px 60px -30px rgba(20, 20, 20, 0.45);
+  --btn-primary-bg: #141414;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover-bg: #b23a12;
+  --btn-primary-hover-fg: #ffffff;
+  --header-bg: rgba(243, 241, 236, 0.86);
+  --header-border: rgba(0, 0, 0, 0.05);
+  --dot-grid: rgba(20, 20, 20, 0.07);
+  --field-bg: rgba(255, 255, 255, 0.8);
+  --prose-text: rgba(20, 20, 20, 0.86);
+  --prose-quote: rgba(20, 20, 20, 0.72);
+  --selection: rgba(229, 72, 28, 0.2);
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
   --scroll-progress: 0;
   --pointer-x: 50vw;
   --pointer-y: 35vh;
+}
+
+/*
+ * Night mode: warm charcoal instead of pure black, the same vermilion lifted for contrast.
+ * Set by the inline script in app/[locale]/layout.tsx; the admin never gets data-theme.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121110;
+  --background-strong: #1a1917;
+  --surface: #1c1b19;
+  --foreground: #f1eee7;
+  --muted: #a9a49a;
+  --border: rgba(241, 238, 231, 0.12);
+  --border-strong: rgba(241, 238, 231, 0.24);
+  --accent: #f1643a;
+  --accent-strong: #ff8d61;
+  --accent-soft: rgba(241, 100, 58, 0.14);
+  --secondary: #86a3f2;
+  --secondary-soft: rgba(134, 163, 242, 0.14);
+  --live: #3ccf7f;
+  --success: #57d68f;
+  --danger: #f58a8a;
+  --ink: #201e1b;
+  --ink-text: #f3f1ec;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --shadow-lift: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  --btn-primary-bg: #f1eee7;
+  --btn-primary-fg: #141414;
+  --btn-primary-hover-bg: #ff8d61;
+  --btn-primary-hover-fg: #141414;
+  --header-bg: rgba(18, 17, 16, 0.84);
+  --header-border: rgba(241, 238, 231, 0.08);
+  --dot-grid: rgba(241, 238, 231, 0.06);
+  --field-bg: rgba(255, 255, 255, 0.04);
+  --prose-text: rgba(241, 238, 231, 0.86);
+  --prose-quote: rgba(241, 238, 231, 0.72);
+  --selection: rgba(241, 100, 58, 0.35);
 }
 
 @theme inline {
@@ -63,7 +112,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(20, 20, 20, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: linear-gradient(180deg, black 0%, transparent 70%);
 }
@@ -91,7 +140,66 @@ select {
 }
 
 ::selection {
-  background: rgba(229, 72, 28, 0.2);
+  background: var(--selection);
+}
+
+/* ---------- Theme-aware chrome ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--header-border);
+  background: var(--header-bg);
+}
+
+.btn-primary-colors {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.btn-primary-colors:hover {
+  background: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-fg);
+}
+
+.btn-primary-colors:disabled:hover {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.field {
+  border: 1px solid var(--border);
+  background: var(--field-bg);
+  color: var(--foreground);
+}
+
+.field::placeholder {
+  color: var(--muted);
+}
+
+/* The mark is a dark tile; on the night background it needs an edge. */
+:root[data-theme="dark"] .brand-mark {
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+/* Shown only in the matching theme, so the toggle's icon renders right before hydration. */
+:root:not([data-theme="dark"]) .theme-only-dark,
+:root[data-theme="dark"] .theme-only-light {
+  display: none;
+}
+
+.consent-banner {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 50;
+  margin-inline: auto;
+  max-width: 40rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-lift);
+  padding: 1rem;
 }
 
 .text-balance {
@@ -167,6 +275,13 @@ select {
   background: var(--ink);
   color: var(--ink-text);
   border: 1px solid rgba(243, 241, 236, 0.08);
+}
+
+:root[data-theme="dark"] .ink-panel {
+  border-color: var(--border-strong);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(241, 100, 58, 0.12), transparent 55%),
+    var(--ink);
 }
 
 /* ---------- Type ---------- */
@@ -485,6 +600,93 @@ select {
   background: var(--accent);
 }
 
+/* ---------- Profile and capabilities ---------- */
+
+.profile-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.profile-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .profile-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.profile-monogram {
+  background:
+    linear-gradient(135deg, transparent 55%, var(--accent) 55%),
+    var(--ink);
+  color: var(--ink-text);
+  border: 1px solid var(--border-strong);
+}
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--foreground);
+}
+
+.profile-facts > div {
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-facts > div:nth-child(even) {
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.capability-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .capability-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .capability-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.capability-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+  transition: transform 260ms ease, border-color 260ms ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.capability-icon {
+  display: inline-grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
 /* ---------- Services, process ---------- */
 
 .service-card {
@@ -582,7 +784,7 @@ select {
 .filter-chip.is-active {
   background: var(--foreground);
   border-color: var(--foreground);
-  color: var(--ink-text);
+  color: var(--background);
 }
 
 .filter-chip:focus-visible {
@@ -607,7 +809,7 @@ select {
 .case-prose {
   font-size: 1.08rem;
   line-height: 1.75;
-  color: rgba(20, 20, 20, 0.86);
+  color: var(--prose-text);
 }
 
 .case-prose-shell {
@@ -662,7 +864,7 @@ select {
 .case-prose blockquote {
   border-left: 3px solid var(--accent);
   padding-left: 1rem;
-  color: rgba(20, 20, 20, 0.72);
+  color: var(--prose-quote);
 }
 
 /* ---------- Admin ---------- */
@@ -753,6 +955,7 @@ select {
 
   .work-card,
   .service-card,
+  .capability-card,
   .hero-shot,
   .product-media img,
   .btn-magnetic {

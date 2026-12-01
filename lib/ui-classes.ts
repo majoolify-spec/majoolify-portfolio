@@ -4,9 +4,9 @@ const BUTTON_BASE =
 const BUTTON_DISABLED = "disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none";
 
 export const BUTTON_PRIMARY =
-  `${BUTTON_BASE} on-ink border border-transparent bg-[var(--foreground)] hover:bg-[var(--accent-strong)]`;
+  `${BUTTON_BASE} btn-primary-colors border border-transparent`;
 
-export const BUTTON_PRIMARY_DISABLED = `${BUTTON_PRIMARY} ${BUTTON_DISABLED} disabled:hover:bg-[var(--foreground)]`;
+export const BUTTON_PRIMARY_DISABLED = `${BUTTON_PRIMARY} ${BUTTON_DISABLED}`;
 
 export const BUTTON_SECONDARY =
   `${BUTTON_BASE} border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--border-strong)]`;

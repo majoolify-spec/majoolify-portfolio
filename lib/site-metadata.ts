@@ -3,11 +3,28 @@ import { localizeCopy, type Locale } from "./locale";
 import { OG_IMAGE_SIZE, getOgImagePath } from "./og";
 import type { CaseStudyMeta, SiteSettings } from "./schemas";
 import { getCaseStudyUrl, getLocaleHomeUrl, getOgLocale, toAbsoluteUrl } from "./seo";
+import { THEME_COLORS } from "./theme";
 
+/** The admin stays light. */
 export const siteViewport: Viewport = {
-  themeColor: "#f3f1ec",
+  themeColor: THEME_COLORS.light,
   colorScheme: "light",
 };
+
+/** The public site follows the visitor's theme; browser chrome follows the system scheme. */
+export const publicSiteViewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
+  colorScheme: "light dark",
+};
+
+/** Search Console ownership token (the content of Google's verification meta tag), set per deployment. */
+function searchConsoleVerification(): Metadata["verification"] {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  return google ? { google } : undefined;
+}
 
 /** Defaults every public page inherits; pages override title, description, canonical and images. */
 export function buildRootMetadata(site: SiteSettings, locale: Locale): Metadata {
@@ -47,6 +64,7 @@ export function buildRootMetadata(site: SiteSettings, locale: Locale): Metadata 
       follow: true,
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
+    verification: searchConsoleVerification(),
   };
 }
 
@@ -70,10 +88,68 @@ const ids = (siteUrl: string) => ({
   website: `${siteUrl}/#website`,
 });
 
+function socialProfiles(site: SiteSettings) {
+  return site.socials.filter((social) => social.href.startsWith("http")).map((social) => social.href);
+}
+
+/** Ahmed as a schema.org Person: role, skills and languages come from site.json's profile. */
+function buildPersonNode(site: SiteSettings, locale: Locale) {
+  const id = ids(site.seo.siteUrl);
+  const { profile } = site;
+
+  return {
+    "@type": "Person",
+    "@id": id.person,
+    name: site.brand.founder,
+    jobTitle: localizeCopy(profile.role, locale),
+    description: localizeCopy(profile.intro, locale),
+    worksFor: { "@id": id.organization },
+    url: toAbsoluteUrl(site.seo.siteUrl, `/${locale}/about`),
+    email: `mailto:${site.contact.email}`,
+    ...(profile.portrait ? { image: toAbsoluteUrl(site.seo.siteUrl, profile.portrait.src) } : {}),
+    sameAs: socialProfiles(site),
+    homeLocation: { "@type": "Place", name: site.brand.location },
+    knowsLanguage: profile.languages.map((language) => language.en),
+    knowsAbout: [
+      ...profile.capabilities.map((capability) => localizeCopy(capability.title, locale)),
+      ...new Set(profile.capabilities.flatMap((capability) => capability.tools)),
+    ],
+  };
+}
+
+/** The about page as a ProfilePage whose main entity is Ahmed. */
+export function buildProfileJsonLd(site: SiteSettings, locale: Locale) {
+  const id = ids(site.seo.siteUrl);
+  const url = toAbsoluteUrl(site.seo.siteUrl, `/${locale}/about`);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profile`,
+        url,
+        name: `${site.brand.founder}: ${localizeCopy(site.profile.role, locale)}`,
+        inLanguage: locale,
+        isPartOf: { "@id": id.website },
+        mainEntity: { "@id": id.person },
+      },
+      buildPersonNode(site, locale),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.brand.name, item: getLocaleHomeUrl(site.seo.siteUrl, locale) },
+          { "@type": "ListItem", position: 2, name: locale === "en" ? "About" : "À propos", item: url },
+        ],
+      },
+    ],
+  };
+}
+
 /** Organization, founder and website, linked by @id so search engines treat them as one entity. */
 export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: CaseStudyMeta[]) {
   const id = ids(site.seo.siteUrl);
-  const profiles = site.socials.filter((social) => social.href.startsWith("http")).map((social) => social.href);
+  const profiles = socialProfiles(site);
 
   return {
     "@context": "https://schema.org",
@@ -108,16 +184,7 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
           },
         })),
       },
-      {
-        "@type": "Person",
-        "@id": id.person,
-        name: site.brand.founder,
-        jobTitle: locale === "en" ? "Product designer and software engineer" : "Designer produit et ingénieur logiciel",
-        worksFor: { "@id": id.organization },
-        url: site.seo.siteUrl,
-        sameAs: profiles,
-        homeLocation: { "@type": "Place", name: site.brand.location },
-      },
+      buildPersonNode(site, locale),
       {
         "@type": "WebSite",
         "@id": id.website,
