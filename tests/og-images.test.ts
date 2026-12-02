@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { locales } from "../lib/locale";
 import { getOgImagePath } from "../lib/og";
 import { generatedOgImages } from "../lib/og-images.generated";
 import type { SiteSettings } from "../lib/schemas";
@@ -23,8 +24,14 @@ describe("share images", () => {
     expect(getOgImagePath(site, "en")).toBe("/og/home-en.jpg");
   });
 
-  it("uses the English images for languages without their own", () => {
-    expect(getOgImagePath(site, "de", "wishfora")).toBe("/og/wishfora-en.jpg");
-    expect(getOgImagePath(site, "ar")).toBe("/og/home-en.jpg");
+  it("has a home and case study image for every locale", () => {
+    for (const locale of locales) {
+      expect(getOgImagePath(site, locale)).toBe(`/og/home-${locale}.jpg`);
+      expect(getOgImagePath(site, locale, "wishfora")).toBe(`/og/wishfora-${locale}.jpg`);
+    }
+  });
+
+  it("falls back to the localized home image when a study has no image", () => {
+    expect(getOgImagePath(site, "ar", "ai-frontend-testing-platform")).toBe("/og/home-ar.jpg");
   });
 });

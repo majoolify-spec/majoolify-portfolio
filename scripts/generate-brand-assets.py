@@ -4,7 +4,7 @@ Run from the repository root after changing brand colours, the hero copy or a ca
 
     python scripts/generate-brand-assets.py
 
-Requires Pillow (`pip install pillow`). Outputs:
+Requires Pillow (`pip install pillow`). Arabic text is shaped by scripts/og_text.py. Outputs:
   app/favicon.ico, app/icon.svg, app/apple-icon.png
   public/brand/majoolify-mark.svg (the full logo mark, for press kits and decks)
   public/icons/icon-192.png, icon-512.png, icon-maskable-512.png
@@ -19,11 +19,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from og_text import Text
+
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 CONTENT = ROOT / "content"
 FONTS = PUBLIC / "fonts"
-LOCALES = ("en", "fr")
+LOCALES = ("en", "fr", "ar", "es", "de", "it")
 
 PAPER = (243, 241, 236)
 SURFACE = (251, 250, 247)
@@ -175,19 +177,6 @@ def canvas() -> Image.Image:
     return image
 
 
-def wrap(text: str, typeface: ImageFont.FreeTypeFont, width: int) -> list[str]:
-    lines: list[str] = []
-    current = ""
-    for word in text.split():
-        candidate = f"{current} {word}".strip()
-        if typeface.getlength(candidate) <= width or not current:
-            current = candidate
-        else:
-            lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    return lines
 
 
 def rounded(image: Image.Image, radius: int) -> Image.Image:
@@ -221,15 +210,6 @@ def cover(image: Image.Image, size: tuple[int, int]) -> Image.Image:
     return resized.crop((left, 0, left + target_w, target_h))
 
 
-def brand_row(image: Image.Image, xy: tuple[int, int]) -> None:
-    x, y = xy
-    mark = draw_mark(52, rounded=True)
-    image.paste(mark, (x, y), mark)
-    draw = ImageDraw.Draw(image)
-    draw.text((x + 68, y + 2), "Majoolify", font=font(700, 26), fill=INK)
-    draw.text((x + 68, y + 32), "majoolify.com", font=font(400, 18), fill=MUTED)
-
-
 def load_raster(public_path: str) -> Image.Image | None:
     path = PUBLIC / public_path.lstrip("/")
     if path.suffix.lower() == ".svg" or not path.exists():
@@ -240,52 +220,134 @@ def load_raster(public_path: str) -> Image.Image | None:
 # ---------------------------------------------------------------- OG images
 
 HOME_COPY = {
-    "en": {"tagline": "Web apps · Chrome extensions · Mobile apps", "kicker": "Independent product studio · Tunis"},
-    "fr": {"tagline": "Applications web · Extensions Chrome · Apps mobiles", "kicker": "Studio produit indépendant · Tunis"},
+    "en": {"tagline": "Web apps · Chrome extensions · Mobile apps", "kicker": "Full-stack developer · Tunis"},
+    "fr": {"tagline": "Applications web · Extensions Chrome · Apps mobiles", "kicker": "Développeur full-stack · Tunis"},
+    "ar": {"tagline": "تطبيقات ويب · إضافات Chrome · تطبيقات جوال", "kicker": "مطور full-stack · تونس"},
+    "es": {"tagline": "Apps web · Extensiones de Chrome · Apps móviles", "kicker": "Desarrollador full-stack · Túnez"},
+    "de": {"tagline": "Web-Apps · Chrome-Erweiterungen · Mobile Apps", "kicker": "Full-Stack-Entwickler · Tunis"},
+    "it": {"tagline": "App web · Estensioni Chrome · App mobile", "kicker": "Sviluppatore full-stack · Tunisi"},
 }
-CASE_LABEL = {"en": "Case study", "fr": "Étude de cas"}
+CASE_LABEL = {
+    "en": "Case study",
+    "fr": "Étude de cas",
+    "ar": "دراسة حالة",
+    "es": "Caso de estudio",
+    "de": "Fallstudie",
+    "it": "Caso di studio",
+}
+RTL_LOCALES = {"ar"}
+OG_WIDTH = OG_SIZE[0]
 
 
 def localize(value, locale: str) -> str:
-    return value if isinstance(value, str) else value[locale]
+    if isinstance(value, str):
+        return value
+    return value.get(locale) or value["en"]
+
+
+def mirror_x(x: float, width: float, rtl: bool) -> int:
+    """Left edge of a box after mirroring the layout for right-to-left languages."""
+    return round(OG_WIDTH - x - width) if rtl else round(x)
+
+
+def fit_size(text: Text, value: str, weight: int, size: int, width: int, max_lines: int, minimum: int) -> int:
+    """Largest size (stepping down from `size`) at which every word fits and the text takes at most `max_lines`."""
+    while size > minimum:
+        widest = max(text.width(word, weight, size) for word in value.split())
+        if widest <= width and len(text.wrap(value, weight, size, width)) <= max_lines:
+            break
+        size -= 4
+    return size
+
+
+def brand_row(image: Image.Image, xy: tuple[int, int], rtl: bool = False) -> None:
+    x, y = xy
+    mark = draw_mark(52, rounded=True)
+    draw = ImageDraw.Draw(image)
+    latin = Text(False)
+    if rtl:
+        # Logo on the right, name to its left, both right-aligned to the margin.
+        image.paste(mark, (OG_WIDTH - x - 52, y), mark)
+        end = OG_WIDTH - x - 68
+        latin.draw(draw, (0, y + 2), "Majoolify", 700, 26, INK, align_end=end)
+        latin.draw(draw, (0, y + 32), "majoolify.com", 400, 18, MUTED, align_end=end)
+        return
+    image.paste(mark, (x, y), mark)
+    latin.draw(draw, (x + 68, y + 2), "Majoolify", 700, 26, INK)
+    latin.draw(draw, (x + 68, y + 32), "majoolify.com", 400, 18, MUTED)
+
+
+def kicker(draw: ImageDraw.ImageDraw, text: Text, y: int, label: str, size: int, width: int = 460) -> int:
+    """Accent square followed by an uppercase label on the reading side; wraps if needed. Returns the height used."""
+    # Arabic has no case, and uppercasing the Latin words inside it makes them shout.
+    label = label if text.rtl else label.upper()
+    lines = text.wrap(label, 500, size, width)
+    if text.rtl:
+        draw.rectangle((OG_WIDTH - 72, y + 6, OG_WIDTH - 64, y + 14), fill=ACCENT)
+    else:
+        draw.rectangle((64, y + 6, 72, y + 14), fill=ACCENT)
+    line_height = round(size * 1.5)
+    for index, line in enumerate(lines):
+        line_y = y + index * line_height
+        if text.rtl:
+            text.draw(draw, (0, line_y), line, 500, size, MUTED, align_end=OG_WIDTH - 82)
+        else:
+            text.draw(draw, (82, line_y), line, 500, size, MUTED)
+    return line_height * len(lines)
 
 
 def write_home_og(locale: str, shipped: list[dict]) -> None:
     home = json.loads((CONTENT / "locales" / locale / "home.json").read_text(encoding="utf8"))
+    rtl = locale in RTL_LOCALES
+    text = Text(rtl)
     image = canvas()
 
-    # Screenshot collage on the right.
+    # Screenshot collage on the side opposite the text.
     placements = [((450, 281), (668, 58), -3), ((430, 269), (722, 196), 2.5), ((410, 256), (650, 330), -1)]
     for study, (size, xy, angle) in zip(shipped[:3], placements):
         shot = load_raster(study["previewMedia"][0]["src"])
         if shot is None:
             continue
-        card = rounded(cover(shot, size), 18).rotate(angle, resample=Image.BICUBIC, expand=True)
-        paste_with_shadow(image, card, xy)
+        card = rounded(cover(shot, size), 18).rotate(-angle if rtl else angle, resample=Image.BICUBIC, expand=True)
+        paste_with_shadow(image, card, (mirror_x(xy[0], card.width, rtl), xy[1]))
 
     draw = ImageDraw.Draw(image)
-    brand_row(image, (64, 56))
-    draw.rectangle((64, 156, 72, 164), fill=ACCENT)
-    draw.text((82, 150), HOME_COPY[locale]["kicker"].upper(), font=font(500, 17), fill=MUTED)
+    brand_row(image, (64, 56), rtl)
+    kicker(draw, text, 150, HOME_COPY[locale]["kicker"], 17)
 
-    headline = font(700, 64)
-    lines = wrap(home["hero"]["title"], headline, 560)
+    title = home["hero"]["title"]
+    size = fit_size(text, title, 700, 64, 560, 5, 40)
+    lines = text.wrap(title, 700, size, 560)
     y = 192
+    end = OG_WIDTH - 64
     for index, line in enumerate(lines):
         if index == len(lines) - 1:
+            # The last word is in the accent colour, as on the site.
             *lead, last = line.split(" ")
             lead_text = " ".join(lead)
-            x = 64
-            if lead_text:
-                draw.text((x, y), lead_text + " ", font=headline, fill=INK)
-                x += headline.getlength(lead_text + " ")
-            draw.text((x, y), last, font=headline, fill=ACCENT)
+            if rtl:
+                used = text.draw(draw, (0, y), lead_text, 700, size, INK, align_end=end) if lead_text else 0
+                space = text.width(" ", 700, size) if lead_text else 0
+                text.draw(draw, (0, y), last, 700, size, ACCENT, align_end=end - used - space)
+            else:
+                x = 64
+                if lead_text:
+                    x += text.draw(draw, (x, y), lead_text + " ", 700, size, INK)
+                text.draw(draw, (x, y), last, 700, size, ACCENT)
+        elif rtl:
+            text.draw(draw, (0, y), line, 700, size, INK, align_end=end)
         else:
-            draw.text((64, y), line, font=headline, fill=INK)
-        y += 68
+            text.draw(draw, (64, y), line, 700, size, INK)
+        y += round(size * 1.06)
 
-    draw.line((64, 540, 600, 540), fill=INK, width=2)
-    draw.text((64, 558), HOME_COPY[locale]["tagline"], font=font(500, 22), fill=INK)
+    rule_x = mirror_x(64, 536, rtl)
+    draw.line((rule_x, 540, rule_x + 536, 540), fill=INK, width=2)
+    tagline = HOME_COPY[locale]["tagline"]
+    tagline_size = fit_size(text, tagline, 500, 22, 536, 1, 16)
+    if rtl:
+        text.draw(draw, (0, 558), tagline, 500, tagline_size, INK, align_end=end)
+    else:
+        text.draw(draw, (64, 558), tagline, 500, tagline_size, INK)
 
     out = PUBLIC / "og" / f"home-{locale}.jpg"
     image.save(out, "JPEG", quality=88, optimize=True, progressive=True)
@@ -296,36 +358,43 @@ def write_case_study_og(study: dict, locale: str) -> bool:
     if shot is None:
         return False
 
+    rtl = locale in RTL_LOCALES
+    text = Text(rtl)
     image = canvas()
     card = rounded(cover(shot, (600, 420)), 20)
-    paste_with_shadow(image, card, (560, 105))
+    paste_with_shadow(image, card, (mirror_x(560, 600, rtl), 105))
 
     draw = ImageDraw.Draw(image)
-    brand_row(image, (64, 56))
+    brand_row(image, (64, 56), rtl)
+    end = OG_WIDTH - 64
 
     y = 170
     icon_path = study.get("icon")
     if icon_path:
         icon = Image.open(PUBLIC / icon_path.lstrip("/")).convert("RGBA").resize((64, 64), Image.LANCZOS)
-        image.paste(rounded(icon, 14), (64, y), rounded(icon, 14))
+        image.paste(rounded(icon, 14), (mirror_x(64, 64, rtl), y), rounded(icon, 14))
         y += 84
 
-    draw.rectangle((64, y + 6, 72, y + 14), fill=ACCENT)
-    label = f"{CASE_LABEL[locale]} · {localize(study['clientLabel'], locale)}".upper()
-    draw.text((82, y), label, font=font(500, 16), fill=MUTED)
-    y += 34
+    label = f"{CASE_LABEL[locale]} · {localize(study['clientLabel'], locale)}"
+    y += kicker(draw, text, y, label, 16) + 10
 
-    title_font = font(700, 76 if len(study["title"][locale]) <= 14 else 56)
-    for line in wrap(study["title"][locale], title_font, 470):
-        draw.text((64, y), line, font=title_font, fill=INK)
-        y += title_font.size + 4
+    title = localize(study["title"], locale)
+    title_size = fit_size(text, title, 700, 76 if len(title) <= 14 else 56, 470, 3, 36)
+    for line in text.wrap(title, 700, title_size, 470):
+        if rtl:
+            text.draw(draw, (0, y), line, 700, title_size, INK, align_end=end)
+        else:
+            text.draw(draw, (64, y), line, 700, title_size, INK)
+        y += title_size + 4
 
-    summary = study["summary"][locale].split(". ")[0].rstrip(".") + "."
-    body = font(400, 23)
-    lines = wrap(summary, body, 450)[:4]
+    summary = localize(study["summary"], locale).split(". ")[0].rstrip(".") + "."
+    lines = text.wrap(summary, 400, 23, 450)[:4]
     y += 22
     for line in lines:
-        draw.text((64, y), line, font=body, fill=MUTED)
+        if rtl:
+            text.draw(draw, (0, y), line, 400, 23, MUTED, align_end=end)
+        else:
+            text.draw(draw, (64, y), line, 400, 23, MUTED)
         y += 34
 
     out = PUBLIC / "og" / f"{study['slug']}-{locale}.jpg"
