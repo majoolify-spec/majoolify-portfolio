@@ -1,0 +1,24 @@
+## Das Produkt
+
+Wer täglich ChatGPT, Claude, Gemini oder Perplexity nutzt, tippt am Ende immer wieder dieselben Prompts mit kleinen Änderungen. PromptVar macht aus diesen Prompts Vorlagen mit typisierten Variablen, etwa einem Tonalitäts-Dropdown, einem Namensfeld oder einem Produktfeld.
+
+Im Chrome-Seitenpanel wählen Sie eine Vorlage, füllen die Variablen aus und klicken einmal. Der fertige Prompt wird ins Chatfeld eingefügt. PromptVar drückt nie selbst auf Senden, Sie prüfen den Text also immer zuerst.
+
+## Was ich gebaut habe
+
+- **Oberfläche und Produktabläufe** für die Web-App und das Seitenpanel, einschließlich Vorlagenbibliotheken und gemeinsamer Workspaces.
+- **Eine Next.js-16-Web-App** mit lokalisierten Routen, einer öffentlichen Vorlagengalerie und einem Blog für Suchverkehr.
+- **Eine Manifest-V3-Chrome-Erweiterung** mit React und Vite. Sie läuft als Seitenpanel und fügt in die unterstützten Chat-Seiten ein.
+- **Google-Anmeldung, die sich Erweiterung und Web-App teilen**, sodass ein Konto in beiden funktioniert.
+- **Optionale KI-Aktionen**, die einen einfachen Prompt in eine Vorlage verwandeln oder verbessern, mit dem eigenen API-Schlüssel oder Guthaben des Kunden.
+- **Mehr als 1.690 automatisierte Tests**, dazu End-to-End-Prüfungen mit Playwright.
+
+## Entscheidungen, die zählten
+
+- **Einfügen, nicht senden.** Automatisches Senden wäre schneller, aber Menschen wollen den Prompt zuerst lesen, und es hält die Berechtigungen der Erweiterung klein.
+- **Typisierte Variablen statt Freitext.** Dropdowns und kurze Felder machen Vorlagen sicher teilbar im Team.
+- **Eigener Schlüssel.** Vielnutzer behalten die Kontrolle über ihre KI-Kosten.
+
+## Stand heute
+
+Die Web-App ist live unter [promptvar.com](https://promptvar.com), und die Chrome-Erweiterung ist für den Chrome Web Store paketiert.

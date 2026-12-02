@@ -7,11 +7,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Own product · web + Chrome extension",
-    "fr": "Produit maison · web + extension Chrome"
+    "fr": "Produit maison · web + extension Chrome",
+    "ar": "منتج خاص · ويب + إضافة Chrome",
+    "es": "Producto propio · web + extensión de Chrome",
+    "de": "Eigenes Produkt · Web + Chrome-Erweiterung",
+    "it": "Prodotto proprio · web + estensione Chrome"
   },
   "role": {
-    "en": "Product design, full-stack and extension engineering",
-    "fr": "Design produit, développement full-stack et extension"
+    "en": "Full-stack and extension engineering",
+    "fr": "Développement full-stack et extension",
+    "ar": "هندسة full-stack والإضافة",
+    "es": "Desarrollo full-stack y de extensión",
+    "de": "Full-Stack- und Erweiterungsentwicklung",
+    "it": "Ingegneria full-stack e di estensioni"
   },
   "icon": "/uploads/portfolio/promptvar-icon.png",
   "services": [
@@ -51,57 +59,101 @@
   ],
   "title": {
     "en": "PromptVar",
-    "fr": "PromptVar"
+    "fr": "PromptVar",
+    "ar": "PromptVar",
+    "es": "PromptVar",
+    "de": "PromptVar",
+    "it": "PromptVar"
   },
   "summary": {
     "en": "Reusable AI prompt templates with typed variables. A Chrome side panel fills the template and pastes the finished prompt into ChatGPT, Claude, Gemini or Perplexity.",
-    "fr": "Des templates de prompts IA réutilisables à variables typées. Un panneau latéral Chrome remplit le template et colle le prompt final dans ChatGPT, Claude, Gemini ou Perplexity."
+    "fr": "Des templates de prompts IA réutilisables à variables typées. Un panneau latéral Chrome remplit le template et colle le prompt final dans ChatGPT, Claude, Gemini ou Perplexity.",
+    "ar": "قوالب أوامر ذكاء اصطناعي قابلة لإعادة الاستخدام بمتغيرات محددة الأنواع. لوحة جانبية في Chrome تملأ القالب وتلصق الأمر الجاهز في ChatGPT أو Claude أو Gemini أو Perplexity.",
+    "es": "Plantillas reutilizables de prompts de IA con variables tipadas. Un panel lateral de Chrome rellena la plantilla y pega el prompt terminado en ChatGPT, Claude, Gemini o Perplexity.",
+    "de": "Wiederverwendbare KI-Prompt-Vorlagen mit typisierten Variablen. Ein Chrome-Seitenpanel füllt die Vorlage aus und fügt den fertigen Prompt in ChatGPT, Claude, Gemini oder Perplexity ein.",
+    "it": "Template di prompt AI riutilizzabili con variabili tipizzate. Un pannello laterale di Chrome compila il template e incolla il prompt finito in ChatGPT, Claude, Gemini o Perplexity."
   },
   "outcomes": [
     {
       "label": {
         "en": "AI chat sites",
-        "fr": "Sites de chat IA"
+        "fr": "Sites de chat IA",
+        "ar": "مواقع محادثة الذكاء الاصطناعي",
+        "es": "Sitios de chat con IA",
+        "de": "KI-Chat-Seiten",
+        "it": "Siti di chat AI"
       },
       "value": "4"
     },
     {
       "label": {
         "en": "Automated tests",
-        "fr": "Tests automatisés"
+        "fr": "Tests automatisés",
+        "ar": "اختبارات آلية",
+        "es": "Pruebas automatizadas",
+        "de": "Automatisierte Tests",
+        "it": "Test automatici"
       },
       "value": {
         "en": "1,690+",
-        "fr": "1 690+"
+        "fr": "1 690+",
+        "ar": "+1,690",
+        "es": "Más de 1690",
+        "de": "1.690+",
+        "it": "1,690+"
       }
     },
     {
       "label": {
         "en": "Platforms",
-        "fr": "Plateformes"
+        "fr": "Plateformes",
+        "ar": "المنصات",
+        "es": "Plataformas",
+        "de": "Plattformen",
+        "it": "Piattaforme"
       },
       "value": {
         "en": "Web + Chrome",
-        "fr": "Web + Chrome"
+        "fr": "Web + Chrome",
+        "ar": "ويب + Chrome",
+        "es": "Web + Chrome",
+        "de": "Web + Chrome",
+        "it": "Web + Chrome"
       }
     }
   ],
   "highlights": [
     {
       "en": "Prompt templates with typed variables, libraries and shared workspaces.",
-      "fr": "Templates de prompts à variables typées, bibliothèques et espaces de travail partagés."
+      "fr": "Templates de prompts à variables typées, bibliothèques et espaces de travail partagés.",
+      "ar": "قوالب أوامر بمتغيرات محددة الأنواع ومكتبات ومساحات عمل مشتركة.",
+      "es": "Plantillas de prompts con variables tipadas, bibliotecas y espacios de trabajo compartidos.",
+      "de": "Prompt-Vorlagen mit typisierten Variablen, Bibliotheken und gemeinsamen Workspaces.",
+      "it": "Template di prompt con variabili tipizzate, librerie e spazi di lavoro condivisi."
     },
     {
       "en": "Chrome side panel that fills a template and pastes it into the chat box. It never sends anything for you.",
-      "fr": "Panneau latéral Chrome qui remplit un template et le colle dans la zone de chat, sans jamais rien envoyer à votre place."
+      "fr": "Panneau latéral Chrome qui remplit un template et le colle dans la zone de chat, sans jamais rien envoyer à votre place.",
+      "ar": "لوحة جانبية في Chrome تملأ القالب وتلصقه في مربع المحادثة. لا ترسل شيئًا نيابةً عنك أبدًا.",
+      "es": "Panel lateral de Chrome que rellena una plantilla y la pega en el cuadro del chat. Nunca envía nada por usted.",
+      "de": "Chrome-Seitenpanel, das eine Vorlage ausfüllt und ins Chatfeld einfügt. Es sendet nie etwas für Sie ab.",
+      "it": "Pannello laterale di Chrome che compila un template e lo incolla nella casella della chat. Non invia mai nulla al posto tuo."
     },
     {
       "en": "Bring-your-own-key AI actions that turn a plain prompt into a template or improve it.",
-      "fr": "Actions IA avec votre propre clé API pour transformer un prompt simple en template ou l’améliorer."
+      "fr": "Actions IA avec votre propre clé API pour transformer un prompt simple en template ou l’améliorer.",
+      "ar": "إجراءات ذكاء اصطناعي بمفتاحك الخاص تحوّل أمرًا عاديًا إلى قالب أو تحسّنه.",
+      "es": "Acciones de IA con su propia clave de API que convierten un prompt sencillo en una plantilla o lo mejoran.",
+      "de": "KI-Aktionen mit eigenem API-Schlüssel, die einen einfachen Prompt in eine Vorlage verwandeln oder verbessern.",
+      "it": "Azioni AI con chiave propria che trasformano un prompt semplice in un template o lo migliorano."
     },
     {
       "en": "Google sign-in shared by the extension and web app, plus a public template gallery and blog.",
-      "fr": "Connexion Google partagée entre l’extension et l’application web, avec une galerie publique de templates et un blog."
+      "fr": "Connexion Google partagée entre l’extension et l’application web, avec une galerie publique de templates et un blog.",
+      "ar": "تسجيل دخول Google مشترك بين الإضافة وتطبيق الويب، مع معرض قوالب عام ومدونة.",
+      "es": "Inicio de sesión con Google compartido entre la extensión y la aplicación web, además de una galería pública de plantillas y un blog.",
+      "de": "Google-Anmeldung für Erweiterung und Web-App, dazu eine öffentliche Vorlagengalerie und ein Blog.",
+      "it": "Accesso con Google condiviso da estensione e web app, più una galleria pubblica di template e un blog."
     }
   ],
   "publicLinks": {

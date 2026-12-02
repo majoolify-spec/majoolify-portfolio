@@ -6,125 +6,354 @@
     "location": "Tunis, Tunisia",
     "country": "Tunisia",
     "taglines": {
-      "en": "Web apps, Chrome extensions and mobile apps, designed, built and shipped.",
-      "fr": "Applications web, extensions Chrome et applications mobiles, conçues, développées et lancées."
+      "en": "Web apps, Chrome extensions and mobile apps, built and shipped end to end.",
+      "fr": "Applications web, extensions Chrome et applications mobiles, développées et lancées de bout en bout.",
+      "ar": "تطبيقات ويب وإضافات Chrome وتطبيقات جوال، أبنيها وأطلقها من البداية إلى النهاية.",
+      "es": "Aplicaciones web, extensiones de Chrome y apps móviles, creadas y lanzadas de principio a fin.",
+      "de": "Web-Apps, Chrome-Erweiterungen und Mobile Apps, von der Idee bis zum Launch gebaut und veröffentlicht.",
+      "it": "Web app, estensioni Chrome e app mobile, sviluppate e lanciate end to end."
     },
     "overview": {
-      "en": "Majoolify is Ahmed Majoul's independent product studio in Tunis. It takes products from the first Figma frame to a live web app, browser extension or mobile app, and in 2026 it shipped three products of its own.",
-      "fr": "Majoolify est le studio produit indépendant d’Ahmed Majoul à Tunis. Il mène un produit de la première maquette Figma jusqu’à une application web, une extension de navigateur ou une application mobile en ligne, et il a lancé trois produits à lui en 2026."
+      "en": "Majoolify is the independent software studio of Ahmed Majoul, a full-stack developer in Tunis. He builds web apps, browser extensions and mobile apps from the first commit to launch, and in 2026 the studio shipped three products of its own.",
+      "fr": "Majoolify est le studio logiciel indépendant d’Ahmed Majoul, développeur full-stack à Tunis. Il développe des applications web, des extensions de navigateur et des applications mobiles, du premier commit jusqu’au lancement, et le studio a lancé trois produits maison en 2026.",
+      "ar": "Majoolify هو استوديو البرمجيات المستقل لأحمد المعول، مطوّر full-stack في تونس. يبني تطبيقات ويب وإضافات متصفح وتطبيقات جوال من أول commit حتى الإطلاق، وقد أطلق الاستوديو في 2026 ثلاثة منتجات من صنعه.",
+      "es": "Majoolify es el estudio de software independiente de Ahmed Majoul, desarrollador full-stack en Túnez. Crea aplicaciones web, extensiones de navegador y apps móviles desde el primer commit hasta el lanzamiento, y en 2026 el estudio lanzó tres productos propios.",
+      "de": "Majoolify ist das unabhängige Softwarestudio von Ahmed Majoul, einem Full-Stack-Entwickler in Tunis. Er baut Web-Apps, Browser-Erweiterungen und Mobile Apps vom ersten Commit bis zum Launch, und 2026 hat das Studio drei eigene Produkte veröffentlicht.",
+      "it": "Majoolify è lo studio software indipendente di Ahmed Majoul, sviluppatore full-stack a Tunisi. Realizza web app, estensioni per browser e app mobile dal primo commit al lancio e nel 2026 lo studio ha pubblicato tre prodotti propri."
     },
     "legalBlurb": {
-      "en": "Majoolify is Ahmed Majoul's registered independent software development studio in Tunisia. It designs, builds and launches web apps, Chrome extensions and mobile apps for clients and for itself.",
-      "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il conçoit, développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même."
+      "en": "Majoolify is Ahmed Majoul's registered independent software development studio in Tunisia. It builds and launches web apps, Chrome extensions and mobile apps for clients and for itself.",
+      "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même.",
+      "ar": "Majoolify هو استوديو أحمد المعول المستقل لتطوير البرمجيات، المسجّل في تونس. يبني ويطلق تطبيقات ويب وإضافات Chrome وتطبيقات جوال للعملاء ولنفسه.",
+      "es": "Majoolify es el estudio independiente de desarrollo de software de Ahmed Majoul, registrado en Túnez. Crea y lanza aplicaciones web, extensiones de Chrome y apps móviles, para clientes y para sí mismo.",
+      "de": "Majoolify ist das eingetragene, unabhängige Softwareentwicklungsstudio von Ahmed Majoul in Tunesien. Es baut und veröffentlicht Web-Apps, Chrome-Erweiterungen und Mobile Apps für Kunden und für sich selbst.",
+      "it": "Majoolify è lo studio indipendente di sviluppo software registrato di Ahmed Majoul in Tunisia. Sviluppa e lancia web app, estensioni Chrome e app mobile per i clienti e per sé."
     }
   },
   "profile": {
     "role": {
-      "en": "Product designer and full-stack engineer",
-      "fr": "Designer produit et ingénieur full-stack"
+      "en": "Full-stack developer",
+      "fr": "Développeur full-stack",
+      "ar": "مطوّر full-stack",
+      "es": "Desarrollador full-stack",
+      "de": "Full-Stack-Entwickler",
+      "it": "Sviluppatore full-stack"
     },
     "headline": {
-      "en": "I design the product, then I build it.",
-      "fr": "Je conçois le produit, puis je le développe."
+      "en": "I build the whole product, front end to back end.",
+      "fr": "Je développe tout le produit, du front-end au back-end.",
+      "ar": "أبني المنتج كله، من الواجهة الأمامية إلى الخلفية.",
+      "es": "Construyo todo el producto, del front end al back end.",
+      "de": "Ich baue das ganze Produkt, vom Frontend bis zum Backend.",
+      "it": "Costruisco l'intero prodotto, dal front end al back end."
     },
     "intro": {
-      "en": "I'm Ahmed Majoul. I design products in Figma and build them myself: the web app, the backend, the Chrome extension and the mobile app. Because one person owns both design and code, decisions get made once and ship fast.",
-      "fr": "Je suis Ahmed Majoul. Je conçois des produits dans Figma et je les développe moi-même : l’application web, le backend, l’extension Chrome et l’application mobile. Comme une seule personne porte le design et le code, chaque décision n’est prise qu’une fois et part vite en production."
+      "en": "I'm Ahmed Majoul, a full-stack developer. I build the web app, the backend, the Chrome extension and the mobile app myself, working from your designs or a written brief. Because one developer owns the whole codebase, decisions get made once and ship fast.",
+      "fr": "Je suis Ahmed Majoul, développeur full-stack. Je développe moi-même l’application web, le backend, l’extension Chrome et l’application mobile, à partir de vos maquettes ou d’un brief écrit. Comme un seul développeur porte tout le code, chaque décision n’est prise qu’une fois et part vite en production.",
+      "ar": "أنا أحمد المعول، مطوّر full-stack. أبني بنفسي تطبيق الويب والخلفية وإضافة Chrome وتطبيق الجوال، انطلاقًا من تصاميمك أو من ملخص مكتوب. ولأن مطوّرًا واحدًا يملك الشيفرة كاملة، تُتخذ القرارات مرة واحدة وتنتقل إلى الإنتاج بسرعة.",
+      "es": "Soy Ahmed Majoul, desarrollador full-stack. Construyo yo mismo la aplicación web, el backend, la extensión de Chrome y la app móvil, a partir de sus diseños o de un brief escrito. Como un solo desarrollador se encarga de todo el código, cada decisión se toma una sola vez y llega rápido a producción.",
+      "de": "Ich bin Ahmed Majoul, Full-Stack-Entwickler. Web-App, Backend, Chrome-Erweiterung und Mobile App baue ich selbst, nach Ihren Entwürfen oder einem schriftlichen Briefing. Weil ein Entwickler den gesamten Code verantwortet, werden Entscheidungen nur einmal getroffen und gehen schnell live.",
+      "it": "Sono Ahmed Majoul, sviluppatore full-stack. Sviluppo io stesso la web app, il backend, l'estensione Chrome e l'app mobile, partendo dai tuoi design o da un brief scritto. Poiché un solo sviluppatore segue l'intero codice, le decisioni si prendono una volta sola e si arriva online in fretta."
     },
     "languages": [
-      { "en": "English", "fr": "Anglais" },
-      { "en": "French", "fr": "Français" }
+      {
+        "en": "English",
+        "fr": "Anglais",
+        "ar": "الإنجليزية",
+        "es": "Inglés",
+        "de": "Englisch",
+        "it": "Inglese"
+      },
+      {
+        "en": "French",
+        "fr": "Français",
+        "ar": "الفرنسية",
+        "es": "Francés",
+        "de": "Französisch",
+        "it": "Francese"
+      }
     ],
     "facts": [
       {
-        "label": { "en": "Based in", "fr": "Basé à" },
-        "value": { "en": "Tunis, Tunisia · works remotely", "fr": "Tunis, Tunisie · en télétravail" }
+        "label": {
+          "en": "Based in",
+          "fr": "Basé à",
+          "ar": "مقيم في",
+          "es": "Radicado en",
+          "de": "Standort",
+          "it": "Sede"
+        },
+        "value": {
+          "en": "Tunis, Tunisia · works remotely",
+          "fr": "Tunis, Tunisie · en télétravail",
+          "ar": "تونس · يعمل عن بُعد",
+          "es": "Túnez, Túnez · trabaja de forma remota",
+          "de": "Tunis, Tunesien · arbeitet remote",
+          "it": "Tunisi, Tunisia · lavora da remoto"
+        }
       },
       {
-        "label": { "en": "Shipped in 2026", "fr": "Lancés en 2026" },
-        "value": { "en": "3 products, 2 Chrome extensions, 1 Android app", "fr": "3 produits, 2 extensions Chrome, 1 app Android" }
+        "label": {
+          "en": "Shipped in 2026",
+          "fr": "Lancés en 2026",
+          "ar": "أُطلق في 2026",
+          "es": "Lanzados en 2026",
+          "de": "2026 veröffentlicht",
+          "it": "Lanciati nel 2026"
+        },
+        "value": {
+          "en": "3 products, 2 Chrome extensions, 1 Android app",
+          "fr": "3 produits, 2 extensions Chrome, 1 app Android",
+          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android واحد",
+          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android",
+          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App",
+          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android"
+        }
       },
       {
-        "label": { "en": "Automated tests written", "fr": "Tests automatisés écrits" },
-        "value": { "en": "2,400+ across PromptVar and ViewportKit", "fr": "Plus de 2 400 dans PromptVar et ViewportKit" }
+        "label": {
+          "en": "Automated tests written",
+          "fr": "Tests automatisés écrits",
+          "ar": "اختبارات آلية كتبتها",
+          "es": "Pruebas automatizadas escritas",
+          "de": "Automatisierte Tests",
+          "it": "Test automatici scritti"
+        },
+        "value": {
+          "en": "2,400+ across PromptVar and ViewportKit",
+          "fr": "Plus de 2 400 dans PromptVar et ViewportKit",
+          "ar": "أكثر من 2,400 في PromptVar وViewportKit",
+          "es": "Más de 2400 entre PromptVar y ViewportKit",
+          "de": "Über 2.400 in PromptVar und ViewportKit",
+          "it": "2,400+ tra PromptVar e ViewportKit"
+        }
       },
       {
-        "label": { "en": "Replies within", "fr": "Répond sous" },
-        "value": { "en": "24 hours", "fr": "24 heures" }
+        "label": {
+          "en": "Replies within",
+          "fr": "Répond sous",
+          "ar": "يرد خلال",
+          "es": "Responde en",
+          "de": "Antwort innerhalb von",
+          "it": "Risposta entro"
+        },
+        "value": {
+          "en": "24 hours",
+          "fr": "24 heures",
+          "ar": "24 ساعة",
+          "es": "24 horas",
+          "de": "24 Stunden",
+          "it": "24 ore"
+        }
       }
     ],
     "capabilities": [
       {
-        "slug": "product-design",
-        "title": { "en": "Product and UI design", "fr": "Design produit et UI" },
-        "summary": {
-          "en": "User flows, interfaces and design systems in Figma, tested as clickable prototypes before any code.",
-          "fr": "Parcours, interfaces et design systems dans Figma, testés en prototype cliquable avant la moindre ligne de code."
-        },
-        "tools": ["Figma", "FigJam", "Design systems", "Prototyping", "UX writing"]
-      },
-      {
         "slug": "frontend",
-        "title": { "en": "Front-end engineering", "fr": "Développement front-end" },
+        "title": {
+          "en": "Front-end engineering",
+          "fr": "Développement front-end",
+          "ar": "هندسة الواجهة الأمامية",
+          "es": "Desarrollo front end",
+          "de": "Frontend-Entwicklung",
+          "it": "Ingegneria front-end"
+        },
         "summary": {
           "en": "Fast, accessible and multilingual interfaces in React and Next.js, typed end to end.",
-          "fr": "Des interfaces rapides, accessibles et multilingues en React et Next.js, typées de bout en bout."
+          "fr": "Des interfaces rapides, accessibles et multilingues en React et Next.js, typées de bout en bout.",
+          "ar": "واجهات سريعة ومتاحة للجميع ومتعددة اللغات بـ React وNext.js، بأنواع محددة من البداية إلى النهاية.",
+          "es": "Interfaces rápidas, accesibles y multilingües con React y Next.js, tipadas de principio a fin.",
+          "de": "Schnelle, barrierefreie und mehrsprachige Oberflächen in React und Next.js, durchgehend typisiert.",
+          "it": "Interfacce veloci, accessibili e multilingue in React e Next.js, tipizzate end to end."
         },
-        "tools": ["TypeScript", "React 19", "Next.js 16", "Tailwind CSS", "Vite"]
+        "tools": [
+          "TypeScript",
+          "React 19",
+          "Next.js 16",
+          "Tailwind CSS",
+          "Vite"
+        ]
+      },
+      {
+        "slug": "product-ui",
+        "title": {
+          "en": "Product and UI implementation",
+          "fr": "Intégration produit et UI",
+          "ar": "تنفيذ المنتج والواجهة",
+          "es": "Implementación de producto e interfaz",
+          "de": "Produkt- und UI-Umsetzung",
+          "it": "Prodotto e implementazione UI"
+        },
+        "summary": {
+          "en": "Turning a brief or a Figma file into accessible, responsive interfaces built on a reusable component system.",
+          "fr": "Transformer un brief ou un fichier Figma en interfaces accessibles et responsives, construites sur un système de composants réutilisable.",
+          "ar": "تحويل ملخص أو ملف Figma إلى واجهات متاحة ومتجاوبة، مبنية على نظام مكوّنات قابل لإعادة الاستخدام.",
+          "es": "Convertir un brief o un archivo de Figma en interfaces accesibles y adaptables, construidas sobre un sistema de componentes reutilizable.",
+          "de": "Aus einem Briefing oder einer Figma-Datei werden barrierefreie, responsive Oberflächen auf Basis eines wiederverwendbaren Komponentensystems.",
+          "it": "Dal brief o da un file Figma a interfacce accessibili e responsive, basate su un sistema di componenti riutilizzabile."
+        },
+        "tools": [
+          "Component systems",
+          "Responsive UI",
+          "Accessibility",
+          "Working from Figma",
+          "UX writing"
+        ]
       },
       {
         "slug": "backend",
-        "title": { "en": "Back-end, data and auth", "fr": "Backend, données et authentification" },
+        "title": {
+          "en": "Back-end, data and auth",
+          "fr": "Backend, données et authentification",
+          "ar": "الخلفية والبيانات والمصادقة",
+          "es": "Back end, datos y autenticación",
+          "de": "Backend, Daten und Auth",
+          "it": "Back-end, dati e autenticazione"
+        },
         "summary": {
           "en": "Postgres schemas, sign-in, edge functions, storage, payments and transactional email.",
-          "fr": "Schémas Postgres, connexion, edge functions, stockage, paiements et e-mails transactionnels."
+          "fr": "Schémas Postgres, connexion, edge functions, stockage, paiements et e-mails transactionnels.",
+          "ar": "مخططات Postgres وتسجيل الدخول ودوال edge والتخزين والمدفوعات والبريد الإلكتروني للمعاملات.",
+          "es": "Esquemas de Postgres, inicio de sesión, funciones edge, almacenamiento, pagos y correo transaccional.",
+          "de": "Postgres-Schemas, Anmeldung, Edge Functions, Speicher, Zahlungen und Transaktions-E-Mails.",
+          "it": "Schemi Postgres, accesso utenti, funzioni edge, storage, pagamenti ed email transazionali."
         },
-        "tools": ["Supabase", "PostgreSQL", "Edge Functions", "Node.js", "Paddle", "Brevo"]
+        "tools": [
+          "Supabase",
+          "PostgreSQL",
+          "Edge Functions",
+          "Node.js",
+          "Paddle",
+          "Brevo"
+        ]
       },
       {
         "slug": "extensions",
-        "title": { "en": "Browser extensions", "fr": "Extensions de navigateur" },
+        "title": {
+          "en": "Browser extensions",
+          "fr": "Extensions de navigateur",
+          "ar": "إضافات المتصفح",
+          "es": "Extensiones de navegador",
+          "de": "Browser-Erweiterungen",
+          "it": "Estensioni per browser"
+        },
         "summary": {
           "en": "Manifest V3 Chrome extensions with side panels, content scripts and sign-in shared with the web app.",
-          "fr": "Extensions Chrome Manifest V3 avec panneaux latéraux, content scripts et connexion partagée avec l’application web."
+          "fr": "Extensions Chrome Manifest V3 avec panneaux latéraux, content scripts et connexion partagée avec l’application web.",
+          "ar": "إضافات Chrome بـ Manifest V3 مع لوحات جانبية وcontent scripts وتسجيل دخول مشترك مع تطبيق الويب.",
+          "es": "Extensiones de Chrome con Manifest V3, con paneles laterales, content scripts e inicio de sesión compartido con la aplicación web.",
+          "de": "Manifest-V3-Chrome-Erweiterungen mit Seitenpanels, Content Scripts und einer Anmeldung, die sich mit der Web-App teilt.",
+          "it": "Estensioni Chrome Manifest V3 con pannelli laterali, content script e accesso condiviso con la web app."
         },
-        "tools": ["Chrome MV3", "Side Panel API", "Content scripts", "Chrome Web Store"]
+        "tools": [
+          "Chrome MV3",
+          "Side Panel API",
+          "Content scripts",
+          "Chrome Web Store"
+        ]
       },
       {
         "slug": "mobile",
-        "title": { "en": "Mobile apps", "fr": "Applications mobiles" },
+        "title": {
+          "en": "Mobile apps",
+          "fr": "Applications mobiles",
+          "ar": "تطبيقات الجوال",
+          "es": "Apps móviles",
+          "de": "Mobile Apps",
+          "it": "App mobile"
+        },
         "summary": {
           "en": "Android and iOS apps that share code, translations and design tokens with the web app.",
-          "fr": "Des apps Android et iOS qui partagent code, traductions et design tokens avec l’application web."
+          "fr": "Des apps Android et iOS qui partagent code, traductions et design tokens avec l’application web.",
+          "ar": "تطبيقات Android وiOS تشارك الشيفرة والترجمات ورموز التصميم مع تطبيق الويب.",
+          "es": "Apps para Android y iOS que comparten código, traducciones y design tokens con la aplicación web.",
+          "de": "Android- und iOS-Apps, die Code, Übersetzungen und Design-Tokens mit der Web-App teilen.",
+          "it": "App Android e iOS che condividono codice, traduzioni e design token con la web app."
         },
-        "tools": ["Expo", "React Native", "Expo Router", "EAS Build", "Capacitor", "Google Play"]
+        "tools": [
+          "Expo",
+          "React Native",
+          "Expo Router",
+          "EAS Build",
+          "Capacitor",
+          "Google Play"
+        ]
       },
       {
         "slug": "ai",
-        "title": { "en": "AI features and automation", "fr": "IA et automatisation" },
+        "title": {
+          "en": "AI features and automation",
+          "fr": "IA et automatisation",
+          "ar": "ميزات الذكاء الاصطناعي والأتمتة",
+          "es": "Funciones de IA y automatización",
+          "de": "KI-Funktionen und Automatisierung",
+          "it": "Funzioni AI e automazione"
+        },
         "summary": {
           "en": "LLM features, MCP servers and agent workflows, with guardrails, human review and predictable costs.",
-          "fr": "Fonctions LLM, serveurs MCP et workflows d’agents, avec garde-fous, validation humaine et coûts prévisibles."
+          "fr": "Fonctions LLM, serveurs MCP et workflows d’agents, avec garde-fous, validation humaine et coûts prévisibles.",
+          "ar": "ميزات LLM وخوادم MCP وسير عمل الوكلاء، مع ضوابط حماية ومراجعة بشرية وتكاليف يمكن توقعها.",
+          "es": "Funciones con LLM, servidores MCP y flujos de agentes, con salvaguardas, revisión humana y costos predecibles.",
+          "de": "LLM-Funktionen, MCP-Server und Agenten-Workflows, mit Leitplanken, menschlicher Prüfung und planbaren Kosten.",
+          "it": "Funzioni LLM, server MCP e flussi di agenti, con vincoli, revisione umana e costi prevedibili."
         },
-        "tools": ["LLM APIs", "MCP servers", "Prompt design", "AI coding agents"]
+        "tools": [
+          "LLM APIs",
+          "MCP servers",
+          "Prompt design",
+          "AI coding agents"
+        ]
       },
       {
         "slug": "quality",
-        "title": { "en": "Testing and quality", "fr": "Tests et qualité" },
+        "title": {
+          "en": "Testing and quality",
+          "fr": "Tests et qualité",
+          "ar": "الاختبار والجودة",
+          "es": "Pruebas y calidad",
+          "de": "Tests und Qualität",
+          "it": "Test e qualità"
+        },
         "summary": {
           "en": "Unit and end-to-end tests, plus accessibility, security and performance audits before each release.",
-          "fr": "Tests unitaires et de bout en bout, plus des audits d’accessibilité, de sécurité et de performance avant chaque version."
+          "fr": "Tests unitaires et de bout en bout, plus des audits d’accessibilité, de sécurité et de performance avant chaque version.",
+          "ar": "اختبارات وحدات واختبارات من البداية إلى النهاية، إضافة إلى مراجعات إمكانية الوصول والأمان والأداء قبل كل إصدار.",
+          "es": "Pruebas unitarias y de extremo a extremo, además de auditorías de accesibilidad, seguridad y rendimiento antes de cada versión.",
+          "de": "Unit- und End-to-End-Tests sowie Audits zu Barrierefreiheit, Sicherheit und Performance vor jedem Release.",
+          "it": "Test unitari ed end-to-end, più audit di accessibilità, sicurezza e prestazioni prima di ogni rilascio."
         },
-        "tools": ["Vitest", "Playwright", "Lighthouse", "Accessibility audits"]
+        "tools": [
+          "Vitest",
+          "Playwright",
+          "Lighthouse",
+          "Accessibility audits"
+        ]
       },
       {
         "slug": "launch",
-        "title": { "en": "Launch, SEO and growth", "fr": "Lancement, SEO et croissance" },
+        "title": {
+          "en": "Launch, SEO and growth",
+          "fr": "Lancement, SEO et croissance",
+          "ar": "الإطلاق وSEO والنمو",
+          "es": "Lanzamiento, SEO y crecimiento",
+          "de": "Launch, SEO und Wachstum",
+          "it": "Lancio, SEO e crescita"
+        },
         "summary": {
           "en": "Deployment, domains, multilingual SEO, analytics, store listings and launch assets.",
-          "fr": "Déploiement, domaines, SEO multilingue, mesure d’audience, fiches store et visuels de lancement."
+          "fr": "Déploiement, domaines, SEO multilingue, mesure d’audience, fiches store et visuels de lancement.",
+          "ar": "النشر والنطاقات وSEO متعدد اللغات والتحليلات وصفحات المتاجر وموارد الإطلاق.",
+          "es": "Despliegue, dominios, SEO multilingüe, analítica, fichas en las tiendas y material de lanzamiento.",
+          "de": "Deployment, Domains, mehrsprachiges SEO, Analytics, Store-Einträge und Launch-Material.",
+          "it": "Deploy, domini, SEO multilingue, analytics, schede degli store e materiali di lancio."
         },
-        "tools": ["Vercel", "Search Console", "SEO in 42 languages", "Analytics", "Store listings"]
+        "tools": [
+          "Vercel",
+          "Search Console",
+          "SEO in 42 languages",
+          "Analytics",
+          "Store listings"
+        ]
       }
     ]
   },
@@ -134,11 +363,19 @@
     "calendly": "",
     "responseTime": {
       "en": "I reply to every project brief within 24 hours.",
-      "fr": "Je réponds à chaque brief projet sous 24 heures."
+      "fr": "Je réponds à chaque brief projet sous 24 heures.",
+      "ar": "أرد على كل ملخص مشروع خلال 24 ساعة.",
+      "es": "Respondo a cada brief de proyecto en un plazo de 24 horas.",
+      "de": "Ich antworte auf jedes Projektbriefing innerhalb von 24 Stunden.",
+      "it": "Rispondo a ogni brief di progetto entro 24 ore."
     },
     "availabilityNote": {
       "en": "Open to freelance product builds, extension and mobile work, and long-term collaborations.",
-      "fr": "Disponible pour des missions freelance produit, extension ou mobile, et des collaborations long terme."
+      "fr": "Disponible pour des missions freelance produit, extension ou mobile, et des collaborations long terme.",
+      "ar": "متاح لبناء المنتجات بالقطعة، وأعمال الإضافات والجوال، والتعاون طويل الأمد.",
+      "es": "Disponible para proyectos freelance de producto, trabajo en extensiones y apps móviles, y colaboraciones a largo plazo.",
+      "de": "Offen für freiberufliche Produktentwicklung, Erweiterungs- und Mobile-Projekte sowie langfristige Zusammenarbeit.",
+      "it": "Disponibile per sviluppo di prodotti in freelance, lavori su estensioni e mobile e collaborazioni a lungo termine."
     }
   },
   "socials": [
@@ -158,92 +395,184 @@
   "services": [
     {
       "slug": "web-apps",
-      "name": "Web apps, end to end",
+      "name": {
+        "en": "Web apps, end to end",
+        "fr": "Applications web de bout en bout",
+        "ar": "تطبيقات ويب من البداية إلى النهاية",
+        "es": "Aplicaciones web de principio a fin",
+        "de": "Web-Apps, komplett",
+        "it": "Web app, end to end"
+      },
       "summary": {
-        "en": "From the Figma file to a live product: interface, backend, sign-in, payments and launch, built by the same person.",
-        "fr": "Du fichier Figma au produit en ligne : interface, backend, connexion, paiements et lancement, réalisés par la même personne."
+        "en": "From a brief or a design file to a live product: interface, backend, sign-in, payments and launch, built by the same developer.",
+        "fr": "D’un brief ou d’un fichier de design au produit en ligne : interface, backend, connexion, paiements et lancement, réalisés par le même développeur.",
+        "ar": "من ملخص أو ملف تصميم إلى منتج يعمل: الواجهة والخلفية وتسجيل الدخول والمدفوعات والإطلاق، يبنيها المطوّر نفسه.",
+        "es": "De un brief o un archivo de diseño a un producto en línea: interfaz, backend, inicio de sesión, pagos y lanzamiento, a cargo del mismo desarrollador.",
+        "de": "Von einem Briefing oder einer Designdatei bis zum Live-Produkt: Oberfläche, Backend, Anmeldung, Zahlungen und Launch, gebaut vom selben Entwickler.",
+        "it": "Da un brief o da un file di design a un prodotto online: interfaccia, backend, accesso utenti, pagamenti e lancio, realizzati dallo stesso sviluppatore."
       },
       "bullets": [
         {
-          "en": "UI and UX design in Figma, with a clickable prototype before any code.",
-          "fr": "Design UI et UX dans Figma, avec un prototype cliquable avant la moindre ligne de code."
+          "en": "Interfaces built from your Figma files or a written brief, with a working preview link early on.",
+          "fr": "Des interfaces développées à partir de vos fichiers Figma ou d’un brief écrit, avec un lien de prévisualisation fonctionnel très tôt.",
+          "ar": "واجهات مبنية من ملفات Figma الخاصة بك أو من ملخص مكتوب، مع رابط معاينة يعمل مبكرًا.",
+          "es": "Interfaces construidas a partir de sus archivos de Figma o de un brief escrito, con un enlace de vista previa funcional desde el principio.",
+          "de": "Oberflächen nach Ihren Figma-Dateien oder einem schriftlichen Briefing, früh mit funktionierendem Vorschau-Link.",
+          "it": "Interfacce sviluppate dai tuoi file Figma o da un brief scritto, con un link di anteprima funzionante fin da subito."
         },
         {
           "en": "Next.js and React builds with Supabase auth, edge functions and payments.",
-          "fr": "Développement Next.js et React avec authentification Supabase, edge functions et paiements."
+          "fr": "Développement Next.js et React avec authentification Supabase, edge functions et paiements.",
+          "ar": "بناء بـ Next.js وReact مع مصادقة Supabase ودوال edge ومدفوعات.",
+          "es": "Desarrollo con Next.js y React, con autenticación de Supabase, funciones edge y pagos.",
+          "de": "Next.js- und React-Projekte mit Supabase-Auth, Edge Functions und Zahlungen.",
+          "it": "Sviluppo con Next.js e React, con autenticazione Supabase, funzioni edge e pagamenti."
         },
         {
           "en": "Multilingual SEO at scale: one of my products runs in 42 languages.",
-          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues."
+          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues.",
+          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 42 لغة.",
+          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 42 idiomas.",
+          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 42 Sprachen.",
+          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 42 lingue."
         }
       ],
       "featured": true
     },
     {
       "slug": "chrome-extensions",
-      "name": "Chrome extensions",
+      "name": {
+        "en": "Chrome extensions",
+        "fr": "Extensions Chrome",
+        "ar": "إضافات Chrome",
+        "es": "Extensiones de Chrome",
+        "de": "Chrome-Erweiterungen",
+        "it": "Estensioni Chrome"
+      },
       "summary": {
         "en": "Manifest V3 extensions that work alongside your web app: side panels, popups and capture tools that sign in with the same account.",
-        "fr": "Des extensions Manifest V3 qui fonctionnent avec votre application web : panneaux latéraux, popups et outils de capture connectés au même compte."
+        "fr": "Des extensions Manifest V3 qui fonctionnent avec votre application web : panneaux latéraux, popups et outils de capture connectés au même compte.",
+        "ar": "إضافات Manifest V3 تعمل إلى جانب تطبيق الويب الخاص بك: لوحات جانبية ونوافذ منبثقة وأدوات التقاط تسجّل الدخول بالحساب نفسه.",
+        "es": "Extensiones con Manifest V3 que funcionan junto a su aplicación web: paneles laterales, popups y herramientas de captura que inician sesión con la misma cuenta.",
+        "de": "Manifest-V3-Erweiterungen, die mit Ihrer Web-App zusammenarbeiten: Seitenpanels, Popups und Capture-Tools mit derselben Anmeldung.",
+        "it": "Estensioni Manifest V3 che lavorano insieme alla tua web app: pannelli laterali, popup e strumenti di cattura con accesso tramite lo stesso account."
       },
       "bullets": [
         {
           "en": "Side panels, popups and content scripts built with React and Vite.",
-          "fr": "Panneaux latéraux, popups et content scripts développés avec React et Vite."
+          "fr": "Panneaux latéraux, popups et content scripts développés avec React et Vite.",
+          "ar": "لوحات جانبية ونوافذ منبثقة وcontent scripts مبنية بـ React وVite.",
+          "es": "Paneles laterales, popups y content scripts construidos con React y Vite.",
+          "de": "Seitenpanels, Popups und Content Scripts mit React und Vite.",
+          "it": "Pannelli laterali, popup e content script sviluppati con React e Vite."
         },
         {
           "en": "Google sign-in shared between the extension and the web app.",
-          "fr": "Connexion Google partagée entre l’extension et l’application web."
+          "fr": "Connexion Google partagée entre l’extension et l’application web.",
+          "ar": "تسجيل دخول Google مشترك بين الإضافة وتطبيق الويب.",
+          "es": "Inicio de sesión con Google compartido entre la extensión y la aplicación web.",
+          "de": "Google-Anmeldung, die sich Erweiterung und Web-App teilen.",
+          "it": "Accesso con Google condiviso tra l'estensione e la web app."
         },
         {
           "en": "Chrome Web Store listing, screenshots, demo video and review preparation.",
-          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la revue."
+          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la revue.",
+          "ar": "صفحة Chrome Web Store ولقطات الشاشة وفيديو تجريبي والتحضير للمراجعة.",
+          "es": "Ficha en la Chrome Web Store, capturas de pantalla, video de demostración y preparación para la revisión.",
+          "de": "Chrome-Web-Store-Eintrag, Screenshots, Demovideo und Vorbereitung auf die Prüfung.",
+          "it": "Scheda sul Chrome Web Store, screenshot, video dimostrativo e preparazione alla revisione."
         }
       ],
       "featured": true
     },
     {
       "slug": "mobile-apps",
-      "name": "Mobile apps with Expo",
+      "name": {
+        "en": "Mobile apps with Expo",
+        "fr": "Applications mobiles avec Expo",
+        "ar": "تطبيقات جوال بـ Expo",
+        "es": "Apps móviles con Expo",
+        "de": "Mobile Apps mit Expo",
+        "it": "App mobile con Expo"
+      },
       "summary": {
         "en": "Android and iOS apps that share code, translations and design tokens with your web app, so both stay in sync.",
-        "fr": "Des applications Android et iOS qui partagent code, traductions et design tokens avec votre application web, pour que les deux restent alignées."
+        "fr": "Des applications Android et iOS qui partagent code, traductions et design tokens avec votre application web, pour que les deux restent alignées.",
+        "ar": "تطبيقات Android وiOS تشارك الشيفرة والترجمات ورموز التصميم مع تطبيق الويب الخاص بك، فيبقى الاثنان متزامنين.",
+        "es": "Apps para Android y iOS que comparten código, traducciones y design tokens con su aplicación web, para que ambas se mantengan sincronizadas.",
+        "de": "Android- und iOS-Apps, die Code, Übersetzungen und Design-Tokens mit Ihrer Web-App teilen, damit beide synchron bleiben.",
+        "it": "App Android e iOS che condividono codice, traduzioni e design token con la tua web app, così restano allineate."
       },
       "bullets": [
         {
           "en": "Expo Router apps on a shared core, i18n and theme packages.",
-          "fr": "Applications Expo Router sur des packages partagés : cœur métier, i18n et thème."
+          "fr": "Applications Expo Router sur des packages partagés : cœur métier, i18n et thème.",
+          "ar": "تطبيقات Expo Router على حزم مشتركة للنواة وi18n والسمة.",
+          "es": "Apps con Expo Router sobre paquetes compartidos de lógica central, i18n y tema.",
+          "de": "Expo-Router-Apps auf gemeinsamen Packages für Kernlogik, i18n und Theme.",
+          "it": "App Expo Router su pacchetti condivisi per logica di base, i18n e tema."
         },
         {
           "en": "EAS builds, Google Play Console setup and closed testing.",
-          "fr": "Builds EAS, configuration de la Google Play Console et tests fermés."
+          "fr": "Builds EAS, configuration de la Google Play Console et tests fermés.",
+          "ar": "بناءات EAS وإعداد Google Play Console والاختبار المغلق.",
+          "es": "Compilaciones con EAS, configuración de Google Play Console y pruebas cerradas.",
+          "de": "EAS-Builds, Einrichtung der Google Play Console und geschlossene Tests.",
+          "it": "Build EAS, configurazione di Google Play Console e test chiuso."
         },
         {
           "en": "Store listing copy and graphics that follow store policies.",
-          "fr": "Textes et visuels de fiche store conformes aux règles des stores."
+          "fr": "Textes et visuels de fiche store conformes aux règles des stores.",
+          "ar": "نصوص ورسومات صفحة المتجر المتوافقة مع سياسات المتاجر.",
+          "es": "Textos y gráficos para la ficha de la tienda que cumplen las políticas de las tiendas.",
+          "de": "Texte und Grafiken für Store-Einträge, die die Store-Richtlinien einhalten.",
+          "it": "Testi e grafiche per la scheda dello store, nel rispetto delle policy."
         }
       ],
       "featured": false
     },
     {
       "slug": "ai-features",
-      "name": "AI features and workflows",
+      "name": {
+        "en": "AI features and workflows",
+        "fr": "Fonctions et workflows IA",
+        "ar": "ميزات وسير عمل بالذكاء الاصطناعي",
+        "es": "Funciones y flujos de IA",
+        "de": "KI-Funktionen und Workflows",
+        "it": "Funzioni e flussi AI"
+      },
       "summary": {
         "en": "AI inside the product where it saves people time, with clear limits, human review and costs you can predict.",
-        "fr": "De l’IA dans le produit là où elle fait gagner du temps, avec des limites claires, une validation humaine et des coûts prévisibles."
+        "fr": "De l’IA dans le produit là où elle fait gagner du temps, avec des limites claires, une validation humaine et des coûts prévisibles.",
+        "ar": "ذكاء اصطناعي داخل المنتج حيث يوفّر وقت الناس، بحدود واضحة ومراجعة بشرية وتكاليف يمكنك توقعها.",
+        "es": "IA dentro del producto donde ahorra tiempo a las personas, con límites claros, revisión humana y costos que se pueden prever.",
+        "de": "KI im Produkt, wo sie Menschen Zeit spart, mit klaren Grenzen, menschlicher Prüfung und Kosten, die Sie planen können.",
+        "it": "L'AI dentro il prodotto dove fa risparmiare tempo, con limiti chiari, revisione umana e costi prevedibili."
       },
       "bullets": [
         {
           "en": "Prompt templates with typed variables, and bring-your-own-key AI actions.",
-          "fr": "Templates de prompts à variables typées et actions IA avec votre propre clé API."
+          "fr": "Templates de prompts à variables typées et actions IA avec votre propre clé API.",
+          "ar": "قوالب أوامر بمتغيرات محددة الأنواع، وإجراءات ذكاء اصطناعي بمفتاحك الخاص.",
+          "es": "Plantillas de prompts con variables tipadas y acciones de IA con su propia clave de API.",
+          "de": "Prompt-Vorlagen mit typisierten Variablen und KI-Aktionen mit eigenem API-Schlüssel.",
+          "it": "Template di prompt con variabili tipizzate e azioni AI con chiave propria (bring-your-own-key)."
         },
         {
           "en": "MCP servers that give AI agents safe, allow-listed access to your data.",
-          "fr": "Serveurs MCP qui donnent aux agents IA un accès sûr et limité à vos données."
+          "fr": "Serveurs MCP qui donnent aux agents IA un accès sûr et limité à vos données.",
+          "ar": "خوادم MCP تمنح وكلاء الذكاء الاصطناعي وصولًا آمنًا ومحدودًا بقائمة مسموح بها إلى بياناتك.",
+          "es": "Servidores MCP que dan a los agentes de IA un acceso seguro, con lista de permitidos, a sus datos.",
+          "de": "MCP-Server, die KI-Agenten sicheren, freigegebenen Zugriff auf Ihre Daten geben.",
+          "it": "Server MCP che danno agli agenti AI un accesso sicuro, in allow-list, ai tuoi dati."
         },
         {
           "en": "AI-assisted engineering with agents, audits and tests to move faster safely.",
-          "fr": "Ingénierie assistée par IA, avec agents, audits et tests pour aller vite sans casser."
+          "fr": "Ingénierie assistée par IA, avec agents, audits et tests pour aller vite sans casser.",
+          "ar": "هندسة بمساعدة الذكاء الاصطناعي مع وكلاء ومراجعات واختبارات، لتتحرك أسرع بأمان.",
+          "es": "Ingeniería asistida por IA, con agentes, auditorías y pruebas para avanzar más rápido sin riesgos.",
+          "de": "KI-gestützte Entwicklung mit Agenten, Audits und Tests, um sicher schneller zu sein.",
+          "it": "Sviluppo assistito dall'AI con agenti, audit e test per andare più veloci in sicurezza."
         }
       ],
       "featured": false
@@ -252,14 +581,14 @@
   "testimonials": [],
   "seo": {
     "siteUrl": "https://majoolify.com",
-    "defaultTitle": "Majoolify | Product studio for web apps, Chrome extensions and mobile apps",
-    "defaultDescription": "Majoolify is Ahmed Majoul's independent product studio in Tunis. It designs, builds and ships web apps, Chrome extensions and mobile apps, including Wishfora, PromptVar and ViewportKit.",
+    "defaultTitle": "Majoolify | Full-stack developer for web apps, Chrome extensions and mobile apps",
+    "defaultDescription": "Majoolify is the independent software studio of Ahmed Majoul, a full-stack developer in Tunis. He builds and ships web apps, Chrome extensions and mobile apps, including Wishfora, PromptVar and ViewportKit.",
     "defaultOgImage": "/og/home-en.jpg",
     "keywords": [
       "Ahmed Majoul",
       "Majoolify",
-      "product studio",
-      "freelance product designer",
+      "software studio",
+      "freelance full-stack developer",
       "Next.js developer",
       "Chrome extension developer",
       "Expo mobile app developer",

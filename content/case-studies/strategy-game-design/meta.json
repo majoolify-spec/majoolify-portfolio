@@ -6,11 +6,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Side project · game UI",
-    "fr": "Projet parallèle · UI de jeu"
+    "fr": "Projet parallèle · UI de jeu",
+    "ar": "مشروع جانبي · واجهة لعبة",
+    "es": "Proyecto paralelo · interfaz de juego",
+    "de": "Nebenprojekt · Spiel-UI",
+    "it": "Progetto personale · UI di gioco"
   },
   "role": {
-    "en": "Game UI design and frontend prototype",
-    "fr": "Design d’UI de jeu et prototype frontend"
+    "en": "Game UI concept and frontend prototype",
+    "fr": "Concept d’UI de jeu et prototype frontend",
+    "ar": "تصور واجهة لعبة ونموذج أولي للواجهة الأمامية",
+    "es": "Concepto de interfaz de juego y prototipo frontend",
+    "de": "Spiel-UI-Konzept und Frontend-Prototyp",
+    "it": "Concept di UI di gioco e prototipo frontend"
   },
   "services": [
     "Web apps, end to end"
@@ -32,41 +40,73 @@
   "gallery": [],
   "title": {
     "en": "Strategy Game Design",
-    "fr": "Design de jeu de stratégie"
+    "fr": "Design de jeu de stratégie",
+    "ar": "تصميم لعبة استراتيجية",
+    "es": "Diseño de juego de estrategia",
+    "de": "Strategiespiel-Design",
+    "it": "Strategy Game Design"
   },
   "summary": {
     "en": "A strategy-game interface concept focused on readability, action hierarchy, and responsive HUD composition.",
-    "fr": "Un concept d’interface de jeu de stratégie orienté lisibilité, hiérarchie d’action et composition HUD responsive."
+    "fr": "Un concept d’interface de jeu de stratégie orienté lisibilité, hiérarchie d’action et composition HUD responsive.",
+    "ar": "تصور واجهة للعبة استراتيجية يركز على سهولة القراءة وتسلسل الإجراءات وتكوين HUD متجاوب.",
+    "es": "Un concepto de interfaz para un juego de estrategia centrado en la legibilidad, la jerarquía de acciones y una composición de HUD adaptable.",
+    "de": "Ein Oberflächenkonzept für ein Strategiespiel mit Fokus auf Lesbarkeit, Aktionshierarchie und responsive HUD-Gestaltung.",
+    "it": "Un concept di interfaccia per un gioco di strategia, centrato su leggibilità, gerarchia delle azioni e composizione responsive dell'HUD."
   },
   "outcomes": [
     {
       "label": {
         "en": "Format",
-        "fr": "Format"
+        "fr": "Format",
+        "ar": "الصيغة",
+        "es": "Formato",
+        "de": "Format",
+        "it": "Formato"
       },
       "value": {
         "en": "Playable prototype",
-        "fr": "Prototype jouable"
+        "fr": "Prototype jouable",
+        "ar": "نموذج أولي قابل للعب",
+        "es": "Prototipo jugable",
+        "de": "Spielbarer Prototyp",
+        "it": "Prototipo giocabile"
       }
     },
     {
       "label": {
         "en": "Focus",
-        "fr": "Focus"
+        "fr": "Focus",
+        "ar": "التركيز",
+        "es": "Enfoque",
+        "de": "Fokus",
+        "it": "Focus"
       },
       "value": {
         "en": "Readable dense HUD",
-        "fr": "HUD dense mais lisible"
+        "fr": "HUD dense mais lisible",
+        "ar": "HUD كثيف لكنه مقروء",
+        "es": "HUD denso pero legible",
+        "de": "Dichtes HUD, gut lesbar",
+        "it": "HUD denso ma leggibile"
       }
     },
     {
       "label": {
         "en": "Platforms",
-        "fr": "Plateformes"
+        "fr": "Plateformes",
+        "ar": "المنصات",
+        "es": "Plataformas",
+        "de": "Plattformen",
+        "it": "Piattaforme"
       },
       "value": {
         "en": "Web + mobile (PWA)",
-        "fr": "Web + mobile (PWA)"
+        "fr": "Web + mobile (PWA)",
+        "ar": "ويب + جوال (PWA)",
+        "es": "Web + móvil (PWA)",
+        "de": "Web + Mobile (PWA)",
+        "it": "Web + mobile (PWA)"
       }
     }
   ],

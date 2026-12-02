@@ -1,0 +1,112 @@
+{
+  "seo": {
+    "title": "Majoolify | Full-Stack-Entwickler für Web-Apps, Chrome-Erweiterungen und Mobile Apps",
+    "description": "Ahmed Majoul, Full-Stack-Entwickler in Tunis. Web-Apps, Chrome-Erweiterungen und Expo-Apps, von der Idee bis zum Launch umgesetzt, mit drei eigenen Produkten im Livebetrieb."
+  },
+  "nav": {
+    "work": "Projekte",
+    "services": "Leistungen",
+    "process": "Ablauf",
+    "about": "Über mich",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Majoolify · Full-Stack-Entwickler · Tunis",
+    "title": "Ich baue und liefere Softwareprodukte.",
+    "intro": "Web-Apps, Chrome-Erweiterungen und Mobile Apps, vom ersten Commit bis zum Launch. Majoolify ist mein Studio und hat 2026 drei eigene Produkte veröffentlicht.",
+    "primaryCtaLabel": "Projekt starten",
+    "secondaryCtaLabel": "Fertige Produkte ansehen",
+    "stats": [
+      {
+        "value": "3",
+        "label": "Produkte live auf eigenen Domains"
+      },
+      {
+        "value": "2",
+        "label": "Chrome-Erweiterungen gebaut und paketiert"
+      },
+      {
+        "value": "42",
+        "label": "Sprachen in Wishfora"
+      },
+      {
+        "value": "2,400+",
+        "label": "automatisierte Tests in PromptVar und ViewportKit"
+      }
+    ]
+  },
+  "credibility": {
+    "eyebrow": "Warum ein Studio mit eigenen Produkten",
+    "title": "Die Fehler beim Launch habe ich schon gemacht, an meinen eigenen Produkten.",
+    "items": [
+      "Jede Leistung auf dieser Seite habe ich bereits an einem Live-Produkt umgesetzt, nicht erst für Ihr Projekt gelernt.",
+      "Ein Entwickler verantwortet den gesamten Code, vom Frontend bis zum Backend, sodass bei Übergaben zwischen Personen nichts verloren geht.",
+      "Majoolify ist ein eingetragenes Softwarestudio in Tunesien. Ich arbeite remote auf Englisch oder Französisch und zeige funktionierende Vorschau-Links statt Statusberichte."
+    ]
+  },
+  "services": {
+    "eyebrow": "Leistungen",
+    "title": "Was ich für Sie bauen kann.",
+    "intro": "Vier Arten von Arbeit, jede durch ein Produkt belegt, das ich selbst gebaut und veröffentlicht habe."
+  },
+  "work": {
+    "eyebrow": "2026 veröffentlicht",
+    "title": "Drei Produkte, live auf eigenen Domains.",
+    "intro": "Ich habe jedes selbst gebaut und veröffentlicht: Oberfläche, Backend, Erweiterung oder Mobile App und die Store-Einträge. Sie sind der beste Beleg dafür, was ich für Sie leisten kann."
+  },
+  "otherWork": {
+    "eyebrow": "Konzepte und frühere Arbeiten",
+    "title": "Prototypen, Konzepte und Nebenprojekte.",
+    "intro": "Kleinere oder pausierte Projekte, in denen ich eine Idee als Konzept oder Prototyp erprobt habe, bevor ich entschieden habe, was ich veröffentliche."
+  },
+  "process": {
+    "eyebrow": "Ablauf",
+    "title": "Vom Briefing zum Launch in vier Schritten.",
+    "intro": "Derselbe Ablauf wie bei meinen eigenen Produkten, damit Sie immer funktionierende Software sehen und nicht nur Statusmeldungen.",
+    "steps": [
+      {
+        "title": "Umfang und Plan",
+        "description": "Wir klären, was die erste Version beweisen muss. Ich schreibe einen kurzen technischen Plan und baue nach Ihren Entwürfen, falls vorhanden. Sonst beginne ich mit einem Prototyp, den Sie durchklicken können."
+      },
+      {
+        "title": "In kleinen Schritten bauen",
+        "description": "Next.js, Supabase, eine Erweiterung oder eine Expo-App, geliefert in prüfbaren Schritten mit Vorschau-Links und Tests von Anfang an."
+      },
+      {
+        "title": "Launch",
+        "description": "Domain, Analytics, Store-Einträge, Screenshots und ein Demovideo: alles, was nötig ist, um das Produkt vor Nutzer zu bringen."
+      },
+      {
+        "title": "Verbessern",
+        "description": "Audits, Korrekturen und neue Funktionen nach dem Launch, auf Basis dessen, was echte Nutzer tatsächlich tun."
+      }
+    ]
+  },
+  "expertise": {
+    "eyebrow": "Wie ich arbeite",
+    "title": "Schnell mit KI, sorgfältig mit Tests.",
+    "intro": "Ich nutze KI-Agenten, um schnell voranzukommen, und Tests und Audits, damit dieses Tempo nichts kaputt macht.",
+    "points": [
+      "KI-Coding-Agenten für Routinearbeit, mit einem schriftlichen Plan, welches Modell was übernimmt, damit ich meine Zeit für Architektur und Entscheidungen nutze.",
+      "Multi-Agent-Audits vor jedem Launch zu Sicherheit, Barrierefreiheit, Performance und Texten, jedes Ergebnis von Hand geprüft.",
+      "Unit-Tests und Playwright-End-to-End-Prüfungen in jedem Produkt: mehr als 2.400 Tests in PromptVar und ViewportKit.",
+      "Mein eigener MCP-Server für Supabase-Daten, mit freigegebenen Tabellen und ohne freies SQL, damit KI-Tools helfen können, ohne die Datenbank zu gefährden."
+    ]
+  },
+  "story": {
+    "eyebrow": "Über Ahmed Majoul",
+    "title": "Eine Person, das ganze Produkt.",
+    "body": [
+      "Ich bin Ahmed, Full-Stack-Entwickler in Tunis. Majoolify ist mein eingetragenes Studio. Ich bringe ein Produkt von einem Briefing oder einer Designdatei zu einer Live-Web-App, Browser-Erweiterung oder Mobile App und übernehme auch die Arbeit rund um den Code: Texte, Store-Einträge, Screenshots und Launch.",
+      "2026 habe ich das dreimal für meine eigenen Produkte getan. Wishfora, PromptVar und ViewportKit laufen jeweils auf einer eigenen Domain, zwei davon haben eine Chrome-Erweiterung, und Wishfora hat zusätzlich eine Android-App.",
+      "Kunden bekommen denselben Ansatz: ein Entwickler, der den gesamten Code verantwortet, auf Englisch oder Französisch schreibt und den Fortschritt mit funktionierenden Builds zeigt."
+    ]
+  },
+  "contact": {
+    "eyebrow": "Projekt starten",
+    "title": "Sie haben ein Produkt zu bauen? Sprechen wir darüber.",
+    "intro": "Schicken Sie ein kurzes Briefing: was Sie bauen, wo es heute steht und wann Sie starten möchten. Ich antworte innerhalb von 24 Stunden mit Rückfragen oder einem ersten Plan.",
+    "submitLabel": "Briefing senden",
+    "formSuccess": "Danke, Ihr Briefing ist angekommen. Ich antworte innerhalb von 24 Stunden."
+  }
+}

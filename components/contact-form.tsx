@@ -2,39 +2,24 @@
 
 import { useRef, useState } from "react";
 import { trackEvent } from "../lib/analytics";
+import type { Locale } from "../lib/locale";
+import type { UiCopy } from "../lib/ui-copy/en";
 import { BUTTON_PRIMARY_DISABLED, PANEL_SPACIOUS } from "../lib/ui-classes";
 
 type ContactFormProps = {
-  locale: "en" | "fr";
+  locale: Locale;
+  labels: UiCopy["contactForm"];
   submitLabel: string;
   successMessage: string;
 };
 
-const copy = {
-  en: {
-    name: "Your name",
-    email: "Email address",
-    company: "Company or product",
-    brief: "Project brief",
-    error: "Something failed. Send Ahmed an email directly instead.",
-    sending: "Sending...",
-  },
-  fr: {
-    name: "Votre nom",
-    email: "Adresse e-mail",
-    company: "Entreprise ou produit",
-    brief: "Brief du projet",
-    error: "Une erreur est survenue. Contactez Ahmed directement par e-mail.",
-    sending: "Envoi...",
-  },
-} as const;
 
 export function ContactForm({
   locale,
+  labels,
   submitLabel,
   successMessage,
 }: ContactFormProps) {
-  const labels = copy[locale];
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);

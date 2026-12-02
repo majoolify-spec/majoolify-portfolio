@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { localizeCopy, type Locale } from "./locale";
+import { localizeCopy, locales, type Locale } from "./locale";
+import { ui } from "./ui-copy";
 import { OG_IMAGE_SIZE, getOgImagePath } from "./og";
 import type { CaseStudyMeta, SiteSettings } from "./schemas";
 import { getCaseStudyUrl, getLocaleHomeUrl, getOgLocale, toAbsoluteUrl } from "./seo";
@@ -51,7 +52,7 @@ export function buildRootMetadata(site: SiteSettings, locale: Locale): Metadata 
       locale: getOgLocale(locale),
       title: site.seo.defaultTitle,
       description: site.seo.defaultDescription,
-      images: [{ url: ogImage, ...OG_IMAGE_SIZE, alt: `${site.brand.name}: ${site.brand.taglines[locale]}` }],
+      images: [{ url: ogImage, ...OG_IMAGE_SIZE, alt: `${site.brand.name}: ${localizeCopy(site.brand.taglines, locale)}` }],
     },
     twitter: {
       card: "summary_large_image",
@@ -139,7 +140,7 @@ export function buildProfileJsonLd(site: SiteSettings, locale: Locale) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.brand.name, item: getLocaleHomeUrl(site.seo.siteUrl, locale) },
-          { "@type": "ListItem", position: 2, name: locale === "en" ? "About" : "À propos", item: url },
+          { "@type": "ListItem", position: 2, name: ui(locale).chrome.footerAbout, item: url },
         ],
       },
     ],
@@ -167,19 +168,20 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
         founder: { "@id": id.person },
         email: site.contact.email,
         areaServed: "Worldwide",
+        // The languages Ahmed works with clients in, not the languages the site is translated into.
         availableLanguage: ["en", "fr"],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Tunis",
           addressCountry: "TN",
         },
-        knowsAbout: site.services.map((service) => service.name),
+        knowsAbout: site.services.map((service) => localizeCopy(service.name, locale)),
         sameAs: profiles,
         makesOffer: site.services.map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: service.name,
+            name: localizeCopy(service.name, locale),
             description: localizeCopy(service.summary, locale),
           },
         })),
@@ -190,12 +192,12 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
         "@id": id.website,
         url: site.seo.siteUrl,
         name: site.brand.name,
-        inLanguage: ["en", "fr"],
+        inLanguage: [...locales],
         publisher: { "@id": id.organization },
       },
       {
         "@type": "ItemList",
-        name: locale === "en" ? "Shipped products" : "Produits lancés",
+        name: ui(locale).meta.shippedProducts,
         itemListElement: shipped.map((study, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -257,7 +259,7 @@ export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: C
           {
             "@type": "ListItem",
             position: 2,
-            name: locale === "en" ? "Work" : "Réalisations",
+            name: ui(locale).chrome.footerWork,
             item: toAbsoluteUrl(site.seo.siteUrl, `/${locale}/work`),
           },
           { "@type": "ListItem", position: 3, name: title, item: url },

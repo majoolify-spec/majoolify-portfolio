@@ -7,11 +7,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Own product · web + Android",
-    "fr": "Produit maison · web + Android"
+    "fr": "Produit maison · web + Android",
+    "ar": "منتج خاص · ويب + Android",
+    "es": "Producto propio · web + Android",
+    "de": "Eigenes Produkt · Web + Android",
+    "it": "Prodotto proprio · web + Android"
   },
   "role": {
-    "en": "Product design, web and mobile engineering, launch",
-    "fr": "Design produit, développement web et mobile, lancement"
+    "en": "Web and mobile engineering, launch",
+    "fr": "Développement web et mobile, lancement",
+    "ar": "هندسة الويب والجوال، والإطلاق",
+    "es": "Desarrollo web y móvil, lanzamiento",
+    "de": "Web- und Mobile-Entwicklung, Launch",
+    "it": "Ingegneria web e mobile, lancio"
   },
   "icon": "/uploads/portfolio/wishfora-icon.png",
   "services": [
@@ -56,57 +64,101 @@
   ],
   "title": {
     "en": "Wishfora",
-    "fr": "Wishfora"
+    "fr": "Wishfora",
+    "ar": "Wishfora",
+    "es": "Wishfora",
+    "de": "Wishfora",
+    "it": "Wishfora"
   },
   "summary": {
     "en": "Digital invitations and greeting cards that open like real mail. Guests open an envelope, break the wax seal and RSVP in the browser, with no account needed.",
-    "fr": "Des invitations et cartes de vœux numériques qui s’ouvrent comme du vrai courrier. Les invités ouvrent l’enveloppe, brisent le sceau de cire et répondent dans le navigateur, sans créer de compte."
+    "fr": "Des invitations et cartes de vœux numériques qui s’ouvrent comme du vrai courrier. Les invités ouvrent l’enveloppe, brisent le sceau de cire et répondent dans le navigateur, sans créer de compte.",
+    "ar": "دعوات رقمية وبطاقات تهنئة تنفتح كالبريد الحقيقي. يفتح الضيوف الظرف ويكسرون ختم الشمع ويؤكدون الحضور في المتصفح، دون حاجة إلى حساب.",
+    "es": "Invitaciones y tarjetas de felicitación digitales que se abren como correo de verdad. Los invitados abren un sobre, rompen el sello de cera y confirman su asistencia en el navegador, sin necesidad de cuenta.",
+    "de": "Digitale Einladungen und Grußkarten, die sich wie echte Post öffnen. Gäste öffnen einen Umschlag, brechen das Wachssiegel und sagen im Browser zu, ohne Konto.",
+    "it": "Inviti digitali e biglietti d'auguri che si aprono come vera posta. Gli ospiti aprono una busta, rompono il sigillo di ceralacca e confermano la presenza dal browser, senza bisogno di un account."
   },
   "outcomes": [
     {
       "label": {
         "en": "Languages",
-        "fr": "Langues"
+        "fr": "Langues",
+        "ar": "اللغات",
+        "es": "Idiomas",
+        "de": "Sprachen",
+        "it": "Lingue"
       },
       "value": "42"
     },
     {
       "label": {
         "en": "Platforms",
-        "fr": "Plateformes"
+        "fr": "Plateformes",
+        "ar": "المنصات",
+        "es": "Plataformas",
+        "de": "Plattformen",
+        "it": "Piattaforme"
       },
       "value": {
         "en": "Web + Android",
-        "fr": "Web + Android"
+        "fr": "Web + Android",
+        "ar": "ويب + Android",
+        "es": "Web + Android",
+        "de": "Web + Android",
+        "it": "Web + Android"
       }
     },
     {
       "label": {
         "en": "Status",
-        "fr": "Statut"
+        "fr": "Statut",
+        "ar": "الحالة",
+        "es": "Estado",
+        "de": "Status",
+        "it": "Stato"
       },
       "value": {
         "en": "Web live, Android in testing",
-        "fr": "Web en ligne, Android en test"
+        "fr": "Web en ligne, Android en test",
+        "ar": "الويب يعمل، وAndroid قيد الاختبار",
+        "es": "Web en línea, Android en pruebas",
+        "de": "Web live, Android im Test",
+        "it": "Web online, Android in test"
       }
     }
   ],
   "highlights": [
     {
       "en": "Envelope-opening invitation pages with wax seals, stationery and eight envelope styles.",
-      "fr": "Pages d’invitation qui s’ouvrent comme une enveloppe, avec sceaux de cire, papeterie et huit styles d’enveloppe."
+      "fr": "Pages d’invitation qui s’ouvrent comme une enveloppe, avec sceaux de cire, papeterie et huit styles d’enveloppe.",
+      "ar": "صفحات دعوات تنفتح كظرف، بأختام شمع وقرطاسية وثمانية أنماط للأظرف.",
+      "es": "Páginas de invitación que se abren como un sobre, con sellos de cera, papelería y ocho estilos de sobre.",
+      "de": "Einladungsseiten, die sich wie ein Umschlag öffnen, mit Wachssiegeln, Papier und acht Umschlagstilen.",
+      "it": "Pagine d'invito con apertura della busta, sigilli di ceralacca, cartoleria e otto stili di busta."
     },
     {
       "en": "Guests RSVP in the browser without an account; hosts get post-event photo albums.",
-      "fr": "Les invités répondent dans le navigateur sans compte ; les hôtes reçoivent un album photo après l’événement."
+      "fr": "Les invités répondent dans le navigateur sans compte ; les hôtes reçoivent un album photo après l’événement.",
+      "ar": "يؤكد الضيوف الحضور في المتصفح دون حساب؛ ويحصل المضيفون على ألبومات صور بعد المناسبة.",
+      "es": "Los invitados confirman su asistencia en el navegador sin cuenta; los anfitriones reciben álbumes de fotos posteriores al evento.",
+      "de": "Gäste sagen im Browser ohne Konto zu; Gastgeber erhalten Fotoalben nach dem Fest.",
+      "it": "Gli ospiti confermano la presenza dal browser senza account; chi organizza ottiene album fotografici dopo l'evento."
     },
     {
       "en": "Expo Android app sharing core logic, translations and theme with the Next.js web app.",
-      "fr": "Application Android Expo qui partage la logique, les traductions et le thème avec l’application web Next.js."
+      "fr": "Application Android Expo qui partage la logique, les traductions et le thème avec l’application web Next.js.",
+      "ar": "تطبيق Android بـ Expo يشارك المنطق الأساسي والترجمات والسمة مع تطبيق الويب بـ Next.js.",
+      "es": "App para Android con Expo que comparte la lógica central, las traducciones y el tema con la aplicación web de Next.js.",
+      "de": "Expo-Android-App, die Kernlogik, Übersetzungen und Theme mit der Next.js-Web-App teilt.",
+      "it": "App Android Expo che condivide logica di base, traduzioni e tema con la web app Next.js."
     },
     {
       "en": "42 languages and more than a thousand localized public pages, checked by an automated contract test.",
-      "fr": "42 langues et plus d’un millier de pages publiques localisées, vérifiées par un test de contrat automatisé."
+      "fr": "42 langues et plus d’un millier de pages publiques localisées, vérifiées par un test de contrat automatisé.",
+      "ar": "42 لغة وأكثر من ألف صفحة عامة مترجمة، يفحصها اختبار عقد آلي.",
+      "es": "42 idiomas y más de mil páginas públicas localizadas, verificadas por una prueba de contrato automatizada.",
+      "de": "42 Sprachen und mehr als tausend lokalisierte öffentliche Seiten, geprüft durch einen automatisierten Contract-Test.",
+      "it": "42 lingue e più di mille pagine pubbliche localizzate, verificate da un test di contratto automatico."
     }
   ],
   "publicLinks": {

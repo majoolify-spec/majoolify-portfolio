@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { locales } from "../../../lib/locale";
 
 const BREVO_SEND_URL = "https://api.brevo.com/v3/smtp/email";
 
@@ -13,7 +14,7 @@ type RateLimitEntry = {
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 const contactSchema = z.object({
-  locale: z.enum(["en", "fr"]),
+  locale: z.enum(locales),
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email(),
   company: z.string().trim().max(160).optional().default(""),
@@ -77,10 +78,11 @@ export async function POST(request: Request) {
   }
 
   const { locale, name, email, company, brief } = payload.data;
+  // Ahmed reads these, so the subject is French for French briefs and English (tagged with the page language) otherwise.
   const subject =
-    locale === "en"
-      ? `New Majoolify inquiry from ${name}`
-      : `Nouvelle demande Majoolify de ${name}`;
+    locale === "fr"
+      ? `Nouvelle demande Majoolify de ${name}`
+      : `New Majoolify inquiry from ${name}${locale === "en" ? "" : ` [${locale}]`}`;
 
   if (
     process.env.BREVO_API_KEY &&

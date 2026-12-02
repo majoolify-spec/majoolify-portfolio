@@ -5,7 +5,7 @@ import { join } from "node:path";
 import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
 import type { MDXComponents } from "mdx/types";
-import { isLocale, type Locale } from "./locale";
+import { defaultLocale, isLocale, locales, type Locale } from "./locale";
 import { filterVisibleCaseStudies, orderCaseStudies } from "./case-study-order";
 import {
   caseStudyMetaSchema,
@@ -102,7 +102,7 @@ export async function getCaseStudyMeta(slug: string) {
       ),
     [`case-study-meta-${slug}`, CACHE_VERSION],
     {
-      tags: ["site", "case-study:index", `case-study:${slug}:en`, `case-study:${slug}:fr`],
+      tags: ["site", "case-study:index", ...locales.map((locale) => `case-study:${slug}:${locale}`)],
     },
   );
 
@@ -157,7 +157,10 @@ export async function getCaseStudyDetail(
     notFound();
   }
 
-  const source = await getCaseStudyBodySource(slug, locale).catch(() => null);
+  // Case studies added in the admin only have English and French bodies; other languages fall back to English.
+  const source =
+    (await getCaseStudyBodySource(slug, locale).catch(() => null)) ??
+    (locale === defaultLocale ? null : await getCaseStudyBodySource(slug, defaultLocale).catch(() => null));
 
   if (!source) {
     notFound();

@@ -1,0 +1,112 @@
+{
+  "seo": {
+    "title": "Majoolify | Desarrollador full-stack de aplicaciones web, extensiones de Chrome y apps móviles",
+    "description": "Ahmed Majoul, desarrollador full-stack en Túnez. Aplicaciones web, extensiones de Chrome y apps móviles con Expo, creadas y lanzadas de principio a fin, con tres productos propios en producción."
+  },
+  "nav": {
+    "work": "Trabajos",
+    "services": "Servicios",
+    "process": "Proceso",
+    "about": "Sobre mí",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "eyebrow": "Majoolify · desarrollador full-stack · Túnez",
+    "title": "Creo y lanzo productos de software.",
+    "intro": "Aplicaciones web, extensiones de Chrome y apps móviles, desde el primer commit hasta el día del lanzamiento. Majoolify es mi estudio y en 2026 lanzó tres productos propios.",
+    "primaryCtaLabel": "Empezar un proyecto",
+    "secondaryCtaLabel": "Ver productos lanzados",
+    "stats": [
+      {
+        "value": "3",
+        "label": "productos en línea, cada uno en su propio dominio"
+      },
+      {
+        "value": "2",
+        "label": "extensiones de Chrome creadas y empaquetadas"
+      },
+      {
+        "value": "42",
+        "label": "idiomas compatibles en Wishfora"
+      },
+      {
+        "value": "más de 2400",
+        "label": "pruebas automatizadas en PromptVar y ViewportKit"
+      }
+    ]
+  },
+  "credibility": {
+    "eyebrow": "Por qué un estudio que lanza sus propios productos",
+    "title": "Ya cometí los errores de lanzamiento, con mis propios productos.",
+    "items": [
+      "Cada servicio de esta página es algo que ya lancé en un producto real, no algo que aprendo con su proyecto.",
+      "Un solo desarrollador se encarga de todo el código, del front end al back end, así que nada se pierde en traspasos entre personas.",
+      "Majoolify es un estudio de software registrado en Túnez. Trabajo de forma remota en inglés o francés, con enlaces de vista previa funcionales en lugar de informes de estado."
+    ]
+  },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "Lo que puedo construir para usted.",
+    "intro": "Cuatro tipos de trabajo, cada uno respaldado por un producto que creé y lancé yo mismo."
+  },
+  "work": {
+    "eyebrow": "Lanzados en 2026",
+    "title": "Tres productos, en línea en sus propios dominios.",
+    "intro": "Creé y lancé cada uno yo mismo: la interfaz, el backend, la extensión o la app móvil y las fichas en las tiendas. Son la prueba más clara de lo que puedo hacer por usted."
+  },
+  "otherWork": {
+    "eyebrow": "Conceptos y trabajos anteriores",
+    "title": "Prototipos, conceptos y proyectos paralelos.",
+    "intro": "Proyectos más pequeños o en pausa en los que exploré una idea como concepto o prototipo antes de decidir qué lanzar."
+  },
+  "process": {
+    "eyebrow": "Proceso",
+    "title": "Del brief al lanzamiento en cuatro pasos.",
+    "intro": "El mismo proceso que uso en mis propios productos, para que siempre vea software funcionando y no solo informes de avance.",
+    "steps": [
+      {
+        "title": "Alcance y plan",
+        "description": "Acordamos qué debe demostrar la primera versión. Redacto un plan técnico breve, construyo a partir de sus diseños si los tiene y, si no, empiezo con un prototipo funcional por el que pueda navegar."
+      },
+      {
+        "title": "Construcción en entregas pequeñas",
+        "description": "Next.js, Supabase, una extensión o una app con Expo, entregados en pasos revisables, con enlaces de vista previa y pruebas desde el primer día."
+      },
+      {
+        "title": "Lanzamiento",
+        "description": "Dominio, analítica, fichas en las tiendas, capturas de pantalla y un video de demostración: todo lo necesario para presentar el producto al público."
+      },
+      {
+        "title": "Mejora",
+        "description": "Auditorías, correcciones y nuevas funciones después del lanzamiento, según lo que los usuarios reales hacen de verdad."
+      }
+    ]
+  },
+  "expertise": {
+    "eyebrow": "Cómo trabajo",
+    "title": "Rápido con IA, cuidadoso con las pruebas.",
+    "intro": "Uso agentes de IA para avanzar rápido, y pruebas y auditorías para asegurarme de que esa velocidad no rompa nada.",
+    "points": [
+      "Agentes de IA para programar el trabajo rutinario, con un plan escrito de qué modelo hace cada tarea, para dedicar mi tiempo a la arquitectura y a las decisiones.",
+      "Auditorías con varios agentes antes de cada lanzamiento, que cubren seguridad, accesibilidad, rendimiento y textos, con cada hallazgo revisado a mano.",
+      "Pruebas unitarias y pruebas de extremo a extremo con Playwright en cada producto: más de 2400 pruebas entre PromptVar y ViewportKit.",
+      "Mi propio servidor MCP para datos de Supabase, con tablas en lista de permitidas y sin SQL libre, para que las herramientas de IA ayuden sin poner en riesgo la base de datos."
+    ]
+  },
+  "story": {
+    "eyebrow": "Sobre Ahmed Majoul",
+    "title": "Una persona, todo el producto.",
+    "body": [
+      "Soy Ahmed, desarrollador full-stack con sede en Túnez. Majoolify es mi estudio registrado. Llevo un producto desde un brief o un archivo de diseño hasta una aplicación web, una extensión de navegador o una app móvil en producción, y también me ocupo del trabajo que rodea al código: textos, fichas en las tiendas, capturas de pantalla y lanzamiento.",
+      "En 2026 lo hice tres veces con mis propios productos. Wishfora, PromptVar y ViewportKit funcionan cada uno en su propio dominio, dos de ellos incluyen una extensión de Chrome y Wishfora además tiene una app para Android.",
+      "Los clientes reciben el mismo enfoque: un desarrollador que se hace cargo de todo el código, escribe en inglés o francés y muestra el avance con versiones funcionales."
+    ]
+  },
+  "contact": {
+    "eyebrow": "Empezar un proyecto",
+    "title": "¿Tiene un producto que construir? Hablemos.",
+    "intro": "Envíe un brief breve: qué está construyendo, en qué punto se encuentra y cuándo le gustaría lanzarlo. Responderé en un plazo de 24 horas con preguntas o un primer plan.",
+    "submitLabel": "Enviar brief",
+    "formSuccess": "Gracias, recibí su brief. Responderé en un plazo de 24 horas."
+  }
+}

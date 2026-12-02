@@ -1,3 +1,4 @@
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import localFont from "next/font/local";
 
 // Shared by the public site's and the admin's root layouts.
@@ -20,4 +21,14 @@ export const cormorant = localFont({
   ],
 });
 
-export const fontClassNames = `${spaceGrotesk.variable} ${cormorant.variable}`;
+// Space Grotesk and Cormorant have no Arabic glyphs; Arabic pages swap both for this face (see globals.css).
+// Not preloaded, so the other languages never download it.
+export const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-arabic",
+  weight: ["400", "500", "700"],
+  subsets: ["arabic"],
+  display: "swap",
+  preload: false,
+});
+
+export const fontClassNames = `${spaceGrotesk.variable} ${cormorant.variable} ${plexArabic.variable}`;

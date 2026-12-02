@@ -6,11 +6,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Own product · paused prototype",
-    "fr": "Produit maison · prototype en pause"
+    "fr": "Produit maison · prototype en pause",
+    "ar": "منتج خاص · نموذج أولي متوقف",
+    "es": "Producto propio · prototipo en pausa",
+    "de": "Eigenes Produkt · pausierter Prototyp",
+    "it": "Prodotto proprio · prototipo in pausa"
   },
   "role": {
-    "en": "Product design and extension prototype",
-    "fr": "Design produit et prototype d’extension"
+    "en": "Chrome extension prototype",
+    "fr": "Prototype d’extension Chrome",
+    "ar": "نموذج أولي لإضافة Chrome",
+    "es": "Prototipo de extensión de Chrome",
+    "de": "Prototyp einer Chrome-Erweiterung",
+    "it": "Prototipo di estensione Chrome"
   },
   "services": [
     "Chrome extensions",
@@ -34,38 +42,66 @@
   "gallery": [],
   "title": {
     "en": "TaskClip",
-    "fr": "TaskClip"
+    "fr": "TaskClip",
+    "ar": "TaskClip",
+    "es": "TaskClip",
+    "de": "TaskClip",
+    "it": "TaskClip"
   },
   "summary": {
     "en": "A workspace that turns screen recordings into reviewable tasks, with a recording overlay, transcripts and a task board. Built as a working prototype in 20 languages, then paused to focus on the three launched products.",
-    "fr": "Un espace de travail qui transforme des enregistrements d’écran en tâches à valider, avec overlay d’enregistrement, transcriptions et tableau de tâches. Prototype fonctionnel en 20 langues, mis en pause pour se concentrer sur les trois produits lancés."
+    "fr": "Un espace de travail qui transforme des enregistrements d’écran en tâches à valider, avec overlay d’enregistrement, transcriptions et tableau de tâches. Prototype fonctionnel en 20 langues, mis en pause pour se concentrer sur les trois produits lancés.",
+    "ar": "مساحة عمل تحوّل تسجيلات الشاشة إلى مهام قابلة للمراجعة، مع طبقة تسجيل ونصوص مفرّغة ولوحة مهام. بُني كنموذج أولي يعمل بـ 20 لغة، ثم أُوقف للتركيز على المنتجات الثلاثة المُطلقة.",
+    "es": "Un espacio de trabajo que convierte grabaciones de pantalla en tareas revisables, con capa de grabación, transcripciones y un tablero de tareas. Construido como prototipo funcional en 20 idiomas y luego pausado para concentrarse en los tres productos lanzados.",
+    "de": "Ein Workspace, der Bildschirmaufnahmen in prüfbare Aufgaben verwandelt, mit Aufnahme-Overlay, Transkripten und Aufgabenboard. Als funktionierender Prototyp in 20 Sprachen gebaut, dann pausiert, um sich auf die drei veröffentlichten Produkte zu konzentrieren.",
+    "it": "Uno spazio di lavoro che trasforma le registrazioni dello schermo in task da rivedere, con overlay di registrazione, trascrizioni e bacheca dei task. Sviluppato come prototipo funzionante in 20 lingue, poi messo in pausa per concentrarsi sui tre prodotti lanciati."
   },
   "outcomes": [
     {
       "label": {
         "en": "Languages",
-        "fr": "Langues"
+        "fr": "Langues",
+        "ar": "اللغات",
+        "es": "Idiomas",
+        "de": "Sprachen",
+        "it": "Lingue"
       },
       "value": "20"
     },
     {
       "label": {
         "en": "Format",
-        "fr": "Format"
+        "fr": "Format",
+        "ar": "الصيغة",
+        "es": "Formato",
+        "de": "Format",
+        "it": "Formato"
       },
       "value": {
         "en": "Extension + web",
-        "fr": "Extension + web"
+        "fr": "Extension + web",
+        "ar": "إضافة + ويب",
+        "es": "Extensión + web",
+        "de": "Erweiterung + Web",
+        "it": "Estensione + web"
       }
     },
     {
       "label": {
         "en": "Status",
-        "fr": "Statut"
+        "fr": "Statut",
+        "ar": "الحالة",
+        "es": "Estado",
+        "de": "Status",
+        "it": "Stato"
       },
       "value": {
         "en": "Paused prototype",
-        "fr": "Prototype en pause"
+        "fr": "Prototype en pause",
+        "ar": "نموذج أولي متوقف",
+        "es": "Prototipo en pausa",
+        "de": "Pausierter Prototyp",
+        "it": "Prototipo in pausa"
       }
     }
   ],

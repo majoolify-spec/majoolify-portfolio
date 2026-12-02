@@ -22,4 +22,9 @@ describe("share images", () => {
     expect(getOgImagePath(site, "fr", "brand-new-study")).toBe("/og/home-fr.jpg");
     expect(getOgImagePath(site, "en")).toBe("/og/home-en.jpg");
   });
+
+  it("uses the English images for languages without their own", () => {
+    expect(getOgImagePath(site, "de", "wishfora")).toBe("/og/wishfora-en.jpg");
+    expect(getOgImagePath(site, "ar")).toBe("/og/home-en.jpg");
+  });
 });

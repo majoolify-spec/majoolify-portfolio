@@ -7,11 +7,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Own product · web + Chrome extension",
-    "fr": "Produit maison · web + extension Chrome"
+    "fr": "Produit maison · web + extension Chrome",
+    "ar": "منتج خاص · ويب + إضافة Chrome",
+    "es": "Producto propio · web + extensión de Chrome",
+    "de": "Eigenes Produkt · Web + Chrome-Erweiterung",
+    "it": "Prodotto proprio · web + estensione Chrome"
   },
   "role": {
-    "en": "Product design, full-stack and extension engineering",
-    "fr": "Design produit, développement full-stack et extension"
+    "en": "Full-stack and extension engineering",
+    "fr": "Développement full-stack et extension",
+    "ar": "هندسة full-stack والإضافة",
+    "es": "Desarrollo full-stack y de extensión",
+    "de": "Full-Stack- und Erweiterungsentwicklung",
+    "it": "Ingegneria full-stack e di estensioni"
   },
   "icon": "/uploads/portfolio/viewportkit-icon.png",
   "services": [
@@ -50,57 +58,101 @@
   ],
   "title": {
     "en": "ViewportKit",
-    "fr": "ViewportKit"
+    "fr": "ViewportKit",
+    "ar": "ViewportKit",
+    "es": "ViewportKit",
+    "de": "ViewportKit",
+    "it": "ViewportKit"
   },
   "summary": {
     "en": "Full-page screenshots at several device widths, in light and dark mode, from one click. Compare captures over time to spot layout changes before your users do.",
-    "fr": "Des captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en un clic. Comparez les captures dans le temps pour repérer les changements de mise en page avant vos utilisateurs."
+    "fr": "Des captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en un clic. Comparez les captures dans le temps pour repérer les changements de mise en page avant vos utilisateurs.",
+    "ar": "لقطات كاملة للصفحة بعدة عروض أجهزة، في الوضعين الفاتح والداكن، بنقرة واحدة. قارن اللقطات عبر الزمن لاكتشاف تغيّر التخطيط قبل مستخدميك.",
+    "es": "Capturas de página completa en varios anchos de dispositivo, en modo claro y oscuro, con un solo clic. Compare las capturas a lo largo del tiempo para detectar cambios de diseño antes que sus usuarios.",
+    "de": "Ganzseitige Screenshots in mehreren Gerätebreiten, im hellen und dunklen Modus, mit einem Klick. Vergleichen Sie Aufnahmen im Zeitverlauf und erkennen Sie Layoutänderungen, bevor Ihre Nutzer sie sehen.",
+    "it": "Screenshot a pagina intera a più larghezze di dispositivo, in modalità chiara e scura, con un solo clic. Confronta le acquisizioni nel tempo per individuare i cambiamenti di layout prima dei tuoi utenti."
   },
   "outcomes": [
     {
       "label": {
         "en": "Demo capture",
-        "fr": "Capture de démo"
+        "fr": "Capture de démo",
+        "ar": "لقطة تجريبية",
+        "es": "Captura de demostración",
+        "de": "Demo-Aufnahme",
+        "it": "Acquisizione demo"
       },
       "value": {
         "en": "6 shots in ~56 s",
-        "fr": "6 captures en ~56 s"
+        "fr": "6 captures en ~56 s",
+        "ar": "6 لقطات في نحو 56 ثانية",
+        "es": "6 capturas en ~56 s",
+        "de": "6 Aufnahmen in ~56 s",
+        "it": "6 scatti in ~56 s"
       }
     },
     {
       "label": {
         "en": "Automated tests",
-        "fr": "Tests automatisés"
+        "fr": "Tests automatisés",
+        "ar": "اختبارات آلية",
+        "es": "Pruebas automatizadas",
+        "de": "Automatisierte Tests",
+        "it": "Test automatici"
       },
       "value": "781"
     },
     {
       "label": {
         "en": "Platforms",
-        "fr": "Plateformes"
+        "fr": "Plateformes",
+        "ar": "المنصات",
+        "es": "Plataformas",
+        "de": "Plattformen",
+        "it": "Piattaforme"
       },
       "value": {
         "en": "Web + Chrome",
-        "fr": "Web + Chrome"
+        "fr": "Web + Chrome",
+        "ar": "ويب + Chrome",
+        "es": "Web + Chrome",
+        "de": "Web + Chrome",
+        "it": "Web + Chrome"
       }
     }
   ],
   "highlights": [
     {
       "en": "Full-page captures at several device widths, in light and dark mode, in one run.",
-      "fr": "Captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en une seule fois."
+      "fr": "Captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en une seule fois.",
+      "ar": "لقطات كاملة للصفحة بعدة عروض أجهزة، في الوضعين الفاتح والداكن، في تشغيل واحد.",
+      "es": "Capturas de página completa en varios anchos de dispositivo, en modo claro y oscuro, en una sola ejecución.",
+      "de": "Ganzseitige Aufnahmen in mehreren Gerätebreiten, hell und dunkel, in einem Durchlauf.",
+      "it": "Acquisizioni a pagina intera a più larghezze di dispositivo, in modalità chiara e scura, in un'unica esecuzione."
     },
     {
       "en": "Compare the previous and latest capture side by side with a difference overlay.",
-      "fr": "Comparaison côte à côte de la capture précédente et de la dernière, avec un calque de différences."
+      "fr": "Comparaison côte à côte de la capture précédente et de la dernière, avec un calque de différences.",
+      "ar": "قارن اللقطة السابقة بالأحدث جنبًا إلى جنب مع طبقة تُبرز الفروق.",
+      "es": "Comparación lado a lado de la captura anterior y la más reciente, con una capa de diferencias.",
+      "de": "Vorherige und neueste Aufnahme nebeneinander vergleichen, mit Differenz-Überlagerung.",
+      "it": "Confronta l'acquisizione precedente e l'ultima affiancate, con una sovrapposizione delle differenze."
     },
     {
       "en": "Chrome extension that captures the current tab and saves it to your account.",
-      "fr": "Extension Chrome qui capture l’onglet actif et l’enregistre dans votre compte."
+      "fr": "Extension Chrome qui capture l’onglet actif et l’enregistre dans votre compte.",
+      "ar": "إضافة Chrome تلتقط التبويب الحالي وتحفظه في حسابك.",
+      "es": "Extensión de Chrome que captura la pestaña actual y la guarda en su cuenta.",
+      "de": "Chrome-Erweiterung, die den aktuellen Tab erfasst und in Ihrem Konto speichert.",
+      "it": "Estensione Chrome che cattura la scheda corrente e la salva nel tuo account."
     },
     {
       "en": "Recurring captures, Smart Cut cropping, exports and an MCP integration for AI agents.",
-      "fr": "Captures récurrentes, recadrage Smart Cut, exports et intégration MCP pour les agents IA."
+      "fr": "Captures récurrentes, recadrage Smart Cut, exports et intégration MCP pour les agents IA.",
+      "ar": "لقطات متكررة وقص Smart Cut وتصدير وتكامل MCP لوكلاء الذكاء الاصطناعي.",
+      "es": "Capturas recurrentes, recorte Smart Cut, exportaciones y una integración MCP para agentes de IA.",
+      "de": "Wiederkehrende Aufnahmen, Smart-Cut-Zuschnitt, Exporte und eine MCP-Integration für KI-Agenten.",
+      "it": "Acquisizioni ricorrenti, ritaglio Smart Cut, esportazioni e un'integrazione MCP per agenti AI."
     }
   ],
   "publicLinks": {

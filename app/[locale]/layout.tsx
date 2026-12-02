@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SiteAnalytics } from "../../components/site-analytics";
 import { getSiteSettings } from "../../lib/content";
 import { fontClassNames } from "../../lib/fonts";
-import { isLocale, locales, type Locale } from "../../lib/locale";
+import { isLocale, localeDirection, locales, type Locale } from "../../lib/locale";
+import { ui } from "../../lib/ui-copy";
 import { buildRootMetadata, publicSiteViewport } from "../../lib/site-metadata";
 import { themeInitScript } from "../../lib/theme";
 import "../globals.css";
@@ -43,6 +44,7 @@ export default async function LocaleRootLayout({
     // The theme script sets data-theme before hydration, so React must not flag the difference.
     <html
       lang={resolvedLocale}
+      dir={localeDirection(resolvedLocale)}
       className={`${fontClassNames} h-full scroll-smooth antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -52,7 +54,7 @@ export default async function LocaleRootLayout({
       </head>
       <body className="min-h-full">
         {children}
-        <SiteAnalytics locale={resolvedLocale} />
+        <SiteAnalytics locale={resolvedLocale} copy={ui(resolvedLocale).analytics} />
       </body>
     </html>
   );

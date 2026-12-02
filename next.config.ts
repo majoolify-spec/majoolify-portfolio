@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       // There is no root page: each locale has its own root layout with the right <html lang>.
       { source: "/", destination: "/en", permanent: false },
       ...Object.entries(retiredCaseStudies).map(([from, to]) => ({
-        source: `/:locale(en|fr)/work/${from}`,
+        source: `/:locale(en|fr|ar|es|de|it)/work/${from}`,
         destination: `/:locale/work/${to}`,
         permanent: true,
       })),

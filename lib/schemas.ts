@@ -1,8 +1,13 @@
 import { z } from "zod";
 
+// English and French are required (the admin edits those two); the other locales fall back to English when missing.
 const localeTextSchema = z.object({
   en: z.string().min(1),
   fr: z.string().min(1),
+  ar: z.string().min(1).optional(),
+  es: z.string().min(1).optional(),
+  de: z.string().min(1).optional(),
+  it: z.string().min(1).optional(),
 });
 
 export const socialLinkSchema = z.object({
@@ -19,7 +24,7 @@ export const mediaAssetSchema = z.object({
 
 export const serviceOfferingSchema = z.object({
   slug: z.string().min(1),
-  name: z.string().min(1),
+  name: localeTextSchema,
   summary: localeTextSchema,
   bullets: z.array(localeTextSchema).min(1),
   featured: z.boolean().default(false),
@@ -211,7 +216,4 @@ export type Capability = z.infer<typeof capabilitySchema>;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type CaseStudyMeta = z.infer<typeof caseStudyMetaSchema>;
 export type LocalizableText = z.infer<typeof localizableTextSchema>;
-export type CaseStudyBody = {
-  en: string;
-  fr: string;
-};
+export type LocaleText = z.infer<typeof localeTextSchema>;

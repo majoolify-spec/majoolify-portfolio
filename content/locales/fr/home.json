@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Majoolify | Conception, développement et lancement d’applications web, extensions Chrome et apps mobiles",
-    "description": "Le studio produit d’Ahmed Majoul à Tunis. Applications web, extensions Chrome et applications mobiles Expo, de Figma au lancement, avec trois produits maison en ligne."
+    "title": "Majoolify | Développeur full-stack : applications web, extensions Chrome et applications mobiles",
+    "description": "Ahmed Majoul, développeur full-stack à Tunis. Applications web, extensions Chrome et applications mobiles Expo, développées et lancées de bout en bout, avec trois produits maison en ligne."
   },
   "nav": {
     "work": "Réalisations",
@@ -11,9 +11,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Majoolify · studio produit indépendant · Tunis",
-    "title": "Je conçois, développe et lance des produits logiciels.",
-    "intro": "Applications web, extensions Chrome et applications mobiles, de la première maquette Figma jusqu’au jour du lancement. Majoolify est mon studio, et il a lancé trois produits à lui en 2026.",
+    "eyebrow": "Majoolify · développeur full-stack · Tunis",
+    "title": "Je développe et je lance des produits logiciels.",
+    "intro": "Applications web, extensions Chrome et applications mobiles, du premier commit jusqu’au jour du lancement. Majoolify est mon studio, et il a lancé trois produits à lui en 2026.",
     "primaryCtaLabel": "Lancer un projet",
     "secondaryCtaLabel": "Voir les produits lancés",
     "stats": [
@@ -40,24 +40,24 @@
     "title": "Les erreurs de lancement, je les ai déjà faites, sur mes propres produits.",
     "items": [
       "Chaque service de cette page correspond à quelque chose que j’ai livré sur un produit en ligne, pas à une compétence apprise pour votre projet.",
-      "Une seule personne porte le design et le code : rien ne se perd entre un designer, un développeur et un chef de projet.",
+      "Un seul développeur porte tout le code, du front-end au back-end : rien ne se perd dans les passages de relais.",
       "Majoolify est un studio logiciel enregistré en Tunisie. Je travaille à distance, en français ou en anglais, avec des liens de préversion fonctionnels plutôt que des rapports d’avancement."
     ]
   },
   "services": {
     "eyebrow": "Services",
     "title": "Ce que je peux construire pour vous.",
-    "intro": "Quatre types de missions, chacun appuyé sur un produit que j’ai conçu, développé et lancé moi-même."
+    "intro": "Quatre types de missions, chacun appuyé sur un produit que j’ai développé et lancé moi-même."
   },
   "work": {
     "eyebrow": "Lancés en 2026",
     "title": "Trois produits, en ligne sur leur propre domaine.",
-    "intro": "Je les ai conçus, développés et lancés seul : l’interface, le backend, l’extension ou l’application mobile, et les fiches store. C’est la preuve la plus claire de ce que je peux faire pour vous."
+    "intro": "Je les ai développés et lancés seul : l’interface, le backend, l’extension ou l’application mobile, et les fiches store. C’est la preuve la plus claire de ce que je peux faire pour vous."
   },
   "otherWork": {
     "eyebrow": "Concepts et travaux antérieurs",
     "title": "Prototypes, concepts et projets parallèles.",
-    "intro": "Des projets plus petits ou en pause, où j’ai exploré une idée dans Figma ou en code avant de décider quoi lancer."
+    "intro": "Des projets plus petits ou en pause, où j’ai exploré une idée sous forme de concept ou de prototype avant de décider quoi lancer."
   },
   "process": {
     "eyebrow": "Process",
@@ -65,8 +65,8 @@
     "intro": "Le même process que pour mes propres produits : vous voyez toujours un logiciel qui fonctionne, pas seulement des comptes rendus.",
     "steps": [
       {
-        "title": "Cadrage et design",
-        "description": "Nous définissons ce que la première version doit prouver. Je la conçois dans Figma pour que vous puissiez cliquer dedans avant la moindre ligne de code."
+        "title": "Cadrage et plan",
+        "description": "Nous définissons ce que la première version doit prouver. J’écris un plan technique court, je développe à partir de vos maquettes si vous en avez, sinon je commence par un prototype fonctionnel sur lequel vous pouvez cliquer."
       },
       {
         "title": "Développement par étapes",
@@ -87,7 +87,7 @@
     "title": "Rapide grâce à l’IA, rigoureux grâce aux tests.",
     "intro": "J’utilise des agents IA pour avancer vite, et des tests et audits pour que cette vitesse ne casse rien.",
     "points": [
-      "Des agents de code IA pour le travail répétitif, avec un plan écrit qui fixe quel modèle fait quoi, pour garder mon temps pour le design et les décisions.",
+      "Des agents de code IA pour le travail répétitif, avec un plan écrit qui fixe quel modèle fait quoi, pour garder mon temps pour l’architecture et les décisions.",
       "Des audits multi-agents avant chaque lancement (sécurité, accessibilité, performance et textes), avec chaque point vérifié à la main.",
       "Des tests unitaires et des tests de bout en bout Playwright sur chaque produit : plus de 2 400 tests dans PromptVar et ViewportKit.",
       "Mon propre serveur MCP pour les données Supabase, avec des tables autorisées et aucun SQL libre, pour que les outils IA aident sans risque pour la base."
@@ -97,9 +97,9 @@
     "eyebrow": "À propos d’Ahmed Majoul",
     "title": "Une seule personne, tout le produit.",
     "body": [
-      "Je m’appelle Ahmed et je suis basé à Tunis. Majoolify est mon studio enregistré. Je mène un produit d’un fichier Figma jusqu’à une application web, une extension de navigateur ou une application mobile en ligne, et je m’occupe aussi de tout ce qui entoure le code : textes, fiches store, captures et lancement.",
+      "Je m’appelle Ahmed, développeur full-stack basé à Tunis. Majoolify est mon studio enregistré. Je mène un produit d’un brief ou d’un fichier de design jusqu’à une application web, une extension de navigateur ou une application mobile en ligne, et je m’occupe aussi de tout ce qui entoure le code : textes, fiches store, captures et lancement.",
       "En 2026, je l’ai fait trois fois pour mes propres produits. Wishfora, PromptVar et ViewportKit ont chacun leur domaine, deux d’entre eux ont une extension Chrome, et Wishfora a aussi une application Android.",
-      "Mes clients profitent de la même approche : une seule personne responsable du design et du code, qui écrit en français ou en anglais et montre l’avancement avec des versions qui fonctionnent."
+      "Mes clients profitent de la même approche : un seul développeur responsable de tout le code, qui écrit en français ou en anglais et montre l’avancement avec des versions qui fonctionnent."
     ]
   },
   "contact": {

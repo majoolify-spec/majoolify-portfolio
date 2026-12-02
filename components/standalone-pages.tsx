@@ -6,7 +6,8 @@ import { AnalyticsConsentControls } from "./site-analytics";
 import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
 import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
-import { alternateLocale, localizeCopy, localizeText, type Locale } from "../lib/locale";
+import { fill, localizeCopy, localizeText, type Locale } from "../lib/locale";
+import { ui } from "../lib/ui-copy";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
 import { buildProfileJsonLd, serializeJsonLd } from "../lib/site-metadata";
 import { BUTTON_SECONDARY, PANEL_STANDARD } from "../lib/ui-classes";
@@ -33,7 +34,7 @@ function PageShell({
 }) {
   return (
     <main className="min-h-screen">
-      <PublicHeader locale={locale} home={home} localeHref={`/${alternateLocale(locale)}/${segment}`} />
+      <PublicHeader locale={locale} home={home} localePath={`/${segment}`} />
       {children}
       <PublicFooter locale={locale} site={site} />
     </main>
@@ -70,6 +71,10 @@ function PageHero({
 }
 
 export function WorkIndexPage({ locale, site, home, caseStudies }: WorkIndexPageProps) {
+  const copy = ui(locale).work;
+  const serviceNames = Object.fromEntries(
+    site.services.map((service) => [service.name.en, localizeCopy(service.name, locale)]),
+  );
   return (
     <PageShell locale={locale} site={site} home={home} segment="work">
       <PageHero
@@ -78,26 +83,23 @@ export function WorkIndexPage({ locale, site, home, caseStudies }: WorkIndexPage
         intro={home.work.intro}
         aside={
           <>
-            <p className="section-kicker">
-              {locale === "en" ? "Portfolio" : "Portfolio"}
-            </p>
+            <p className="section-kicker">{copy.portfolio}</p>
             <p className="stat-value mt-3">{caseStudies.length}</p>
             <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-              {locale === "en"
-                ? "Case studies, from launched products to concepts and prototypes."
-                : "Études de cas, des produits lancés aux concepts et prototypes."}
+              {copy.portfolioNote}
             </p>
           </>
         }
       />
       <section className="shell pb-16">
-        <WorkShowcase locale={locale} caseStudies={caseStudies} />
+        <WorkShowcase locale={locale} caseStudies={caseStudies} copy={copy} serviceNames={serviceNames} />
       </section>
     </PageShell>
   );
 }
 
 export function ServicesPage({ locale, site, home }: SharedPageProps) {
+  const copy = ui(locale).services;
   return (
     <PageShell locale={locale} site={site} home={home} segment="services">
       <PageHero
@@ -106,13 +108,9 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
         intro={home.services.intro}
         aside={
           <>
-            <p className="section-kicker">
-              {locale === "en" ? "Best fit" : "Idéal pour"}
-            </p>
+            <p className="section-kicker">{copy.bestFit}</p>
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              {locale === "en"
-                ? "Founders and small teams who want one person to take a product from design to launch: web app, extension or mobile app."
-                : "Fondateurs et petites équipes qui veulent une seule personne pour mener un produit du design au lancement : application web, extension ou mobile."}
+              {copy.bestFitBody}
             </p>
           </>
         }
@@ -121,7 +119,7 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
         {site.services.map((service) => (
           <article key={service.slug} className="service-card">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-2xl font-bold tracking-[-0.025em]">{service.name}</h2>
+              <h2 className="text-2xl font-bold tracking-[-0.025em]">{localizeCopy(service.name, locale)}</h2>
             </div>
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
               {localizeCopy(service.summary, locale)}
@@ -135,7 +133,7 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
               ))}
             </ul>
             <Link href={`/${locale}/contact`} className={`${BUTTON_SECONDARY} mt-8 w-fit`}>
-              {locale === "en" ? "Discuss this service" : "Discuter ce service"}
+              {copy.discuss}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </article>
@@ -146,6 +144,7 @@ export function ServicesPage({ locale, site, home }: SharedPageProps) {
 }
 
 export function ContactPage({ locale, site, home }: SharedPageProps) {
+  const copy = ui(locale);
   return (
     <PageShell locale={locale} site={site} home={home} segment="contact">
       <PageHero
@@ -160,7 +159,7 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
             </p>
             <p className="flex gap-3">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--secondary)]" />
-              <span>{site.brand.location}</span>
+              <span>{copy.chrome.location}</span>
             </p>
             <p>{localizeCopy(site.contact.responseTime, locale)}</p>
           </div>
@@ -168,22 +167,9 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
       />
       <section className="shell grid gap-6 pb-16 lg:grid-cols-[0.7fr_1.3fr]">
         <div className={PANEL_STANDARD}>
-          <p className="section-kicker">
-            {locale === "en" ? "What to send" : "À envoyer"}
-          </p>
+          <p className="section-kicker">{copy.contactPage.whatToSend}</p>
           <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--muted)]">
-            {(locale === "en"
-              ? [
-                  "What you are building or trying to improve.",
-                  "Current technical stack, timeline, and launch pressure.",
-                  "The product outcome that needs to be true after delivery.",
-                ]
-              : [
-                  "Ce que vous construisez ou cherchez à améliorer.",
-                  "Stack actuelle, calendrier et pression de lancement.",
-                  "Le résultat produit qui doit être vrai après livraison.",
-                ]
-            ).map((item) => (
+            {copy.contactPage.sendItems.map((item) => (
               <li key={item} className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-strong)]" />
                 <span>{item}</span>
@@ -196,6 +182,7 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
         </div>
         <ContactForm
           locale={locale}
+          labels={copy.contactForm}
           submitLabel={home.contact.submitLabel}
           successMessage={home.contact.formSuccess}
         />
@@ -205,7 +192,7 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
 }
 
 export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProps) {
-  const en = locale === "en";
+  const copy = ui(locale).about;
   const { shipped } = splitCaseStudies(caseStudies);
   const profileJsonLd = buildProfileJsonLd(site, locale);
 
@@ -248,9 +235,9 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
       </section>
 
       <section id="skills" aria-labelledby="skills-title" className="shell scroll-mt-28 py-16">
-        <p className="section-kicker">{en ? "Skills" : "Compétences"}</p>
+        <p className="section-kicker">{copy.skills}</p>
         <h2 id="skills-title" className="section-title mt-5">
-          {en ? "What I can do for your product." : "Ce que je peux faire pour votre produit."}
+          {copy.skillsTitle}
         </h2>
         <div className="mt-10">
           <CapabilityGrid capabilities={site.profile.capabilities} locale={locale} />
@@ -259,9 +246,9 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
 
       {shipped.length > 0 ? (
         <section aria-labelledby="track-record-title" className="shell py-12">
-          <p className="section-kicker">{en ? "Track record" : "Réalisations"}</p>
+          <p className="section-kicker">{copy.trackRecord}</p>
           <h2 id="track-record-title" className="section-title mt-5">
-            {en ? "Proof, live on the web." : "La preuve, en ligne."}
+            {copy.trackRecordTitle}
           </h2>
           <ol className="mt-10 border-t border-[var(--foreground)]">
             {shipped.map((study) => (
@@ -333,93 +320,29 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
 }
 
 export function PrivacyPage({ locale, site, home }: SharedPageProps) {
-  const sections =
-    locale === "en"
-      ? [
-          {
-            title: "What is collected",
-            body: "The contact form asks for your name, email address, company or product context, and project brief. A hidden anti-spam field may also be submitted by automated bots.",
-          },
-          {
-            title: "How it is used",
-            body: "Submitted information is used only to review the inquiry, respond to the project request, and decide whether Majoolify is a practical fit for the work.",
-          },
-          {
-            title: "Where it is sent",
-            body: "When email delivery is configured, the inquiry is delivered to Majoolify by email through the configured transactional email provider.",
-          },
-          {
-            title: "Retention and requests",
-            body: `You can request deletion or correction of inquiry information by emailing ${site.contact.email}.`,
-          },
-        ]
-      : [
-          {
-            title: "Données collectées",
-            body: "Le formulaire de contact demande votre nom, adresse e-mail, entreprise ou contexte produit, et brief projet. Un champ anti-spam masqué peut aussi être soumis par des bots.",
-          },
-          {
-            title: "Utilisation",
-            body: "Les informations envoyées servent uniquement à examiner la demande, répondre au projet et décider si Majoolify est un fit pratique pour la mission.",
-          },
-          {
-            title: "Transmission",
-            body: "Quand l’envoi d’e-mail est configuré, la demande est transmise à Majoolify par e-mail via le fournisseur transactionnel configuré.",
-          },
-          {
-            title: "Conservation et demandes",
-            body: `Vous pouvez demander la suppression ou la correction des informations envoyées en écrivant à ${site.contact.email}.`,
-          },
-        ];
+  const copy = ui(locale).privacy;
 
   return (
     <PageShell locale={locale} site={site} home={home} segment="privacy">
-      <PageHero
-        eyebrow={locale === "en" ? "Privacy" : "Confidentialité"}
-        title={locale === "en" ? "Privacy notice" : "Notice de confidentialité"}
-        intro={
-          locale === "en"
-            ? "A plain-language note on what the portfolio contact form collects and how Majoolify uses inquiry information."
-            : "Une note claire sur les données collectées par le formulaire de contact et leur utilisation par Majoolify."
-        }
-      />
+      <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
       <section className="shell grid gap-4 pb-16 md:grid-cols-2">
-        {sections.map((section) => (
+        {copy.sections.map((section) => (
           <article key={section.title} className={PANEL_STANDARD}>
             <h2 className="text-2xl font-semibold">{section.title}</h2>
-            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{section.body}</p>
+            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+              {fill(section.body, { email: site.contact.email })}
+            </p>
           </article>
         ))}
         <article id="analytics" className={`${PANEL_STANDARD} scroll-mt-28 md:col-span-2`}>
-          <h2 className="text-2xl font-semibold">{locale === "en" ? "Analytics" : "Mesure d’audience"}</h2>
+          <h2 className="text-2xl font-semibold">{copy.analyticsTitle}</h2>
           <div className="mt-4 max-w-3xl space-y-3 text-sm leading-7 text-[var(--muted)]">
-            {locale === "en" ? (
-              <>
-                <p>
-                  With your permission, Google Analytics sets cookies to count visits and see which pages are read.
-                  It is never used for advertising, and nothing loads until you choose Allow.
-                </p>
-                <p>
-                  A cookie-free counter (Umami) may record page views and contact-form submissions without
-                  identifying you. It stays off if you decline below or your browser sends Global Privacy Control.
-                </p>
-              </>
-            ) : (
-              <>
-                <p>
-                  Avec votre accord, Google Analytics dépose des cookies pour compter les visites et voir quelles pages
-                  sont lues. Il n’est jamais utilisé à des fins publicitaires, et rien ne se charge avant votre accord.
-                </p>
-                <p>
-                  Un compteur sans cookie (Umami) peut enregistrer les pages vues et les envois du formulaire de
-                  contact sans vous identifier. Il reste désactivé si vous refusez ci-dessous ou si votre navigateur
-                  envoie le signal Global Privacy Control.
-                </p>
-              </>
-            )}
+            {copy.analyticsBody.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
           <div className="mt-6">
-            <AnalyticsConsentControls locale={locale} />
+            <AnalyticsConsentControls copy={ui(locale).analytics} />
           </div>
         </article>
       </section>
