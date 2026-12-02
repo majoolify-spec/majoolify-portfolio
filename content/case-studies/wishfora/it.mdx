@@ -1,0 +1,23 @@
+## Il prodotto
+
+La maggior parte degli inviti digitali sembra un modulo web. Wishfora li fa tornare a sembrare posta vera. L'ospite riceve un solo link, vede una busta sigillata, rompe il sigillo di ceralacca e l'invito si apre. Può confermare la presenza direttamente dal browser, senza creare un account.
+
+Copre compleanni, matrimoni, baby shower e feste, più biglietti d'auguri con slide fotografiche e piccoli giochi. Dopo l'evento chi organizza può raccogliere le foto in un album.
+
+## Cosa ho sviluppato
+
+- **L'intero front end**, dall'animazione della busta e dal selettore di cartoleria fino al flusso di conferma della presenza e alla dashboard dell'organizzatore.
+- **Una web app Next.js 16** con App Router e React 19, supportata da funzioni edge di Supabase.
+- **Un'app Android con Expo** che condivide logica di base, traduzioni e tema con la web app tramite pacchetti condivisi, così restano allineate.
+- **Localizzazione in 42 lingue.** Più di mille pagine pubbliche vengono verificate da un test di contratto automatico prima di ogni rilascio.
+- **Lavoro di lancio**: scheda su Google Play, grafiche per lo store, video dimostrativo, analytics senza cookie e strumenti di segnalazione dei contenuti.
+
+## Decisioni che hanno contato
+
+- **Nessun account per gli ospiti.** Ogni passaggio in più fa perdere ospiti, quindi la conferma avviene nel browser con pochi tocchi.
+- **Un solo codice per le regole.** Web e mobile leggono dagli stessi pacchetti condivisi, così una correzione alla logica degli inviti arriva su entrambi.
+- **Un tono caldo e semplice.** I testi evitano le parole da pubblicità, il che mantiene anche la scheda dello store entro le regole di Google Play.
+
+## A che punto è ora
+
+La web app è online su [wishfora.com](https://www.wishfora.com). L'app Android è in test chiuso su Google Play ed è in corso una campagna per le feste.

@@ -212,7 +212,7 @@ select {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -100px;
   z-index: 60;
   display: inline-flex;
@@ -321,6 +321,12 @@ select {
   line-height: 0.95;
   letter-spacing: -0.05em;
   text-wrap: balance;
+}
+
+/* German and Italian compounds can be wider than a phone screen at display size. */
+:is(:lang(de), :lang(it), :lang(es)) :is(.display-title, .section-title) {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .display-title .mark {
@@ -449,7 +455,7 @@ select {
 
 .hero-shot-label {
   position: absolute;
-  left: 0.6rem;
+  inset-inline-start: 0.6rem;
   bottom: 0.6rem;
   display: inline-flex;
   align-items: center;
@@ -466,9 +472,9 @@ select {
 /* The second shot's lower half sits under the third, so its label moves to the top. */
 .hero-shot--2 .hero-shot-label {
   top: 0.6rem;
-  right: 0.6rem;
+  inset-inline-end: 0.6rem;
   bottom: auto;
-  left: auto;
+  inset-inline-start: auto;
 }
 
 .stat-band {
@@ -479,17 +485,18 @@ select {
 }
 
 .stat-band > div {
-  padding: 1.4rem 1.2rem 1.4rem 0;
+  padding-block: 1.4rem;
+  padding-inline: 0 1.2rem;
 }
 
 .stat-band > div + div {
-  padding-left: 1.2rem;
-  border-left: 1px solid var(--border);
+  padding-inline-start: 1.2rem;
+  border-inline-start: 1px solid var(--border);
 }
 
 .stat-band > div:nth-child(3) {
-  padding-left: 0;
-  border-left: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
   border-top: 1px solid var(--border);
 }
 
@@ -508,8 +515,8 @@ select {
   }
 
   .stat-band > div:nth-child(3) {
-    padding-left: 1.2rem;
-    border-left: 1px solid var(--border);
+    padding-inline-start: 1.2rem;
+    border-inline-start: 1px solid var(--border);
   }
 }
 
@@ -577,23 +584,24 @@ select {
 }
 
 .product-facts > div {
-  padding: 0.9rem 0.75rem 0 0;
+  padding-block: 0.9rem 0;
+  padding-inline: 0 0.75rem;
 }
 
 .product-facts > div + div {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--border);
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--border);
 }
 
 .highlight-list li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-inline-start: 1.4rem;
 }
 
 .highlight-list li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.72em;
   width: 0.7rem;
   height: 1px;
@@ -639,8 +647,8 @@ select {
 }
 
 .profile-facts > div:nth-child(even) {
-  padding-left: 1rem;
-  border-left: 1px solid var(--border);
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--border);
 }
 
 .capability-grid {
@@ -844,7 +852,7 @@ select {
 
 .case-prose ul,
 .case-prose ol {
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   list-style: disc;
 }
 
@@ -862,8 +870,8 @@ select {
 }
 
 .case-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 1rem;
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 1rem;
   color: var(--prose-quote);
 }
 
@@ -965,4 +973,68 @@ select {
   .header-progress {
     transform: none !important;
   }
+}
+
+/* ---------- Language menu ---------- */
+.locale-menu[open] .locale-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.locale-menu-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 40;
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
+}
+
+.locale-menu-item {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.7rem;
+  padding-inline: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.locale-menu-item:hover,
+.locale-menu-item:focus-visible {
+  background: var(--surface);
+  outline: none;
+}
+
+.locale-menu-item[aria-current="true"] {
+  font-weight: 700;
+}
+
+/* ---------- Right-to-left (Arabic) ---------- */
+html:lang(ar) {
+  --font-space-grotesk: var(--font-plex-arabic), system-ui, sans-serif;
+  --font-cormorant: var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+/* Letter-spacing breaks the joins between Arabic letters. */
+html:lang(ar) body,
+html:lang(ar) body * {
+  letter-spacing: 0 !important;
+}
+
+/* Directional arrows point the other way in right-to-left text. */
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-left,
+[dir="rtl"] .lucide-arrow-up-right {
+  scale: -1 1;
+}
+
+[dir="rtl"] .header-progress {
+  transform-origin: right center;
 }

@@ -4,12 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDeferredValue, useState, startTransition } from "react";
 import { ArrowRight } from "lucide-react";
-import { localizeCopy, localizeText, type Locale } from "../lib/locale";
+import { fill, localizeCopy, localizeText, type Locale } from "../lib/locale";
+import type { UiCopy } from "../lib/ui-copy/en";
 import type { CaseStudyMeta } from "../lib/schemas";
 
 type WorkShowcaseProps = {
   locale: Locale;
   caseStudies: CaseStudyMeta[];
+  copy: UiCopy["work"];
+  /** Case studies tag services by their English name; this maps each one to the page language. */
+  serviceNames?: Record<string, string>;
   showFilters?: boolean;
 };
 
@@ -18,35 +22,39 @@ type FilterOption = {
   label: string;
 };
 
-function buildFilters(locale: Locale, studies: CaseStudyMeta[]): FilterOption[] {
+function buildFilters(
+  copy: UiCopy["work"],
+  serviceNames: Record<string, string>,
+  studies: CaseStudyMeta[],
+): FilterOption[] {
   const base: FilterOption[] = [
     {
       key: "all",
-      label: locale === "en" ? "All projects" : "Tous les projets",
+      label: copy.allProjects,
     },
   ];
 
   const serviceLabels = Array.from(new Set(studies.flatMap((study) => study.services)));
   const serviceFilters = serviceLabels.slice(0, 4).map((service) => ({
     key: service,
-    label: service,
+    label: serviceNames[service] ?? service,
   }));
 
   return [...base, ...serviceFilters];
 }
 
-function statusLabel(study: CaseStudyMeta, locale: Locale) {
+function statusLabel(study: CaseStudyMeta, copy: UiCopy["work"]) {
   if (study.status === "coming-soon") {
-    return { label: locale === "en" ? "Coming soon" : "Bientôt", live: false };
+    return { label: copy.comingSoon, live: false };
   }
   if (study.publicLinks.liveUrl) {
-    return { label: locale === "en" ? "Live" : "En ligne", live: true };
+    return { label: copy.live, live: true };
   }
   return null;
 }
 
-export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkShowcaseProps) {
-  const filters = buildFilters(locale, caseStudies);
+export function WorkShowcase({ locale, caseStudies, copy, serviceNames = {}, showFilters = true }: WorkShowcaseProps) {
+  const filters = buildFilters(copy, serviceNames, caseStudies);
   const [activeFilter, setActiveFilter] = useState<string>(filters[0]?.key ?? "all");
   const deferredFilter = useDeferredValue(activeFilter);
   const isFiltering = deferredFilter !== activeFilter;
@@ -81,9 +89,7 @@ export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkSh
           </div>
 
           <div className="mt-3 text-sm text-[var(--muted)]" role="status" aria-live="polite">
-            {locale === "en"
-              ? `${filteredStudies.length} projects shown`
-              : `${filteredStudies.length} projets affichés`}
+            {fill(copy.projectsShown, { count: filteredStudies.length })}
           </div>
         </>
       ) : null}
@@ -92,7 +98,7 @@ export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkSh
         {filteredStudies.map((study, index) => {
           const preview = study.previewMedia[0];
           const isRedacted = study.privacy === "redacted";
-          const status = statusLabel(study, locale);
+          const status = statusLabel(study, copy);
           const href = `/${locale}/work/${study.slug}`;
 
           return (
@@ -109,7 +115,7 @@ export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkSh
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   priority={index === 0 && showFilters}
                 />
-                <div className="absolute left-3 top-3 flex gap-2">
+                <div className="absolute start-3 top-3 flex gap-2">
                   {status ? (
                     <span className="chip gap-1.5 bg-[var(--surface)]/95 text-xs font-semibold">
                       {status.live ? <span className="live-dot" aria-hidden /> : null}
@@ -118,7 +124,7 @@ export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkSh
                   ) : null}
                   {isRedacted ? (
                     <span className="chip bg-[var(--surface)]/95 text-xs font-semibold">
-                      {locale === "en" ? "Confidential" : "Confidentiel"}
+                      {copy.confidential}
                     </span>
                   ) : null}
                 </div>
@@ -143,8 +149,8 @@ export function WorkShowcase({ locale, caseStudies, showFilters = true }: WorkSh
                   ))}
                 </div>
                 <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-strong)]">
-                  {locale === "en" ? "Open case study" : "Voir l’étude de cas"}
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  {copy.openCaseStudy}
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                 </p>
               </div>
             </article>

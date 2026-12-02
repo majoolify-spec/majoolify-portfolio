@@ -1,0 +1,112 @@
+{
+  "seo": {
+    "title": "Majoolify | Sviluppatore full-stack per web app, estensioni Chrome e app mobile",
+    "description": "Ahmed Majoul, sviluppatore full-stack a Tunisi. Web app, estensioni Chrome e app mobile Expo, realizzate e lanciate end to end, con tre prodotti propri già online."
+  },
+  "nav": {
+    "work": "Lavori",
+    "services": "Servizi",
+    "process": "Metodo",
+    "about": "Chi sono",
+    "contact": "Contatti"
+  },
+  "hero": {
+    "eyebrow": "Majoolify · sviluppatore full-stack · Tunisi",
+    "title": "Costruisco e lancio prodotti software.",
+    "intro": "Web app, estensioni Chrome e app mobile, dal primo commit al giorno del lancio. Majoolify è il mio studio e nel 2026 ha pubblicato tre prodotti propri.",
+    "primaryCtaLabel": "Avvia un progetto",
+    "secondaryCtaLabel": "Vedi i prodotti lanciati",
+    "stats": [
+      {
+        "value": "3",
+        "label": "prodotti online su domini propri"
+      },
+      {
+        "value": "2",
+        "label": "estensioni Chrome sviluppate e pacchettizzate"
+      },
+      {
+        "value": "42",
+        "label": "lingue supportate da Wishfora"
+      },
+      {
+        "value": "2,400+",
+        "label": "test automatici in PromptVar e ViewportKit"
+      }
+    ]
+  },
+  "credibility": {
+    "eyebrow": "Perché uno studio che lancia prodotti propri",
+    "title": "Gli errori di lancio li ho già fatti, sui miei prodotti.",
+    "items": [
+      "Ogni servizio di questa pagina è qualcosa che ho già messo online in un prodotto reale, non qualcosa che imparo sul tuo progetto.",
+      "Un solo sviluppatore segue l'intero codice, dal front end al back end, così nulla si perde nei passaggi di mano tra persone.",
+      "Majoolify è uno studio software registrato in Tunisia. Lavoro da remoto in inglese o in francese, con link di anteprima funzionanti al posto dei report di avanzamento."
+    ]
+  },
+  "services": {
+    "eyebrow": "Servizi",
+    "title": "Cosa posso costruire per te.",
+    "intro": "Quattro tipi di lavoro, ciascuno supportato da un prodotto che ho sviluppato e lanciato io stesso."
+  },
+  "work": {
+    "eyebrow": "Lanciati nel 2026",
+    "title": "Tre prodotti, online su domini propri.",
+    "intro": "Ho sviluppato e lanciato ciascuno di persona: interfaccia, backend, estensione o app mobile e schede degli store. Sono la prova più chiara di ciò che posso fare per te."
+  },
+  "otherWork": {
+    "eyebrow": "Concept e lavori precedenti",
+    "title": "Prototipi, concept e progetti personali.",
+    "intro": "Progetti più piccoli o in pausa, in cui ho esplorato un'idea come concept o prototipo prima di decidere cosa lanciare."
+  },
+  "process": {
+    "eyebrow": "Metodo",
+    "title": "Dal brief al lancio in quattro passi.",
+    "intro": "Lo stesso metodo che uso sui miei prodotti, così vedi sempre software funzionante, non solo aggiornamenti.",
+    "steps": [
+      {
+        "title": "Obiettivi e piano",
+        "description": "Definiamo cosa deve dimostrare la prima versione. Scrivo un breve piano tecnico, parto dai tuoi design se ne hai, altrimenti comincio da un prototipo funzionante da provare con un clic."
+      },
+      {
+        "title": "Sviluppo a piccoli passi",
+        "description": "Next.js, Supabase, un'estensione o un'app Expo, consegnati in passaggi verificabili con link di anteprima e test fin dal primo giorno."
+      },
+      {
+        "title": "Lancio",
+        "description": "Dominio, analytics, schede degli store, screenshot e video dimostrativo: tutto ciò che serve per presentare il prodotto al pubblico."
+      },
+      {
+        "title": "Miglioramento",
+        "description": "Audit, correzioni e nuove funzioni dopo il lancio, in base a ciò che gli utenti reali fanno davvero."
+      }
+    ]
+  },
+  "expertise": {
+    "eyebrow": "Come lavoro",
+    "title": "Veloce con l'AI, rigoroso con i test.",
+    "intro": "Uso agenti AI per andare veloce, e test e audit per assicurarmi che la velocità non rompa nulla.",
+    "points": [
+      "Agenti AI di coding per il lavoro di routine, con un piano scritto su quale modello fa cosa, così dedico il mio tempo ad architettura e decisioni.",
+      "Audit multi-agente prima di ogni lancio, su sicurezza, accessibilità, prestazioni e testi, con ogni segnalazione verificata a mano.",
+      "Test unitari e controlli end-to-end con Playwright su ogni prodotto: oltre 2,400 test tra PromptVar e ViewportKit.",
+      "Un mio server MCP per i dati Supabase, con tabelle in allow-list e nessun SQL libero, così gli strumenti AI possono aiutare senza mettere a rischio il database."
+    ]
+  },
+  "story": {
+    "eyebrow": "Su Ahmed Majoul",
+    "title": "Una persona, l'intero prodotto.",
+    "body": [
+      "Sono Ahmed, sviluppatore full-stack con base a Tunisi. Majoolify è il mio studio registrato. Porto un prodotto da un brief o da un file di design fino a una web app, un'estensione per browser o un'app mobile online, e mi occupo anche di ciò che sta intorno al codice: testi, schede degli store, screenshot e lancio.",
+      "Nel 2026 l'ho fatto tre volte, per prodotti miei. Wishfora, PromptVar e ViewportKit hanno ciascuno il proprio dominio, due di loro includono un'estensione Chrome e Wishfora ha anche un'app Android.",
+      "I clienti trovano lo stesso approccio: uno sviluppatore che segue l'intero codice, scrive in inglese o in francese e mostra i progressi con build funzionanti."
+    ]
+  },
+  "contact": {
+    "eyebrow": "Avvia un progetto",
+    "title": "Hai un prodotto da costruire? Parliamone.",
+    "intro": "Invia un breve brief: cosa stai costruendo, a che punto sei e quando vorresti lanciare. Rispondo entro 24 ore con domande o un primo piano.",
+    "submitLabel": "Invia il brief",
+    "formSuccess": "Grazie, il tuo brief è arrivato. Ti rispondo entro 24 ore."
+  }
+}

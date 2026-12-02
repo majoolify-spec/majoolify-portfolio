@@ -21,7 +21,7 @@ describe("profile and SEO metadata", () => {
     expect(page.mainEntity).toEqual({ "@id": person["@id"] });
     expect(person.name).toBe("Ahmed Majoul");
     expect(person.knowsLanguage).toEqual(["English", "French"]);
-    expect(person.knowsAbout).toEqual(expect.arrayContaining(["Figma", "Next.js 16", "Expo"]));
+    expect(person.knowsAbout).toEqual(expect.arrayContaining(["TypeScript", "Next.js 16", "Expo"]));
   });
 
   it("uses the same Person @id on the home page graph", async () => {
@@ -31,7 +31,7 @@ describe("profile and SEO metadata", () => {
 
     const homePerson = home.find((node) => node["@type"] === "Person");
     expect(homePerson?.["@id"]).toBe(about[1]["@id"]);
-    expect(homePerson?.jobTitle).toBe("Designer produit et ingénieur full-stack");
+    expect(homePerson?.jobTitle).toBe("Développeur full-stack");
   });
 
   it("adds the Search Console tag only when the token is configured", async () => {

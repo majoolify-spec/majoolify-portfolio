@@ -9,13 +9,9 @@ import {
   getSiteSettings,
   resolveLocale,
 } from "../../../../lib/content";
-import { alternateLocale, isLocale, localizeText, locales } from "../../../../lib/locale";
-import {
-  getCaseStudyLanguageAlternates,
-  getCaseStudyPath,
-  getCaseStudyUrl,
-  getOgLocale,
-} from "../../../../lib/seo";
+import { fill, isLocale, localizeCopy, localizeText, locales, otherLocales } from "../../../../lib/locale";
+import { ui } from "../../../../lib/ui-copy";
+import { getCaseStudyLanguageAlternates, getCaseStudyUrl, getOgLocale } from "../../../../lib/seo";
 import { buildCaseStudyJsonLd, ogImageEntries, serializeJsonLd } from "../../../../lib/site-metadata";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../../../../lib/ui-classes";
 import { hostnameOf } from "../../../../lib/case-study-order";
@@ -49,9 +45,9 @@ export async function generateMetadata({
   }
 
   const canonicalUrl = getCaseStudyUrl(site.seo.siteUrl, resolvedLocale, slug);
-  const title = meta.title[resolvedLocale];
-  const description = meta.summary[resolvedLocale];
-  const pageTitle = `${title}: ${resolvedLocale === "en" ? "case study" : "étude de cas"}`;
+  const title = localizeCopy(meta.title, resolvedLocale);
+  const description = localizeCopy(meta.summary, resolvedLocale);
+  const pageTitle = `${title}: ${ui(resolvedLocale).caseStudy.titleSuffix}`;
   const images = ogImageEntries(site, resolvedLocale, pageTitle, slug);
 
   return {
@@ -68,7 +64,7 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       locale: getOgLocale(resolvedLocale),
-      alternateLocale: [getOgLocale(alternateLocale(resolvedLocale))],
+      alternateLocale: otherLocales(resolvedLocale).map(getOgLocale),
       authors: [site.brand.founder],
       images: images.openGraph,
     },
@@ -94,7 +90,8 @@ export default async function CaseStudyPage({
   ]);
 
   const preview = meta.previewMedia[0];
-  const en = resolvedLocale === "en";
+  const copy = ui(resolvedLocale);
+  const t = copy.caseStudy;
   const isRedacted = meta.privacy === "redacted";
   const caseStudyJsonLd = buildCaseStudyJsonLd(site, resolvedLocale, meta);
 
@@ -111,11 +108,11 @@ export default async function CaseStudyPage({
             className={BUTTON_SECONDARY}
           >
             <ArrowLeft className="h-4 w-4" />
-            {resolvedLocale === "en" ? "Back to portfolio" : "Retour au portfolio"}
+            {t.back}
           </Link>
           <div className="flex items-center gap-3">
-            <ThemeToggle locale={resolvedLocale} />
-            <LocaleSwitch locale={resolvedLocale} href={getCaseStudyPath(alternateLocale(resolvedLocale), slug)} />
+            <ThemeToggle labels={copy.theme} />
+            <LocaleSwitch locale={resolvedLocale} path={`/work/${slug}`} />
             {shouldShowAdminDashboardLink() ? (
               <Link href="/admin" className={BUTTON_SECONDARY}>
                 Admin
@@ -135,33 +132,33 @@ export default async function CaseStudyPage({
               {localizeText(meta.clientLabel, resolvedLocale)} · {meta.year}
             </p>
           </div>
-          <h1 className="display-title mt-6">{meta.title[resolvedLocale]}</h1>
+          <h1 className="display-title mt-6">{localizeCopy(meta.title, resolvedLocale)}</h1>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <p className="max-w-2xl text-pretty text-lg leading-8 text-[var(--muted)] md:text-xl md:leading-9">
-              {meta.summary[resolvedLocale]}
+              {localizeCopy(meta.summary, resolvedLocale)}
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               {!isRedacted && meta.publicLinks.liveUrl ? (
                 <a href={meta.publicLinks.liveUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
-                  {en ? "Visit" : "Visiter"} {hostnameOf(meta.publicLinks.liveUrl)}
+                  {fill(copy.home.visit, { host: hostnameOf(meta.publicLinks.liveUrl) })}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
               {!isRedacted && meta.publicLinks.demoUrl ? (
                 <a href={meta.publicLinks.demoUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
-                  {en ? "Live demo" : "Démo en ligne"}
+                  {t.liveDemo}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
               {!isRedacted && meta.publicLinks.designUrl ? (
                 <a href={meta.publicLinks.designUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_SECONDARY}>
-                  {en ? "Figma file" : "Fichier Figma"}
+                  {t.figmaFile}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
               {!isRedacted && meta.publicLinks.repoUrl ? (
                 <a href={meta.publicLinks.repoUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_SECONDARY}>
-                  {en ? "Repository" : "Dépôt"}
+                  {t.repository}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : null}
@@ -185,7 +182,7 @@ export default async function CaseStudyPage({
           {meta.outcomes.slice(0, 3).map((outcome) => (
             <div key={outcome.label.en}>
               <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-                {outcome.label[resolvedLocale]}
+                {localizeCopy(outcome.label, resolvedLocale)}
               </p>
               <p className="mt-2 text-2xl font-bold tracking-[-0.03em]">
                 {localizeText(outcome.value, resolvedLocale)}
@@ -193,7 +190,7 @@ export default async function CaseStudyPage({
             </div>
           ))}
           <div>
-            <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">{en ? "Role" : "Rôle"}</p>
+            <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">{t.role}</p>
             <p className="mt-2 font-semibold leading-snug">{localizeText(meta.role, resolvedLocale)}</p>
           </div>
         </section>
@@ -212,14 +209,10 @@ export default async function CaseStudyPage({
               <Lock className="mt-1 h-5 w-5 text-[var(--secondary)]" />
               <div>
                 <p className="font-semibold">
-                  {resolvedLocale === "en"
-                    ? "Some client details are intentionally withheld."
-                    : "Certains détails client sont volontairement masqués."}
+                  {t.redactedTitle}
                 </p>
                 <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                  {resolvedLocale === "en"
-                    ? "The delivery approach, outcomes, and technical framing are real. Sensitive identity and operational details stay private."
-                    : "L’approche, les résultats et le cadrage technique sont réels. Les éléments sensibles restent privés."}
+                  {t.redactedBody}
                 </p>
               </div>
             </div>
@@ -231,7 +224,7 @@ export default async function CaseStudyPage({
         {meta.gallery.length > 0 ? (
           <section className="mt-14">
             <h2 className="section-title">
-              {resolvedLocale === "en" ? "Selected visuals" : "Visuels sélectionnés"}
+              {t.gallery}
             </h2>
             <div className="mt-8 grid grid-cols-2 items-start gap-4 md:grid-cols-4">
               {meta.gallery.map((asset) => {
@@ -259,16 +252,16 @@ export default async function CaseStudyPage({
         <section className="ink-panel mt-20 rounded-[1.5rem] p-7 md:p-12">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="section-kicker on-ink-soft">{en ? "Your product next" : "Votre produit ensuite"}</p>
+              <p className="section-kicker on-ink-soft">{t.nextKicker}</p>
               <h2 className="section-title mt-5 max-w-2xl text-white">
-                {en ? "Want something like this built?" : "Envie d’un produit comme celui-ci ?"}
+                {t.nextTitle}
               </h2>
             </div>
             <Link
               href={`/${resolvedLocale}#contact`}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
             >
-              {en ? "Start a project" : "Lancer un projet"}
+              {copy.chrome.startProject}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

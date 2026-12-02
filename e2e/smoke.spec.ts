@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("@smoke renders the English homepage", async ({ page }) => {
   await page.goto("/en");
 
-  await expect(page.getByRole("heading", { level: 1, name: /design, build and ship/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /build and ship/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Visit wishfora\.com/i })).toBeVisible();
 });
 
@@ -11,7 +11,22 @@ test("@smoke renders the French homepage", async ({ page }) => {
   await page.goto("/fr");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 
-  await expect(page.getByRole("heading", { name: /Je conçois, développe et lance/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Je développe et je lance/i })).toBeVisible();
+});
+
+test("@smoke renders the Arabic homepage right to left", async ({ page }) => {
+  await page.goto("/ar");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("@smoke switches language and stays on the same page", async ({ page }) => {
+  await page.goto("/en/services");
+  await page.locator(".site-header summary").click();
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(page).toHaveURL(/\/de\/services$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
 });
 
 test("@smoke renders case studies and redirects retired slugs", async ({ page }) => {
@@ -59,7 +74,7 @@ test("@smoke switches theme and remembers it across pages", async ({ page }) => 
 
 test("@smoke presents Ahmed and his skills", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByRole("heading", { name: /I design the product, then I build it/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /I build the whole product/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Browser extensions/i })).toBeVisible();
 
   await page.goto("/en/about");

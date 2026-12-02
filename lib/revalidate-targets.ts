@@ -1,3 +1,5 @@
+import { locales, type Locale } from "./locale";
+
 export type RevalidationTargets = {
   tags: string[];
   paths: string[];
@@ -5,12 +7,12 @@ export type RevalidationTargets = {
 
 export function getSiteRevalidationTargets(): RevalidationTargets {
   return {
-    tags: ["site", "case-study:index", "home:en", "home:fr"],
-    paths: ["/en", "/fr", "/admin"],
+    tags: ["site", "case-study:index", ...locales.map((locale) => `home:${locale}`)],
+    paths: [...locales.map((locale) => `/${locale}`), "/admin"],
   };
 }
 
-export function getHomeRevalidationTargets(locale: "en" | "fr"): RevalidationTargets {
+export function getHomeRevalidationTargets(locale: Locale): RevalidationTargets {
   return {
     tags: ["site", `home:${locale}`],
     paths: [`/${locale}`, "/admin"],
@@ -19,19 +21,12 @@ export function getHomeRevalidationTargets(locale: "en" | "fr"): RevalidationTar
 
 export function getCaseStudyRevalidationTargets(slug: string): RevalidationTargets {
   return {
-    tags: [
-      "site",
-      "case-study:index",
-      `case-study:${slug}:en`,
-      `case-study:${slug}:fr`,
-    ],
+    tags: ["site", "case-study:index", ...locales.map((locale) => `case-study:${slug}:${locale}`)],
     paths: [
-      "/en",
-      "/fr",
+      ...locales.map((locale) => `/${locale}`),
       "/admin",
       `/admin/case-studies/${slug}`,
-      `/en/work/${slug}`,
-      `/fr/work/${slug}`,
+      ...locales.map((locale) => `/${locale}/work/${slug}`),
     ],
   };
 }

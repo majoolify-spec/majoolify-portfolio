@@ -1,0 +1,25 @@
+## El producto
+
+Revisar un diseño adaptable suele significar cambiar el tamaño del navegador una y otra vez, o abrir cinco emuladores de dispositivos. ViewportKit captura la página completa en varios anchos de dispositivo, en modo claro y oscuro, en una sola ejecución. Después se puede comparar la última captura con la anterior para ver exactamente qué se movió.
+
+Empezó como un concepto en Figma para una herramienta de revisión de interfaces más rápida y se convirtió en una aplicación web con una extensión de Chrome.
+
+## Lo que construí
+
+- **La interfaz y los flujos de producto** de la aplicación web, el popup de la extensión y el visor de capturas.
+- **Una aplicación web con Next.js 16** y React 19 para proyectos, historial de capturas, exportaciones y ajustes guardados.
+- **Una extensión de Chrome con Manifest V3** que captura la pestaña actual y guarda las capturas en la cuenta del usuario.
+- **Un servicio de captura** que usa Browserless y funciones edge de Supabase para capturas programadas y recurrentes.
+- **Una vista de comparación** que muestra dos versiones lado a lado con una capa de diferencias.
+- **Recorte Smart Cut, exportaciones y una integración MCP**, para que los agentes de IA también puedan solicitar capturas.
+- **781 pruebas automatizadas** y una lista de verificación de preparación para la tienda con más de 200 comprobaciones.
+
+## Decisiones que importaron
+
+- **Claro y oscuro en la misma ejecución.** Los errores del modo oscuro son los que los equipos descubren al final, así que reciben la misma captura que el tema predeterminado.
+- **Historial antes que funciones.** Guardar cada captura hizo posible la vista de comparación, y resultó ser la función que la gente entiende más rápido.
+- **Un presupuesto de rendimiento para las páginas públicas,** aplicado mediante pruebas, para que el sitio de marketing siga siendo rápido a medida que crecen las funciones.
+
+## Dónde está ahora
+
+La aplicación web está en línea en [viewportkit.com](https://www.viewportkit.com), y la extensión de Chrome está empaquetada para la Chrome Web Store. En una demostración grabada, capturó seis imágenes de página completa (tres anchos, en modo claro y oscuro) en unos 56 segundos.

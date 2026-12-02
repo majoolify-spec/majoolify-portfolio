@@ -1,0 +1,25 @@
+## Das Produkt
+
+Ein responsives Layout zu prüfen heißt meist, das Browserfenster immer wieder zu skalieren oder fünf Geräte-Emulatoren zu öffnen. ViewportKit erfasst die ganze Seite in mehreren Gerätebreiten, im hellen und dunklen Modus, in einem Durchlauf. Danach vergleichen Sie die neueste Aufnahme mit der vorherigen und sehen genau, was sich verschoben hat.
+
+Es begann als Figma-Konzept für ein schnelleres UI-Review-Tool und wurde zu einer Web-App mit Chrome-Erweiterung.
+
+## Was ich gebaut habe
+
+- **Oberfläche und Produktabläufe** für die Web-App, das Erweiterungs-Popup und den Screenshot-Viewer.
+- **Eine Next.js-16-Web-App** mit React 19 für Projekte, Aufnahmeverlauf, Exporte und gespeicherte Einstellungen.
+- **Eine Manifest-V3-Chrome-Erweiterung**, die den aktuellen Tab erfasst und die Screenshots im Konto des Nutzers speichert.
+- **Einen Capture-Dienst** mit Browserless und Supabase Edge Functions für geplante, wiederkehrende Aufnahmen.
+- **Eine Vergleichsansicht**, die zwei Versionen nebeneinander mit einer Differenz-Überlagerung zeigt.
+- **Smart-Cut-Zuschnitt, Exporte und eine MCP-Integration**, damit auch KI-Agenten Aufnahmen anfordern können.
+- **781 automatisierte Tests** und eine Store-Checkliste mit mehr als 200 Prüfpunkten.
+
+## Entscheidungen, die zählten
+
+- **Hell und dunkel im selben Durchlauf.** Fehler im Dark Mode findet ein Team als Letztes, deshalb bekommen sie dieselbe Aufnahme wie das Standard-Theme.
+- **Verlauf vor Funktionen.** Jede Aufnahme zu speichern machte die Vergleichsansicht erst möglich, und sie wurde zur Funktion, die Menschen am schnellsten verstehen.
+- **Ein Performance-Budget für öffentliche Seiten,** per Tests erzwungen, damit die Marketing-Seite schnell bleibt, wenn der Funktionsumfang wächst.
+
+## Stand heute
+
+Die Web-App ist live unter [viewportkit.com](https://www.viewportkit.com), und die Chrome-Erweiterung ist für den Chrome Web Store paketiert. In einer aufgezeichneten Demo erfasste sie sechs ganzseitige Screenshots (drei Breiten, hell und dunkel) in etwa 56 Sekunden.

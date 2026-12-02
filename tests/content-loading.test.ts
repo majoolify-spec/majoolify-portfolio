@@ -1,7 +1,18 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { locales } from "../lib/locale";
 import { caseStudyMetaSchema, homeContentSchema, siteSettingsSchema } from "../lib/schemas";
+
+/** Paths of localized { en, fr, ... } fields that are missing a locale. */
+function missingTranslations(value: unknown, path = ""): string[] {
+  if (!value || typeof value !== "object") return [];
+  const record = value as Record<string, unknown>;
+  if (!Array.isArray(value) && typeof record.en === "string") {
+    return locales.filter((locale) => typeof record[locale] !== "string" || !record[locale]).map((locale) => `${path}.${locale}`);
+  }
+  return Object.entries(record).flatMap(([key, child]) => missingTranslations(child, `${path}.${key}`));
+}
 
 async function readJson(pathname: string) {
   const raw = await readFile(resolve(process.cwd(), pathname), "utf8");
@@ -9,14 +20,22 @@ async function readJson(pathname: string) {
 }
 
 describe("content loading", () => {
-  it("parses shared site settings and both locale home files", async () => {
-    const site = siteSettingsSchema.parse(await readJson("content/site.json"));
-    const homeEn = homeContentSchema.parse(await readJson("content/locales/en/home.json"));
-    const homeFr = homeContentSchema.parse(await readJson("content/locales/fr/home.json"));
+  it("parses shared site settings and every locale's home file", async () => {
+    const rawSite = await readJson("content/site.json");
+    const site = siteSettingsSchema.parse(rawSite);
+    const homes = await Promise.all(
+      locales.map(async (locale) => homeContentSchema.parse(await readJson(`content/locales/${locale}/home.json`))),
+    );
 
     expect(site.brand.name).toBe("Majoolify");
-    expect(homeEn.hero.title).toContain("ship software products");
-    expect(homeFr.hero.title).toContain("produits logiciels");
+    expect(missingTranslations(rawSite)).toEqual([]);
+    expect(homes[0].hero.title).toContain("ship software products");
+    expect(homes[1].hero.title).toContain("produits logiciels");
+    // Every translation keeps the English structure.
+    for (const home of homes) {
+      expect(home.hero.stats).toHaveLength(homes[0].hero.stats.length);
+      expect(home.process.steps).toHaveLength(homes[0].process.steps.length);
+    }
   });
 
   it("parses all case study directories and validates required files", async () => {
@@ -28,8 +47,13 @@ describe("content loading", () => {
       slugs.map(async (slug) => {
         const basePath = join("content", "case-studies", slug);
         const value = await readJson(`${basePath}/meta.json`);
-        await readFile(resolve(process.cwd(), `${basePath}/en.mdx`), "utf8");
-        await readFile(resolve(process.cwd(), `${basePath}/fr.mdx`), "utf8");
+        for (const locale of locales) {
+          const body = await readFile(resolve(process.cwd(), `${basePath}/${locale}.mdx`), "utf8");
+          // Internal links stay in the page's language.
+          const links = body.match(/\]\(\/[a-z]{2}\//g) ?? [];
+          expect(links.every((link) => link === `](/${locale}/`), `${slug}/${locale}.mdx`).toBe(true);
+        }
+        expect(missingTranslations(value), slug).toEqual([]);
         return caseStudyMetaSchema.parse(value);
       }),
     );

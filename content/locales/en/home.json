@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Majoolify | Design, build and ship web apps, Chrome extensions and mobile apps",
-    "description": "Ahmed Majoul's product studio in Tunis. Web apps, Chrome extensions and Expo mobile apps, from Figma to launch, with three of its own products live."
+    "title": "Majoolify | Full-stack developer for web apps, Chrome extensions and mobile apps",
+    "description": "Ahmed Majoul, full-stack developer in Tunis. Web apps, Chrome extensions and Expo mobile apps, built and launched end to end, with three of his own products live."
   },
   "nav": {
     "work": "Work",
@@ -11,9 +11,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "Majoolify · independent product studio · Tunis",
-    "title": "I design, build and ship software products.",
-    "intro": "Web apps, Chrome extensions and mobile apps, from the first Figma frame to launch day. Majoolify is my studio, and in 2026 it shipped three products of its own.",
+    "eyebrow": "Majoolify · full-stack developer · Tunis",
+    "title": "I build and ship software products.",
+    "intro": "Web apps, Chrome extensions and mobile apps, from the first commit to launch day. Majoolify is my studio, and in 2026 it shipped three products of its own.",
     "primaryCtaLabel": "Start a project",
     "secondaryCtaLabel": "See shipped products",
     "stats": [
@@ -40,24 +40,24 @@
     "title": "I've already made the launch mistakes, on my own products.",
     "items": [
       "Every service on this page is something I've shipped on a live product, not something I learned for your project.",
-      "One person owns design and code, so nothing gets lost between a designer, a developer and a project manager.",
+      "One developer owns the whole codebase, front end to back end, so nothing gets lost in handoffs between people.",
       "Majoolify is a registered software studio in Tunisia. I work remotely in English or French, with working preview links instead of status reports."
     ]
   },
   "services": {
     "eyebrow": "Services",
     "title": "What I can build for you.",
-    "intro": "Four kinds of work, each one backed by a product I designed, built and launched myself."
+    "intro": "Four kinds of work, each one backed by a product I built and launched myself."
   },
   "work": {
     "eyebrow": "Shipped in 2026",
     "title": "Three products, live on their own domains.",
-    "intro": "I designed, built and launched each one myself: the interface, the backend, the extension or mobile app, and the store listings. They're the clearest proof of what I can do for you."
+    "intro": "I built and launched each one myself: the interface, the backend, the extension or mobile app, and the store listings. They're the clearest proof of what I can do for you."
   },
   "otherWork": {
     "eyebrow": "Concepts and earlier work",
     "title": "Prototypes, concepts and side projects.",
-    "intro": "Smaller or paused projects where I explored an idea in Figma or code before deciding what to ship."
+    "intro": "Smaller or paused projects where I explored an idea as a concept or a prototype before deciding what to ship."
   },
   "process": {
     "eyebrow": "Process",
@@ -65,8 +65,8 @@
     "intro": "The same process I use on my own products, so you always see working software, not just updates.",
     "steps": [
       {
-        "title": "Scope and design",
-        "description": "We agree what the first version has to prove. I design it in Figma so you can click through it before any code is written."
+        "title": "Scope and plan",
+        "description": "We agree what the first version has to prove. I write a short technical plan, build from your designs if you have them, and otherwise start with a working prototype you can click through."
       },
       {
         "title": "Build in small slices",
@@ -87,7 +87,7 @@
     "title": "Fast with AI, careful with tests.",
     "intro": "I use AI agents to move quickly, and tests and audits to make sure that speed doesn't break anything.",
     "points": [
-      "AI coding agents for routine work, with a written plan for which model does what, so I spend my time on design and decisions.",
+      "AI coding agents for routine work, with a written plan for which model does what, so I spend my time on architecture and decisions.",
       "Multi-agent audits before each launch, covering security, accessibility, performance and copy, with every finding checked by hand.",
       "Unit tests and Playwright end-to-end checks on every product: more than 2,400 tests across PromptVar and ViewportKit.",
       "My own MCP server for Supabase data, with allow-listed tables and no free-form SQL, so AI tools can help without risking the database."
@@ -97,9 +97,9 @@
     "eyebrow": "About Ahmed Majoul",
     "title": "One person, the whole product.",
     "body": [
-      "I'm Ahmed, based in Tunis. Majoolify is my registered studio. I take a product from a Figma file to a live web app, browser extension or mobile app, and I also handle the work around the code: copy, store listings, screenshots and launch.",
+      "I'm Ahmed, a full-stack developer based in Tunis. Majoolify is my registered studio. I take a product from a brief or a design file to a live web app, browser extension or mobile app, and I also handle the work around the code: copy, store listings, screenshots and launch.",
       "In 2026 I did that three times for my own products. Wishfora, PromptVar and ViewportKit each run on their own domain, two of them come with a Chrome extension, and Wishfora also has an Android app.",
-      "Clients get the same approach: one person who owns both design and code, writes in English or French, and shows progress with working builds."
+      "Clients get the same approach: one developer who owns the whole codebase, writes in English or French, and shows progress with working builds."
     ]
   },
   "contact": {

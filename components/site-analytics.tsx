@@ -4,6 +4,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { Locale } from "../lib/locale";
+import type { UiCopy } from "../lib/ui-copy/en";
 import {
   CONSENT_CHANGE_EVENT,
   GA4_MEASUREMENT_ID,
@@ -14,24 +15,7 @@ import {
   setAnalyticsConsent,
 } from "../lib/analytics";
 
-const copy = {
-  en: {
-    banner: "May I use Google Analytics cookies to see which pages are useful? Nothing is shared for advertising.",
-    privacy: "Privacy",
-    allow: "Allow",
-    decline: "Decline",
-    label: "Analytics consent",
-    current: { granted: "Analytics allowed.", denied: "Analytics declined.", none: "No choice saved yet." },
-  },
-  fr: {
-    banner: "Puis-je utiliser les cookies Google Analytics pour voir quelles pages sont utiles ? Rien n’est partagé à des fins publicitaires.",
-    privacy: "Confidentialité",
-    allow: "Accepter",
-    decline: "Refuser",
-    label: "Consentement aux mesures d’audience",
-    current: { granted: "Mesure d’audience acceptée.", denied: "Mesure d’audience refusée.", none: "Aucun choix enregistré." },
-  },
-} as const;
+type AnalyticsCopy = UiCopy["analytics"];
 
 // Both answers share one style so neither is nudged.
 const CHOICE_CLASS =
@@ -52,12 +36,12 @@ function useConsent(): AnalyticsConsent | undefined {
 }
 
 /** Loads the configured analytics and asks for GA consent once. Rendered by the public root layout. */
-export function SiteAnalytics({ locale }: { locale: Locale }) {
+export function SiteAnalytics({ locale, copy }: { locale: Locale; copy: AnalyticsCopy }) {
   const consent = useConsent();
   const hasRead = consent !== undefined;
   const cookielessAllowed = Boolean(UMAMI_WEBSITE_ID) && hasRead && !isCookielessBlocked();
 
-  const t = copy[locale];
+  const t = copy;
   const showBanner = Boolean(GA4_MEASUREMENT_ID) && consent === null;
 
   return (
@@ -108,14 +92,14 @@ export function SiteAnalytics({ locale }: { locale: Locale }) {
 }
 
 /** Lets a visitor change their analytics answer at any time (privacy page). */
-export function AnalyticsConsentControls({ locale }: { locale: Locale }) {
+export function AnalyticsConsentControls({ copy }: { copy: AnalyticsCopy }) {
   const consent = useConsent();
-  const t = copy[locale];
+  const t = copy;
 
   return (
     <div>
       <p className="text-sm text-[var(--muted)]" role="status" aria-live="polite">
-        {consent ? t.current[consent] : t.current.none}
+        {consent ? t[consent] : t.none}
       </p>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t.label}>
         <button

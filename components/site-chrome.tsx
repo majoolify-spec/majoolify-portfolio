@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Globe2, ShieldCheck } from "lucide-react";
 import type { HomeContent, SiteSettings } from "../lib/schemas";
-import { alternateLocale, type Locale } from "../lib/locale";
+import { fill, localeNames, locales, localizeCopy, type Locale } from "../lib/locale";
+import { ui } from "../lib/ui-copy";
 import { shouldShowAdminDashboardLink } from "../lib/admin-environment";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
 import { BrandMark } from "./brand-mark";
@@ -10,31 +11,49 @@ import { ThemeToggle } from "./theme-toggle";
 type PublicHeaderProps = {
   locale: Locale;
   home: HomeContent;
-  localeHref?: string;
+  /** The current page's path after the locale (e.g. "/services"), so the language menu stays on this page. */
+  localePath?: string;
 };
 
+/** Language menu: a native <details> disclosure, so it works without JavaScript. */
 export function LocaleSwitch({
   locale,
-  href,
+  path = "",
 }: {
   locale: Locale;
-  href: string;
+  path?: string;
 }) {
-  const targetLocale = alternateLocale(locale);
-
   return (
-    <Link
-      href={href}
-      className={BUTTON_SECONDARY}
-    >
-      <Globe2 className="h-4 w-4" />
-      {targetLocale.toUpperCase()}
-    </Link>
+    <details className="locale-menu relative">
+      <summary className={`${BUTTON_SECONDARY} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+        <Globe2 className="h-4 w-4" aria-hidden />
+        <span className="sr-only">{ui(locale).chrome.language}: </span>
+        <span>{locale.toUpperCase()}</span>
+        <ChevronDown className="locale-menu-chevron h-3.5 w-3.5" aria-hidden />
+      </summary>
+      <ul className="locale-menu-list">
+        {locales.map((target) => (
+          <li key={target}>
+            <Link
+              href={`/${target}${path}`}
+              hrefLang={target}
+              lang={target}
+              aria-current={target === locale ? "true" : undefined}
+              className="locale-menu-item"
+            >
+              <span>{localeNames[target]}</span>
+              {target === locale ? <Check className="h-4 w-4 text-[var(--accent-strong)]" aria-hidden /> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
-export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
+export function PublicHeader({ locale, home, localePath = "" }: PublicHeaderProps) {
   const base = `/${locale}`;
+  const copy = ui(locale).chrome;
   const navItems = [
     { key: "work", label: home.nav.work, href: `${base}/work` },
     { key: "services", label: home.nav.services, href: `${base}/services` },
@@ -49,14 +68,12 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
         <div className="flex items-center justify-between gap-4">
           <Link
             href={base}
-            className="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            className="flex min-h-11 items-center gap-3 rounded-full pe-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
           >
             <BrandMark className="h-11 w-11 shrink-0" />
             <div className="leading-tight">
               <p className="text-base font-bold tracking-[-0.02em] text-[var(--foreground)]">Majoolify</p>
-              <p className="text-xs text-[var(--muted)]">
-                {locale === "en" ? "Product studio · Tunis" : "Studio produit · Tunis"}
-              </p>
+              <p className="text-xs text-[var(--muted)]">{copy.tagline}</p>
             </div>
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-5 text-sm text-[var(--muted)] lg:flex">
@@ -73,11 +90,11 @@ export function PublicHeader({ locale, home, localeHref }: PublicHeaderProps) {
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
               <a href={`${base}#contact`} className={BUTTON_PRIMARY}>
-                {locale === "en" ? "Start a project" : "Lancer un projet"}
+                {copy.startProject}
               </a>
             </div>
-            <ThemeToggle locale={locale} />
-            <LocaleSwitch locale={locale} href={localeHref ?? `/${alternateLocale(locale)}`} />
+            <ThemeToggle labels={ui(locale).theme} />
+            <LocaleSwitch locale={locale} path={localePath} />
             {shouldShowAdminDashboardLink() ? (
               <div className="hidden md:block">
                 <Link
@@ -118,27 +135,13 @@ export function PublicFooter({
   locale: Locale;
   site: SiteSettings;
 }) {
+  const copy = ui(locale).chrome;
   const footerLinks = [
-    {
-      label: locale === "en" ? "Work" : "Réalisations",
-      href: `/${locale}/work`,
-    },
-    {
-      label: locale === "en" ? "Services" : "Services",
-      href: `/${locale}/services`,
-    },
-    {
-      label: locale === "en" ? "About" : "À propos",
-      href: `/${locale}/about`,
-    },
-    {
-      label: locale === "en" ? "Contact" : "Contact",
-      href: `/${locale}/contact`,
-    },
-    {
-      label: locale === "en" ? "Privacy" : "Confidentialité",
-      href: `/${locale}/privacy`,
-    },
+    { label: copy.footerWork, href: `/${locale}/work` },
+    { label: copy.footerServices, href: `/${locale}/services` },
+    { label: copy.footerAbout, href: `/${locale}/about` },
+    { label: copy.footerContact, href: `/${locale}/contact` },
+    { label: copy.footerPrivacy, href: `/${locale}/privacy` },
   ];
 
   return (
@@ -147,9 +150,7 @@ export function PublicFooter({
         <div className="max-w-xl">
           <p className="text-2xl font-bold tracking-[-0.03em]">Majoolify</p>
           <p className="mt-3 text-pretty text-sm leading-6 text-[var(--muted)]">
-            {locale === "en"
-              ? site.brand.legalBlurb.en
-              : site.brand.legalBlurb.fr}
+            {localizeCopy(site.brand.legalBlurb, locale)}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -181,14 +182,12 @@ export function PublicFooter({
             href={`/${locale}/privacy#analytics`}
             className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--foreground)]"
           >
-            {locale === "en" ? "Analytics settings" : "Paramètres d’analyse"}
+            {copy.analyticsSettings}
           </Link>
         </p>
         <p className="inline-flex items-center gap-2">
           <ShieldCheck className="h-4 w-4" />
-          {locale === "en"
-            ? `Registered in ${site.brand.country}. Built by Ahmed Majoul.`
-            : `Société enregistrée en ${site.brand.country}. Réalisé par Ahmed Majoul.`}
+          {fill(copy.registered, { country: copy.country })}
         </p>
       </div>
     </footer>

@@ -1,0 +1,25 @@
+## Il prodotto
+
+Controllare un layout responsive di solito significa ridimensionare il browser più e più volte, oppure aprire cinque emulatori di dispositivi. ViewportKit cattura la pagina intera a più larghezze di dispositivo, in modalità chiara e scura, in un'unica esecuzione. Poi puoi confrontare l'ultima acquisizione con la precedente per vedere esattamente cosa si è spostato.
+
+È nato come concept Figma per uno strumento di revisione UI più rapido ed è diventato una web app con un'estensione Chrome.
+
+## Cosa ho sviluppato
+
+- **L'interfaccia e i flussi di prodotto** per la web app, il popup dell'estensione e il visualizzatore di screenshot.
+- **Una web app Next.js 16** con React 19 per progetti, cronologia delle acquisizioni, esportazioni e impostazioni salvate.
+- **Un'estensione Chrome Manifest V3** che cattura la scheda corrente e salva gli screenshot nell'account dell'utente.
+- **Un servizio di acquisizione** basato su Browserless e funzioni edge di Supabase per acquisizioni programmate e ricorrenti.
+- **Una vista di confronto** che mostra due versioni affiancate con una sovrapposizione delle differenze.
+- **Ritaglio Smart Cut, esportazioni e un'integrazione MCP**, così anche gli agenti AI possono richiedere acquisizioni.
+- **781 test automatici** e una checklist di preparazione allo store con più di 200 controlli.
+
+## Decisioni che hanno contato
+
+- **Chiaro e scuro nella stessa esecuzione.** I bug della modalità scura sono quelli che i team scoprono per ultimi, quindi ricevono la stessa acquisizione del tema predefinito.
+- **La cronologia prima delle funzioni.** Salvare ogni acquisizione ha reso possibile la vista di confronto, che si è rivelata la funzione che le persone capiscono più in fretta.
+- **Un budget di prestazioni per le pagine pubbliche,** verificato nei test, così il sito di presentazione resta veloce mentre le funzioni crescono.
+
+## A che punto è ora
+
+La web app è online su [viewportkit.com](https://www.viewportkit.com) e l'estensione Chrome è pacchettizzata per il Chrome Web Store. In una demo registrata ha catturato sei screenshot a pagina intera (tre larghezze, chiaro e scuro) in circa 56 secondi.

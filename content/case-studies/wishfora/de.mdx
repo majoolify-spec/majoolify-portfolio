@@ -1,0 +1,23 @@
+## Das Produkt
+
+Die meisten digitalen Einladungen sehen aus wie ein Webformular. Wishfora lässt sie wieder wie Post wirken. Der Gast bekommt einen Link, sieht einen versiegelten Umschlag, bricht das Wachssiegel und die Einladung öffnet sich. Er kann direkt im Browser zusagen, ohne ein Konto anzulegen.
+
+Es deckt Geburtstage, Hochzeiten, Babypartys und Feiertage ab, dazu Grußkarten mit Foto-Slides und kleinen Spielen. Gastgeber können nach dem Fest Fotos in einem Album sammeln.
+
+## Was ich gebaut habe
+
+- **Das komplette Frontend**, von der Umschlag-Animation und der Papierauswahl bis zum RSVP-Ablauf und dem Dashboard für Gastgeber.
+- **Eine Next.js-16-Web-App** auf dem App Router mit React 19, getragen von Supabase Edge Functions.
+- **Eine Android-App mit Expo**, die Kernlogik, Übersetzungen und Theme über gemeinsame Packages mit der Web-App teilt, sodass beide synchron bleiben.
+- **Lokalisierung in 42 Sprachen.** Mehr als tausend öffentliche Seiten prüft vor jedem Release ein automatisierter Contract-Test.
+- **Launch-Arbeit**: Google-Play-Eintrag, Store-Grafiken, ein Demovideo, cookiefreie Analytics und Werkzeuge zum Melden von Inhalten.
+
+## Entscheidungen, die zählten
+
+- **Keine Gastkonten.** Jeder zusätzliche Schritt kostet Gäste, deshalb läuft die Zusage im Browser in wenigen Taps.
+- **Eine Codebasis für die Regeln.** Web und Mobile lesen aus denselben gemeinsamen Packages, sodass eine Korrektur an der Einladungslogik in beide ausgeliefert wird.
+- **Ein warmer, schlichter Ton.** Die Texte meiden Werbewörter, was auch den Store-Eintrag innerhalb der Google-Play-Regeln hält.
+
+## Stand heute
+
+Die Web-App ist live unter [wishfora.com](https://www.wishfora.com). Die Android-App ist in einem geschlossenen Test bei Google Play, und eine Feiertagskampagne läuft.

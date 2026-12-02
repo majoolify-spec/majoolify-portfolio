@@ -26,31 +26,51 @@
   "gallery": [],
   "title": {
     "en": "Confidential agency dashboard",
-    "fr": "Dashboard agence confidentiel"
+    "fr": "Dashboard agence confidentiel",
+    "ar": "لوحة تحكم سرية لوكالة",
+    "es": "Panel confidencial de agencia",
+    "de": "Vertrauliches Agentur-Dashboard",
+    "it": "Dashboard riservata per agenzia"
   },
   "summary": {
     "en": "A redacted internal product surface focused on operational clarity, multi-state workflows, and interface consistency across a delivery-heavy environment.",
-    "fr": "Une surface produit interne anonymisée, centrée sur la clarté opérationnelle, les workflows multi-états et la cohérence d’interface dans un environnement de delivery intensif."
+    "fr": "Une surface produit interne anonymisée, centrée sur la clarté opérationnelle, les workflows multi-états et la cohérence d’interface dans un environnement de delivery intensif.",
+    "ar": "واجهة منتج داخلية محجوبة الهوية، تركز على الوضوح التشغيلي وسير العمل متعدد الحالات واتساق الواجهة في بيئة تسليم مكثفة.",
+    "es": "Una superficie de producto interna, anonimizada, centrada en la claridad operativa, los flujos con múltiples estados y la coherencia de la interfaz en un entorno de entrega intensiva.",
+    "de": "Eine geschwärzte interne Produktoberfläche mit Fokus auf operative Klarheit, Workflows mit mehreren Zuständen und konsistente Oberflächen in einem lieferintensiven Umfeld.",
+    "it": "Una superficie di prodotto interna oscurata, centrata su chiarezza operativa, flussi a più stati e coerenza dell'interfaccia in un ambiente ad alto ritmo di consegna."
   },
   "outcomes": [
     {
       "label": {
         "en": "Outcome",
-        "fr": "Résultat"
+        "fr": "Résultat",
+        "ar": "النتيجة",
+        "es": "Resultado",
+        "de": "Ergebnis",
+        "it": "Risultato"
       },
       "value": "Operations visibility"
     },
     {
       "label": {
         "en": "Focus",
-        "fr": "Focus"
+        "fr": "Focus",
+        "ar": "التركيز",
+        "es": "Enfoque",
+        "de": "Fokus",
+        "it": "Focus"
       },
       "value": "Multi-state dashboard UX"
     },
     {
       "label": {
         "en": "Positioning",
-        "fr": "Positionnement"
+        "fr": "Positionnement",
+        "ar": "الموقع",
+        "es": "Posicionamiento",
+        "de": "Positionierung",
+        "it": "Posizionamento"
       },
       "value": "Private client work"
     }

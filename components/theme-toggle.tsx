@@ -2,13 +2,9 @@
 
 import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
-import type { Locale } from "../lib/locale";
+import type { UiCopy } from "../lib/ui-copy/en";
 import { THEME_COLORS, THEME_STORAGE_KEY, type Theme } from "../lib/theme";
 
-const labels: Record<Locale, Record<Theme, string>> = {
-  en: { light: "Switch to dark mode", dark: "Switch to light mode" },
-  fr: { light: "Passer en mode sombre", dark: "Passer en mode clair" },
-};
 
 function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -37,7 +33,7 @@ function storedTheme(): Theme | null {
  * Light/dark switch. Both icons render on the server and CSS shows the one for the
  * theme the head script picked, so the button is right before hydration.
  */
-export function ThemeToggle({ locale }: { locale: Locale }) {
+export function ThemeToggle({ labels }: { labels: UiCopy["theme"] }) {
   useEffect(() => {
     // With no saved choice, keep following the operating system.
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -64,13 +60,13 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       onClick={toggle}
       className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
     >
-      <span className="theme-only-light inline-flex" title={labels[locale].light}>
+      <span className="theme-only-light inline-flex" title={labels.toDark}>
         <Moon className="h-4 w-4" aria-hidden />
-        <span className="sr-only">{labels[locale].light}</span>
+        <span className="sr-only">{labels.toDark}</span>
       </span>
-      <span className="theme-only-dark inline-flex" title={labels[locale].dark}>
+      <span className="theme-only-dark inline-flex" title={labels.toLight}>
         <Sun className="h-4 w-4" aria-hidden />
-        <span className="sr-only">{labels[locale].dark}</span>
+        <span className="sr-only">{labels.toLight}</span>
       </span>
     </button>
   );

@@ -1,0 +1,24 @@
+## El producto
+
+Quienes usan ChatGPT, Claude, Gemini o Perplexity todos los días acaban reescribiendo los mismos prompts con pequeños cambios. PromptVar convierte esos prompts en plantillas con variables tipadas, como un menú desplegable de tono, un campo de nombre o un campo de producto.
+
+En el panel lateral de Chrome se elige una plantilla, se rellenan las variables y se hace un solo clic. El prompt terminado se pega en el cuadro del chat. PromptVar nunca pulsa enviar por el usuario, así que el texto siempre se revisa antes.
+
+## Lo que construí
+
+- **La interfaz y los flujos de producto** tanto de la aplicación web como del panel lateral, incluidas las bibliotecas de plantillas y los espacios de trabajo compartidos.
+- **Una aplicación web con Next.js 16** con rutas localizadas, una galería pública de plantillas y un blog para atraer tráfico de búsqueda.
+- **Una extensión de Chrome con Manifest V3** creada con React y Vite. Funciona como panel lateral y pega el texto en los sitios de chat compatibles.
+- **Inicio de sesión con Google compartido entre la extensión y la aplicación web**, de modo que una sola cuenta sirve para ambas.
+- **Acciones de IA opcionales** que convierten un prompt sencillo en una plantilla o lo mejoran, usando la clave de API o los créditos del propio cliente.
+- **Más de 1690 pruebas automatizadas**, además de pruebas de extremo a extremo con Playwright.
+
+## Decisiones que importaron
+
+- **Pegar, no enviar.** Enviar automáticamente sería más rápido, pero la gente quiere leer el prompt antes, y así los permisos de la extensión se mantienen reducidos.
+- **Variables tipadas en lugar de texto libre.** Los menús desplegables y los campos cortos hacen que las plantillas sean seguras de compartir con un equipo.
+- **Use su propia clave.** Los usuarios intensivos mantienen el control de sus costos de IA.
+
+## Dónde está ahora
+
+La aplicación web está en línea en [promptvar.com](https://promptvar.com), y la extensión de Chrome está empaquetada para la Chrome Web Store.

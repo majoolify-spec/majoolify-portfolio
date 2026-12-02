@@ -16,11 +16,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { localizeCopy, type Locale } from "../lib/locale";
+import { ui } from "../lib/ui-copy";
 import type { Capability, SiteSettings } from "../lib/schemas";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
 
 const CAPABILITY_ICONS: Record<string, LucideIcon> = {
-  "product-design": PenTool,
+  "product-ui": PenTool,
   frontend: Code2,
   backend: Database,
   extensions: Puzzle,
@@ -50,7 +51,7 @@ export function ProfileCard({
   showAboutLink?: boolean;
 }) {
   const { profile, brand, contact } = site;
-  const en = locale === "en";
+  const copy = ui(locale).profile;
   const languages = profile.languages.map((language) => localizeCopy(language, locale)).join(" · ");
   const profiles = site.socials.filter((social) => social.href.startsWith("http"));
 
@@ -82,18 +83,18 @@ export function ProfileCard({
 
       <p className="eyebrow-badge mt-6 w-fit">
         <span className="live-dot" aria-hidden />
-        {en ? "Open to new projects" : "Disponible pour de nouveaux projets"}
+        {copy.openToProjects}
       </p>
 
       <ul className="mt-6 space-y-3 text-sm leading-6 text-[var(--muted)]">
         <li className="flex gap-3">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-strong)]" aria-hidden />
-          <span>{brand.location}</span>
+          <span>{ui(locale).chrome.location}</span>
         </li>
         <li className="flex gap-3">
           <Languages className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-strong)]" aria-hidden />
           <span>
-            <span className="sr-only">{en ? "Languages: " : "Langues : "}</span>
+            <span className="sr-only">{copy.languagesLabel}</span>
             {languages}
           </span>
         </li>
@@ -101,7 +102,7 @@ export function ProfileCard({
 
       <div className="mt-6 flex flex-wrap gap-2">
         <a href={`mailto:${contact.email}`} className={BUTTON_PRIMARY}>
-          {en ? "Email me" : "M’écrire"}
+          {copy.emailMe}
         </a>
         {profiles.map((social) => (
           <a
@@ -122,7 +123,7 @@ export function ProfileCard({
           href={`/${locale}/about`}
           className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--accent-strong)] hover:underline"
         >
-          {en ? "More about me" : "En savoir plus sur moi"}
+          {copy.moreAboutMe}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       ) : null}
@@ -173,7 +174,7 @@ export function CapabilityGrid({
             <p className="mt-2.5 flex-1 text-pretty text-sm leading-6 text-[var(--muted)]">
               {localizeCopy(capability.summary, locale)}
             </p>
-            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={locale === "en" ? "Tools" : "Outils"}>
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={ui(locale).profile.tools}>
               {capability.tools.map((tool) => (
                 <li key={tool} className="chip">
                   {tool}

@@ -1,8 +1,12 @@
-import type { Locale } from "./locale";
+import { defaultLocale, locales, type Locale } from "./locale";
 
 const OG_LOCALE_BY_LOCALE: Record<Locale, string> = {
   en: "en_US",
   fr: "fr_FR",
+  ar: "ar_AR",
+  es: "es_ES",
+  de: "de_DE",
+  it: "it_IT",
 };
 
 export function toAbsoluteUrl(siteUrl: string, path: string) {
@@ -37,26 +41,22 @@ export function getLocalizedPageUrl(siteUrl: string, locale: Locale, segment: st
   return toAbsoluteUrl(siteUrl, getLocalizedPagePath(locale, segment));
 }
 
-export function getHomeLanguageAlternates(siteUrl: string) {
+/** hreflang map: one entry per locale plus x-default (English). */
+function languageAlternates(urlFor: (locale: Locale) => string): Record<string, string> {
   return {
-    en: getLocaleHomeUrl(siteUrl, "en"),
-    fr: getLocaleHomeUrl(siteUrl, "fr"),
-    "x-default": getLocaleHomeUrl(siteUrl, "en"),
+    ...Object.fromEntries(locales.map((locale) => [locale, urlFor(locale)])),
+    "x-default": urlFor(defaultLocale),
   };
+}
+
+export function getHomeLanguageAlternates(siteUrl: string) {
+  return languageAlternates((locale) => getLocaleHomeUrl(siteUrl, locale));
 }
 
 export function getCaseStudyLanguageAlternates(siteUrl: string, slug: string) {
-  return {
-    en: getCaseStudyUrl(siteUrl, "en", slug),
-    fr: getCaseStudyUrl(siteUrl, "fr", slug),
-    "x-default": getCaseStudyUrl(siteUrl, "en", slug),
-  };
+  return languageAlternates((locale) => getCaseStudyUrl(siteUrl, locale, slug));
 }
 
 export function getLocalizedPageLanguageAlternates(siteUrl: string, segment: string) {
-  return {
-    en: getLocalizedPageUrl(siteUrl, "en", segment),
-    fr: getLocalizedPageUrl(siteUrl, "fr", segment),
-    "x-default": getLocalizedPageUrl(siteUrl, "en", segment),
-  };
+  return languageAlternates((locale) => getLocalizedPageUrl(siteUrl, locale, segment));
 }

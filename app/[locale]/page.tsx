@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getHomeContent, getSiteSettings, getVisibleCaseStudies, resolveLocale } from "../../lib/content";
-import { isLocale, locales } from "../../lib/locale";
+import { isLocale, locales, localizeCopy, otherLocales } from "../../lib/locale";
 import { getHomeLanguageAlternates, getLocaleHomeUrl, getOgLocale } from "../../lib/seo";
 import { ogImageEntries } from "../../lib/site-metadata";
 import { MarketingPage } from "../../components/marketing-page";
@@ -25,7 +25,7 @@ export async function generateMetadata({
     getSiteSettings(),
   ]);
   const canonicalUrl = getLocaleHomeUrl(site.seo.siteUrl, resolvedLocale);
-  const images = ogImageEntries(site, resolvedLocale, `${site.brand.name}: ${site.brand.taglines[resolvedLocale]}`);
+  const images = ogImageEntries(site, resolvedLocale, `${site.brand.name}: ${localizeCopy(site.brand.taglines, resolvedLocale)}`);
 
   return {
     // The home title already names the studio, so skip the "| Majoolify" template.
@@ -42,7 +42,7 @@ export async function generateMetadata({
       description: home.seo.description,
       url: canonicalUrl,
       locale: getOgLocale(resolvedLocale),
-      alternateLocale: [getOgLocale(resolvedLocale === "en" ? "fr" : "en")],
+      alternateLocale: otherLocales(resolvedLocale).map(getOgLocale),
       images: images.openGraph,
     },
     twitter: {

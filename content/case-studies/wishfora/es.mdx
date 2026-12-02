@@ -1,0 +1,23 @@
+## El producto
+
+La mayoría de las invitaciones digitales parecen un formulario web. Wishfora hace que vuelvan a sentirse como correo. El invitado recibe un solo enlace, ve un sobre sellado, rompe el sello de cera y la invitación se abre. Puede confirmar su asistencia directamente desde el navegador, sin crear una cuenta.
+
+Cubre cumpleaños, bodas, baby showers y fiestas, además de tarjetas de felicitación con diapositivas de fotos y pequeños juegos. Los anfitriones pueden reunir fotos en un álbum después del evento.
+
+## Lo que construí
+
+- **Todo el front end**, desde la animación del sobre y el selector de papelería hasta el flujo de confirmación de asistencia y el panel del anfitrión.
+- **Una aplicación web con Next.js 16** sobre el App Router con React 19, respaldada por funciones edge de Supabase.
+- **Una app para Android con Expo** que comparte la lógica central, las traducciones y el tema con la aplicación web mediante paquetes compartidos, para que ambas se mantengan sincronizadas.
+- **Localización en 42 idiomas.** Antes de cada versión, una prueba de contrato automatizada comprueba más de mil páginas públicas.
+- **Trabajo de lanzamiento**: ficha en Google Play, gráficos para la tienda, un video de demostración, analítica sin cookies y herramientas para denunciar contenido.
+
+## Decisiones que importaron
+
+- **Sin cuentas para los invitados.** Cada paso adicional hace perder invitados, así que la confirmación de asistencia se hace en el navegador con unos pocos toques.
+- **Una sola base de código para las reglas.** La web y el móvil leen de los mismos paquetes compartidos, así que una corrección en la lógica de las invitaciones llega a ambos.
+- **Un tono cálido y sencillo.** Los textos evitan las palabras grandilocuentes, lo que además mantiene la ficha de la tienda dentro de las normas de Google Play.
+
+## Dónde está ahora
+
+La aplicación web está en línea en [wishfora.com](https://www.wishfora.com). La app para Android está en pruebas cerradas en Google Play y hay una campaña de fiestas en marcha.

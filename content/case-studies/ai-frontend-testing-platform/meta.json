@@ -6,11 +6,19 @@
   "year": 2026,
   "clientLabel": {
     "en": "Concept · Figma",
-    "fr": "Concept · Figma"
+    "fr": "Concept · Figma",
+    "ar": "تصور · Figma",
+    "es": "Concepto · Figma",
+    "de": "Konzept · Figma",
+    "it": "Concept · Figma"
   },
   "role": {
-    "en": "Product and interface design",
-    "fr": "Design produit et interface"
+    "en": "Product concept and interface",
+    "fr": "Concept produit et interface",
+    "ar": "تصور المنتج والواجهة",
+    "es": "Concepto de producto e interfaz",
+    "de": "Produktkonzept und Oberfläche",
+    "it": "Concept di prodotto e interfaccia"
   },
   "services": [
     "Web apps, end to end"
@@ -38,37 +46,65 @@
   ],
   "title": {
     "en": "AI Frontend Testing Platform",
-    "fr": "Plateforme de test frontend assistée par IA"
+    "fr": "Plateforme de test frontend assistée par IA",
+    "ar": "منصة اختبار الواجهات الأمامية بالذكاء الاصطناعي",
+    "es": "Plataforma de pruebas frontend con IA",
+    "de": "KI-Plattform für Frontend-Tests",
+    "it": "AI Frontend Testing Platform"
   },
   "summary": {
     "en": "A multi-flow product surface for testing frontend states, capturing validation signals, and tightening the loop between UI review and AI-assisted execution.",
-    "fr": "Une surface produit multi-flux pour tester des états frontend, capturer des signaux de validation et resserrer la boucle entre revue UI et exécution assistée par IA."
+    "fr": "Une surface produit multi-flux pour tester des états frontend, capturer des signaux de validation et resserrer la boucle entre revue UI et exécution assistée par IA.",
+    "ar": "واجهة منتج متعددة المسارات لاختبار حالات الواجهة الأمامية والتقاط إشارات التحقق وتضييق الحلقة بين مراجعة الواجهة والتنفيذ بمساعدة الذكاء الاصطناعي.",
+    "es": "Una superficie de producto con varios flujos para probar estados del frontend, capturar señales de validación y acortar el ciclo entre la revisión de la interfaz y la ejecución asistida por IA.",
+    "de": "Eine Produktoberfläche mit mehreren Abläufen, um Frontend-Zustände zu testen, Validierungssignale zu erfassen und den Kreislauf zwischen UI-Review und KI-gestützter Ausführung zu verkürzen.",
+    "it": "Una superficie di prodotto multi-flusso per testare gli stati del frontend, raccogliere segnali di validazione e stringere il ciclo tra revisione dell'interfaccia ed esecuzione assistita dall'AI."
   },
   "outcomes": [
     {
       "label": {
         "en": "Format",
-        "fr": "Format"
+        "fr": "Format",
+        "ar": "الصيغة",
+        "es": "Formato",
+        "de": "Format",
+        "it": "Formato"
       },
       "value": {
         "en": "Figma concept",
-        "fr": "Concept Figma"
+        "fr": "Concept Figma",
+        "ar": "تصور في Figma",
+        "es": "Concepto en Figma",
+        "de": "Figma-Konzept",
+        "it": "Concept Figma"
       }
     },
     {
       "label": {
         "en": "Focus",
-        "fr": "Focus"
+        "fr": "Focus",
+        "ar": "التركيز",
+        "es": "Enfoque",
+        "de": "Fokus",
+        "it": "Focus"
       },
       "value": {
         "en": "Faster UI review",
-        "fr": "Revue UI plus rapide"
+        "fr": "Revue UI plus rapide",
+        "ar": "مراجعة أسرع للواجهة",
+        "es": "Revisión de interfaz más rápida",
+        "de": "Schnelleres UI-Review",
+        "it": "Revisione UI più rapida"
       }
     },
     {
       "label": {
         "en": "Led to",
-        "fr": "A mené à"
+        "fr": "A mené à",
+        "ar": "أدى إلى",
+        "es": "Dio lugar a",
+        "de": "Führte zu",
+        "it": "Ha portato a"
       },
       "value": "ViewportKit"
     }

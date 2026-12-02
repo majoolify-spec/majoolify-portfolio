@@ -6,7 +6,8 @@ import { InteractiveLayer } from "./interactive-layer";
 import { CapabilityGrid, ProfileCard, ProfileFacts } from "./profile-sections";
 import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
-import { localizeCopy, localizeText, type Locale } from "../lib/locale";
+import { fill, localizeCopy, localizeText, type Locale } from "../lib/locale";
+import { ui } from "../lib/ui-copy";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
 import { buildSiteJsonLd, serializeJsonLd } from "../lib/site-metadata";
 import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
@@ -28,7 +29,7 @@ type MarketingPageProps = {
 
 export function MarketingPage({ locale, site, home, caseStudies }: MarketingPageProps) {
   const { shipped, other } = splitCaseStudies(caseStudies);
-  const t = (en: string, fr: string) => (locale === "en" ? en : fr);
+  const copy = ui(locale);
 
   const siteJsonLd = buildSiteJsonLd(site, locale, shipped);
 
@@ -40,7 +41,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
   return (
     <main className="min-h-screen">
       <a href="#main-content" className="skip-link">
-        {t("Skip to content", "Aller au contenu")}
+        {copy.home.skipToContent}
       </a>
       <script
         type="application/ld+json"
@@ -73,7 +74,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
               </Link>
             </div>
             {shipped.length > 0 ? (
-              <ul className="mt-10 flex flex-wrap gap-2" aria-label={t("Live products", "Produits en ligne")}>
+              <ul className="mt-10 flex flex-wrap gap-2" aria-label={copy.home.liveProducts}>
                 {shipped.map((study) => (
                   <li key={study.slug}>
                     <a
@@ -129,7 +130,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
 
         {/* ---------- Stats ---------- */}
         {home.hero.stats.length > 0 ? (
-          <section aria-label={t("Studio in numbers", "Le studio en chiffres")} className="stat-band">
+          <section aria-label={copy.home.inNumbers} className="stat-band">
             {home.hero.stats.map((stat) => (
               <div key={stat.label}>
                 <p className="stat-value">{stat.value}</p>
@@ -144,7 +145,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
           <div className="profile-grid">
             <ProfileCard site={site} locale={locale} showAboutLink />
             <div>
-              <p className="section-kicker">{t("About me", "À propos de moi")}</p>
+              <p className="section-kicker">{copy.home.aboutMe}</p>
               <h2 id="about-me-title" className="section-title mt-5">
                 {localizeCopy(site.profile.headline, locale)}
               </h2>
@@ -160,13 +161,10 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
           <div id="skills" className="scroll-mt-28 pt-14">
             <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr] lg:items-end">
               <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-tight tracking-[-0.03em]">
-                {t("What I can do for your product", "Ce que je peux faire pour votre produit")}
+                {copy.home.skillsTitle}
               </h3>
               <p className="max-w-xl text-pretty leading-7 text-[var(--muted)]">
-                {t(
-                  "Eight disciplines I practise on live products, with the tools I use every week.",
-                  "Huit disciplines que je pratique sur des produits en ligne, avec les outils que j’utilise chaque semaine.",
-                )}
+                {copy.home.skillsIntro}
               </p>
             </div>
             <div className="mt-8">
@@ -225,7 +223,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
             {site.services.map((service, index) => (
               <article key={service.slug} className="service-card">
                 <p className="service-number">0{index + 1}</p>
-                <h3 className="mt-4 text-2xl font-bold tracking-[-0.025em]">{service.name}</h3>
+                <h3 className="mt-4 text-2xl font-bold tracking-[-0.025em]">{localizeCopy(service.name, locale)}</h3>
                 <p className="mt-3 text-pretty leading-7 text-[var(--muted)]">
                   {localizeCopy(service.summary, locale)}
                 </p>
@@ -286,7 +284,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
               </div>
               <p className="max-w-xl text-pretty leading-7 text-[var(--muted)]">{home.otherWork.intro}</p>
             </div>
-            <WorkShowcase locale={locale} caseStudies={other} showFilters={false} />
+            <WorkShowcase locale={locale} caseStudies={other} copy={copy.work} showFilters={false} />
           </section>
         ) : null}
 
@@ -318,6 +316,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
             </div>
             <ContactForm
               locale={locale}
+              labels={copy.contactForm}
               submitLabel={home.contact.submitLabel}
               successMessage={home.contact.formSuccess}
             />
@@ -343,6 +342,7 @@ function ShippedProduct({
   const liveUrl = study.publicLinks.liveUrl!;
   const caseStudyHref = `/${locale}/work/${study.slug}`;
   const title = localizeCopy(study.title, locale);
+  const copy = ui(locale).home;
 
   return (
     <article className={`product-row ${index % 2 === 1 ? "product-row--flip" : ""}`}>
@@ -401,11 +401,11 @@ function ShippedProduct({
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={`btn-magnetic ${BUTTON_PRIMARY}`}>
-            {locale === "en" ? "Visit" : "Visiter"} {hostnameOf(liveUrl)}
+            {fill(copy.visit, { host: hostnameOf(liveUrl) })}
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <Link href={caseStudyHref} className={`btn-magnetic ${BUTTON_ACCENT}`}>
-            {locale === "en" ? "Read the case study" : "Lire l’étude de cas"}
+            {copy.readCaseStudy}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
