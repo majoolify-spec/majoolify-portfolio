@@ -156,7 +156,7 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": id.organization,
         name: site.brand.name,
         legalName: site.brand.legalName,
@@ -169,7 +169,13 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
         email: site.contact.email,
         areaServed: "Worldwide",
         // The languages Ahmed works with clients in, not the languages the site is translated into.
-        availableLanguage: ["en", "fr"],
+        // availableLanguage is not a ProfessionalService property, so it lives on the ContactPoint.
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          email: site.contact.email,
+          availableLanguage: ["English", "French"],
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Tunis",
@@ -209,44 +215,118 @@ export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: Cas
   };
 }
 
-/** Case study as a CreativeWork; shipped products also describe the app itself. */
-export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: CaseStudyMeta) {
+/** The work index: a collection page whose ItemList enumerates the case studies listed on it. */
+export function buildWorkIndexJsonLd(site: SiteSettings, locale: Locale, studies: CaseStudyMeta[]) {
   const id = ids(site.seo.siteUrl);
-  const url = getCaseStudyUrl(site.seo.siteUrl, locale, meta.slug);
-  const title = localizeCopy(meta.title, locale);
-  const liveUrl = meta.privacy === "public" ? meta.publicLinks.liveUrl : undefined;
+  const url = toAbsoluteUrl(site.seo.siteUrl, `/${locale}/work`);
+  const name = ui(locale).chrome.footerWork;
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CreativeWork",
+        "@type": "CollectionPage",
+        "@id": `${url}#collection`,
+        url,
+        name,
+        inLanguage: locale,
+        isPartOf: { "@id": id.website },
+        mainEntity: { "@id": `${url}#list` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        name,
+        numberOfItems: studies.length,
+        itemListElement: studies.map((study, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: getCaseStudyUrl(site.seo.siteUrl, locale, study.slug),
+          name: localizeCopy(study.title, locale),
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.brand.name, item: getLocaleHomeUrl(site.seo.siteUrl, locale) },
+          { "@type": "ListItem", position: 2, name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Case study as an Article (with real publish/modify dates). A shipped product with a free plan also gets
+ * a Product with a 0 USD offer; it deliberately carries no rating or review, since there are none on this site.
+ */
+export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: CaseStudyMeta) {
+  const id = ids(site.seo.siteUrl);
+  const url = getCaseStudyUrl(site.seo.siteUrl, locale, meta.slug);
+  const title = localizeCopy(meta.title, locale);
+  const description = localizeCopy(meta.summary, locale);
+  const liveUrl = meta.privacy === "public" ? meta.publicLinks.liveUrl : undefined;
+  const pageImage = toAbsoluteUrl(site.seo.siteUrl, getOgImagePath(site, locale, meta.slug));
+  const author = {
+    "@type": "Person",
+    "@id": id.person,
+    name: site.brand.founder,
+    url: toAbsoluteUrl(site.seo.siteUrl, `/${locale}/about`),
+  };
+  const publisher = {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": id.organization,
+    name: site.brand.name,
+    url: site.seo.siteUrl,
+    logo: { "@type": "ImageObject", url: toAbsoluteUrl(site.seo.siteUrl, "/icons/icon-512.png") },
+    sameAs: socialProfiles(site),
+  };
+  const productImage = toAbsoluteUrl(site.seo.siteUrl, meta.icon ?? meta.previewMedia[0].src);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Article", "CreativeWork"],
         "@id": `${url}#case-study`,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
         name: title,
         headline: title,
-        description: localizeCopy(meta.summary, locale),
+        description,
         url,
         inLanguage: locale,
+        ...(meta.datePublished ? { datePublished: meta.datePublished } : {}),
+        ...(meta.dateModified ? { dateModified: meta.dateModified } : {}),
         dateCreated: String(meta.year),
         keywords: meta.stack.join(", "),
-        image: toAbsoluteUrl(site.seo.siteUrl, getOgImagePath(site, locale, meta.slug)),
+        image: pageImage,
+        // Inlined (not just @id refs) so the author and publisher resolve within this page's own JSON-LD.
+        author: author,
         creator: { "@id": id.person },
-        publisher: { "@id": id.organization },
+        publisher: publisher,
         isPartOf: { "@id": id.website },
-        ...(liveUrl
-          ? {
-              about: {
-                "@type": "SoftwareApplication",
-                name: title,
-                url: liveUrl,
-                applicationCategory: "WebApplication",
-                operatingSystem: "Web",
-                description: localizeCopy(meta.summary, locale),
-                author: { "@id": id.organization },
-              },
-            }
-          : {}),
+        ...(liveUrl && meta.hasFreePlan ? { about: { "@id": `${url}#product` } } : {}),
       },
+      ...(liveUrl && meta.hasFreePlan
+        ? [
+            {
+              "@type": "Product",
+              "@id": `${url}#product`,
+              name: title,
+              description,
+              image: productImage,
+              url: liveUrl,
+              brand: { "@type": "Brand", name: title },
+              offers: {
+                "@type": "Offer",
+                url: liveUrl,
+                price: "0",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+              },
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

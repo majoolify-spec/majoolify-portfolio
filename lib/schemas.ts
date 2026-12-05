@@ -187,6 +187,11 @@ export const caseStudyMetaSchema = z.object({
   featured: z.boolean(),
   order: z.number().int().optional(),
   year: z.number().int().positive(),
+  /** ISO dates (YYYY-MM-DD) for structured data; from the content's first and last git commits. */
+  datePublished: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  dateModified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /** The live product has a free plan, so its Product offer is priced 0 USD. */
+  hasFreePlan: z.boolean().optional(),
   clientLabel: localizableTextSchema,
   role: localizableTextSchema,
   icon: z.string().startsWith("/").optional(),

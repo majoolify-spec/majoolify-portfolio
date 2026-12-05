@@ -5,6 +5,8 @@
   "featured": true,
   "order": 1,
   "year": 2026,
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-12-02",
   "clientLabel": {
     "en": "Own product · web + Android",
     "fr": "Produit maison · web + Android",
@@ -163,5 +165,6 @@
   ],
   "publicLinks": {
     "liveUrl": "https://www.wishfora.com"
-  }
+  },
+  "hasFreePlan": true
 }
