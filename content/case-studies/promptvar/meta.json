@@ -5,6 +5,8 @@
   "featured": true,
   "order": 2,
   "year": 2026,
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-12-02",
   "clientLabel": {
     "en": "Own product · web + Chrome extension",
     "fr": "Produit maison · web + extension Chrome",
@@ -158,5 +160,6 @@
   ],
   "publicLinks": {
     "liveUrl": "https://promptvar.com"
-  }
+  },
+  "hasFreePlan": true
 }

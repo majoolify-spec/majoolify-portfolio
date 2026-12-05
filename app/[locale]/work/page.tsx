@@ -3,6 +3,7 @@ import { WorkIndexPage } from "../../../components/standalone-pages";
 import { getHomeContent, getSiteSettings, getVisibleCaseStudies, resolveLocale } from "../../../lib/content";
 import { isLocale, locales } from "../../../lib/locale";
 import { buildPublicPageMetadata } from "../../../lib/public-page-metadata";
+import { buildWorkIndexJsonLd, serializeJsonLd } from "../../../lib/site-metadata";
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -37,11 +38,19 @@ export default async function WorkPage({
   ]);
 
   return (
-    <WorkIndexPage
-      locale={resolvedLocale}
-      site={site}
-      home={home}
-      caseStudies={caseStudies}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildWorkIndexJsonLd(site, resolvedLocale, caseStudies)),
+        }}
+      />
+      <WorkIndexPage
+        locale={resolvedLocale}
+        site={site}
+        home={home}
+        caseStudies={caseStudies}
+      />
+    </>
   );
 }
