@@ -92,6 +92,7 @@ export const fr: UiCopy = {
     analyticsBody: [
       "Avec votre accord, Google Analytics dépose des cookies pour compter les visites et voir quelles pages sont lues. Il n’est jamais utilisé à des fins publicitaires, et rien ne se charge avant votre accord.",
       "Un compteur sans cookie (Umami) peut enregistrer les pages vues et les envois du formulaire de contact sans vous identifier. Il reste désactivé si vous refusez ci-dessous ou si votre navigateur envoie le signal Global Privacy Control.",
+      "Ahrefs Web Analytics, sans cookie et agrégé, mesure les visites sans cookies et sans vous identifier.",
     ],
   },
   caseStudy: {
@@ -132,7 +133,7 @@ export const fr: UiCopy = {
       "Études de cas Majoolify : Wishfora, PromptVar et ViewportKit, trois produits développés et lancés en 2026, ainsi que des concepts et prototypes.",
     servicesTitle: "Services",
     servicesDescription:
-      "Confiez à Majoolify, développeur full-stack, le développement d’applications web, d’extensions Chrome, d’apps mobiles Expo et de fonctions IA, du brief au lancement.",
+      "Confiez à Majoolify, développeur full-stack, vos apps web, extensions Chrome, apps mobiles Expo et fonctions IA, du brief au lancement.",
     contactTitle: "Contact",
     contactDescription:
       "Envoyez à Majoolify un brief court pour une application web, une extension Chrome ou une app mobile. Ahmed Majoul répond sous 24 heures.",
@@ -141,7 +142,7 @@ export const fr: UiCopy = {
       "Ahmed Majoul est développeur full-stack à Tunis : Next.js, React, Supabase, extensions Chrome, apps Expo, IA et SEO.",
     privacyTitle: "Confidentialité",
     privacyDescription:
-      "Comment Majoolify traite les informations du formulaire de contact et la mesure d’audience facultative.",
+      "Comment Majoolify traite les informations du formulaire de contact, la mesure d’audience facultative et la mesure agrégée sans cookies.",
     shippedProducts: "Produits lancés",
     manifestName: "Le studio logiciel de {founder}",
   },

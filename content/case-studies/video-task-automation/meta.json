@@ -51,12 +51,12 @@
     "it": "TaskClip"
   },
   "summary": {
-    "en": "A workspace that turns screen recordings into reviewable tasks, with a recording overlay, transcripts and a task board. Built as a working prototype in 20 languages, then paused to focus on the three launched products.",
-    "fr": "Un espace de travail qui transforme des enregistrements d’écran en tâches à valider, avec overlay d’enregistrement, transcriptions et tableau de tâches. Prototype fonctionnel en 20 langues, mis en pause pour se concentrer sur les trois produits lancés.",
-    "ar": "مساحة عمل تحوّل تسجيلات الشاشة إلى مهام قابلة للمراجعة، مع طبقة تسجيل ونصوص مفرّغة ولوحة مهام. بُني كنموذج أولي يعمل بـ 20 لغة، ثم أُوقف للتركيز على المنتجات الثلاثة المُطلقة.",
-    "es": "Un espacio de trabajo que convierte grabaciones de pantalla en tareas revisables, con capa de grabación, transcripciones y un tablero de tareas. Construido como prototipo funcional en 20 idiomas y luego pausado para concentrarse en los tres productos lanzados.",
-    "de": "Ein Workspace, der Bildschirmaufnahmen in prüfbare Aufgaben verwandelt, mit Aufnahme-Overlay, Transkripten und Aufgabenboard. Als funktionierender Prototyp in 20 Sprachen gebaut, dann pausiert, um sich auf die drei veröffentlichten Produkte zu konzentrieren.",
-    "it": "Uno spazio di lavoro che trasforma le registrazioni dello schermo in task da rivedere, con overlay di registrazione, trascrizioni e bacheca dei task. Sviluppato come prototipo funzionante in 20 lingue, poi messo in pausa per concentrarsi sui tre prodotti lanciati."
+    "en": "A workspace that turns screen recordings into reviewable tasks, with transcripts and a task board. A working prototype in 20 languages, now paused.",
+    "fr": "Un espace de travail qui transforme des enregistrements d’écran en tâches à valider, avec transcriptions et tableau. Prototype en 20 langues, en pause.",
+    "ar": "مساحة عمل تحوّل تسجيلات الشاشة إلى مهام قابلة للمراجعة، مع نصوص مفرّغة ولوحة مهام. نموذج أولي يعمل بـ 20 لغة، أُوقف حاليًا.",
+    "es": "Un espacio de trabajo que convierte grabaciones de pantalla en tareas revisables, con transcripciones y tablero. Prototipo en 20 idiomas, en pausa.",
+    "de": "Ein Workspace, der Bildschirmaufnahmen in prüfbare Aufgaben verwandelt, mit Transkripten und Aufgabenboard. Prototyp in 20 Sprachen, pausiert.",
+    "it": "Uno spazio di lavoro che trasforma registrazioni dello schermo in task da rivedere, con trascrizioni e bacheca. Prototipo in 20 lingue, in pausa."
   },
   "outcomes": [
     {

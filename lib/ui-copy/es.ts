@@ -92,6 +92,7 @@ export const es: UiCopy = {
     analyticsBody: [
       "Con su permiso, Google Analytics instala cookies para contar las visitas y ver qué páginas se leen. Nunca se usa con fines publicitarios y no se carga nada hasta que usted elige Permitir.",
       "Un contador sin cookies (Umami) puede registrar las vistas de página y los envíos del formulario de contacto sin identificarle. Permanece desactivado si usted rechaza más abajo o si su navegador envía Global Privacy Control.",
+      "Ahrefs Web Analytics, sin cookies y agregado, mide las visitas sin usar cookies y sin identificarle.",
     ],
   },
   caseStudy: {
@@ -132,7 +133,7 @@ export const es: UiCopy = {
       "Casos de estudio de Majoolify: Wishfora, PromptVar y ViewportKit, tres productos creados y lanzados en 2026, además de conceptos y prototipos.",
     servicesTitle: "Servicios",
     servicesDescription:
-      "Contrate a Majoolify, un desarrollador full-stack, para crear aplicaciones web, extensiones de Chrome, apps móviles con Expo y funciones de IA, del brief al lanzamiento.",
+      "Contrate a Majoolify, desarrollador full-stack, para apps web, extensiones de Chrome, apps con Expo y funciones de IA, del brief al lanzamiento.",
     contactTitle: "Contacto",
     contactDescription:
       "Envíe a Majoolify un brief breve para una aplicación web, una extensión de Chrome o una app móvil. Ahmed Majoul responde en un plazo de 24 horas.",

@@ -5,7 +5,7 @@ import { CapabilityGrid, ProfileCard, ProfileFacts } from "./profile-sections";
 import { AnalyticsConsentControls } from "./site-analytics";
 import { PublicFooter, PublicHeader } from "./site-chrome";
 import { WorkShowcase } from "./work-showcase";
-import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
+import { hostnameOf, liveHref, splitCaseStudies } from "../lib/case-study-order";
 import { fill, localizeCopy, localizeText, type Locale } from "../lib/locale";
 import { ui } from "../lib/ui-copy";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
@@ -269,7 +269,7 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
                 </div>
                 {study.publicLinks.liveUrl ? (
                   <a
-                    href={study.publicLinks.liveUrl}
+                    href={liveHref(study.publicLinks.liveUrl, locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${BUTTON_SECONDARY} w-fit`}

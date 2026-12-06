@@ -55,12 +55,12 @@
     "it": "AI Frontend Testing Platform"
   },
   "summary": {
-    "en": "A multi-flow product surface for testing frontend states, capturing validation signals, and tightening the loop between UI review and AI-assisted execution.",
-    "fr": "Une surface produit multi-flux pour tester des états frontend, capturer des signaux de validation et resserrer la boucle entre revue UI et exécution assistée par IA.",
+    "en": "A multi-flow product surface for testing frontend states, capturing validation signals, and tightening the loop between UI review and AI-assisted work.",
+    "fr": "Une interface multi-flux pour tester des états frontend, capturer des signaux de validation et resserrer la boucle entre revue UI et exécution par IA.",
     "ar": "واجهة منتج متعددة المسارات لاختبار حالات الواجهة الأمامية والتقاط إشارات التحقق وتضييق الحلقة بين مراجعة الواجهة والتنفيذ بمساعدة الذكاء الاصطناعي.",
-    "es": "Una superficie de producto con varios flujos para probar estados del frontend, capturar señales de validación y acortar el ciclo entre la revisión de la interfaz y la ejecución asistida por IA.",
-    "de": "Eine Produktoberfläche mit mehreren Abläufen, um Frontend-Zustände zu testen, Validierungssignale zu erfassen und den Kreislauf zwischen UI-Review und KI-gestützter Ausführung zu verkürzen.",
-    "it": "Una superficie di prodotto multi-flusso per testare gli stati del frontend, raccogliere segnali di validazione e stringere il ciclo tra revisione dell'interfaccia ed esecuzione assistita dall'AI."
+    "es": "Una interfaz con varios flujos para probar estados del frontend, capturar señales de validación y acortar el ciclo entre revisión de UI y ejecución con IA.",
+    "de": "Eine Oberfläche mit mehreren Abläufen, um Frontend-Zustände zu testen, Validierungssignale zu erfassen und UI-Review und KI-Ausführung enger zu verzahnen.",
+    "it": "Un'interfaccia multi-flusso per testare stati del frontend, raccogliere segnali di validazione e stringere il ciclo tra revisione UI ed esecuzione AI."
   },
   "outcomes": [
     {

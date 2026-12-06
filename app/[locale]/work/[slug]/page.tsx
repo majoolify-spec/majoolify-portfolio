@@ -14,7 +14,7 @@ import { ui } from "../../../../lib/ui-copy";
 import { getCaseStudyLanguageAlternates, getCaseStudyUrl, getOgLocale } from "../../../../lib/seo";
 import { buildCaseStudyJsonLd, ogImageEntries, serializeJsonLd } from "../../../../lib/site-metadata";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../../../../lib/ui-classes";
-import { hostnameOf } from "../../../../lib/case-study-order";
+import { hostnameOf, liveHref } from "../../../../lib/case-study-order";
 import { shouldShowAdminDashboardLink } from "../../../../lib/admin-environment";
 import { LocaleSwitch, PublicFooter } from "../../../../components/site-chrome";
 import { ThemeToggle } from "../../../../components/theme-toggle";
@@ -139,7 +139,7 @@ export default async function CaseStudyPage({
             </p>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               {!isRedacted && meta.publicLinks.liveUrl ? (
-                <a href={meta.publicLinks.liveUrl} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
+                <a href={liveHref(meta.publicLinks.liveUrl, resolvedLocale)} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
                   {fill(copy.home.visit, { host: hostnameOf(meta.publicLinks.liveUrl) })}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
