@@ -29,6 +29,16 @@ export function splitCaseStudies(studies: CaseStudyMeta[]) {
   return { shipped, other };
 }
 
+/** Links to a product's own locale root (e.g. wishfora.com/fr) so visitors skip its language redirect. */
+export function liveHref(url: string, locale: string) {
+  const parsed = new URL(url);
+  if (parsed.hostname.endsWith("wishfora.com") && /^\/(?:[a-z]{2})?\/?$/.test(parsed.pathname)) {
+    parsed.pathname = `/${locale}`;
+    return parsed.toString();
+  }
+  return url;
+}
+
 export function hostnameOf(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");
 }

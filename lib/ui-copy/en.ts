@@ -94,6 +94,7 @@ export const en = {
     analyticsBody: [
       "With your permission, Google Analytics sets cookies to count visits and see which pages are read. It is never used for advertising, and nothing loads until you choose Allow.",
       "A cookie-free counter (Umami) may record page views and contact-form submissions without identifying you. It stays off if you decline below or your browser sends Global Privacy Control.",
+      "Cookieless, aggregate Ahrefs Web Analytics measures visits without cookies and without identifying you.",
     ],
   },
   caseStudy: {
@@ -142,7 +143,7 @@ export const en = {
     aboutDescription:
       "Ahmed Majoul is a full-stack developer in Tunis: Next.js, React, Supabase, Chrome extensions, Expo apps, AI features and SEO.",
     privacyTitle: "Privacy",
-    privacyDescription: "How Majoolify handles contact-form information and optional, consent-based analytics.",
+    privacyDescription: "How Majoolify handles contact-form information, optional consent-based analytics and cookieless, aggregate visit measurement.",
     shippedProducts: "Shipped products",
     manifestName: "{founder}'s software studio",
   },

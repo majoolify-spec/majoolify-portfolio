@@ -49,9 +49,9 @@
     "it": "Strategy Game Design"
   },
   "summary": {
-    "en": "A strategy-game interface concept focused on readability, action hierarchy, and responsive HUD composition.",
+    "en": "A strategy-game interface concept focused on readability, action hierarchy and responsive HUD composition across desktop and mobile screens.",
     "fr": "Un concept d’interface de jeu de stratégie orienté lisibilité, hiérarchie d’action et composition HUD responsive.",
-    "ar": "تصور واجهة للعبة استراتيجية يركز على سهولة القراءة وتسلسل الإجراءات وتكوين HUD متجاوب.",
+    "ar": "تصور واجهة للعبة استراتيجية يركز على سهولة القراءة وتسلسل الإجراءات وتكوين HUD متجاوب يعمل على الشاشات الكبيرة والصغيرة.",
     "es": "Un concepto de interfaz para un juego de estrategia centrado en la legibilidad, la jerarquía de acciones y una composición de HUD adaptable.",
     "de": "Ein Oberflächenkonzept für ein Strategiespiel mit Fokus auf Lesbarkeit, Aktionshierarchie und responsive HUD-Gestaltung.",
     "it": "Un concept di interfaccia per un gioco di strategia, centrato su leggibilità, gerarchia delle azioni e composizione responsive dell'HUD."

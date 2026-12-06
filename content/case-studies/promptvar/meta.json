@@ -68,12 +68,12 @@
     "it": "PromptVar"
   },
   "summary": {
-    "en": "Reusable AI prompt templates with typed variables. A Chrome side panel fills the template and pastes the finished prompt into ChatGPT, Claude, Gemini or Perplexity.",
-    "fr": "Des templates de prompts IA réutilisables à variables typées. Un panneau latéral Chrome remplit le template et colle le prompt final dans ChatGPT, Claude, Gemini ou Perplexity.",
-    "ar": "قوالب أوامر ذكاء اصطناعي قابلة لإعادة الاستخدام بمتغيرات محددة الأنواع. لوحة جانبية في Chrome تملأ القالب وتلصق الأمر الجاهز في ChatGPT أو Claude أو Gemini أو Perplexity.",
-    "es": "Plantillas reutilizables de prompts de IA con variables tipadas. Un panel lateral de Chrome rellena la plantilla y pega el prompt terminado en ChatGPT, Claude, Gemini o Perplexity.",
-    "de": "Wiederverwendbare KI-Prompt-Vorlagen mit typisierten Variablen. Ein Chrome-Seitenpanel füllt die Vorlage aus und fügt den fertigen Prompt in ChatGPT, Claude, Gemini oder Perplexity ein.",
-    "it": "Template di prompt AI riutilizzabili con variabili tipizzate. Un pannello laterale di Chrome compila il template e incolla il prompt finito in ChatGPT, Claude, Gemini o Perplexity."
+    "en": "Reusable AI prompt templates with typed variables. A Chrome side panel fills them in and pastes the prompt into ChatGPT, Claude, Gemini or Perplexity.",
+    "fr": "Templates de prompts IA réutilisables à variables typées. Un panneau Chrome les remplit et colle le prompt dans ChatGPT, Claude, Gemini ou Perplexity.",
+    "ar": "قوالب أوامر ذكاء اصطناعي قابلة لإعادة الاستخدام بمتغيرات محددة. لوحة جانبية في Chrome تملؤها وتلصق الأمر في ChatGPT أو Claude أو Gemini أو Perplexity.",
+    "es": "Plantillas de prompts de IA con variables tipadas. Un panel lateral de Chrome las rellena y pega el prompt en ChatGPT, Claude, Gemini o Perplexity.",
+    "de": "KI-Prompt-Vorlagen mit typisierten Variablen. Ein Chrome-Seitenpanel füllt sie aus und fügt den Prompt in ChatGPT, Claude, Gemini oder Perplexity ein.",
+    "it": "Template di prompt AI riutilizzabili con variabili tipizzate. Un pannello Chrome li compila e incolla il prompt in ChatGPT, Claude, Gemini o Perplexity."
   },
   "outcomes": [
     {

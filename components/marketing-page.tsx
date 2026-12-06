@@ -10,7 +10,7 @@ import { fill, localizeCopy, localizeText, type Locale } from "../lib/locale";
 import { ui } from "../lib/ui-copy";
 import type { CaseStudyMeta, HomeContent, SiteSettings } from "../lib/schemas";
 import { buildSiteJsonLd, serializeJsonLd } from "../lib/site-metadata";
-import { hostnameOf, splitCaseStudies } from "../lib/case-study-order";
+import { hostnameOf, liveHref, splitCaseStudies } from "../lib/case-study-order";
 import { BUTTON_ACCENT, BUTTON_PRIMARY, BUTTON_SECONDARY, PANEL_SPACIOUS } from "../lib/ui-classes";
 
 const ContactForm = dynamic(
@@ -78,7 +78,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
                 {shipped.map((study) => (
                   <li key={study.slug}>
                     <a
-                      href={study.publicLinks.liveUrl}
+                      href={liveHref(study.publicLinks.liveUrl!, locale)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="chip min-h-11 gap-2 px-3 text-sm transition hover:border-[var(--border-strong)]"
@@ -400,7 +400,7 @@ function ShippedProduct({
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={`btn-magnetic ${BUTTON_PRIMARY}`}>
+          <a href={liveHref(liveUrl, locale)} target="_blank" rel="noopener noreferrer" className={`btn-magnetic ${BUTTON_PRIMARY}`}>
             {fill(copy.visit, { host: hostnameOf(liveUrl) })}
             <ArrowUpRight className="h-4 w-4" />
           </a>

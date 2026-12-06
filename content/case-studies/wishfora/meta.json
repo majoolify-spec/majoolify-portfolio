@@ -73,12 +73,12 @@
     "it": "Wishfora"
   },
   "summary": {
-    "en": "Digital invitations and greeting cards that open like real mail. Guests open an envelope, break the wax seal and RSVP in the browser, with no account needed.",
-    "fr": "Des invitations et cartes de vœux numériques qui s’ouvrent comme du vrai courrier. Les invités ouvrent l’enveloppe, brisent le sceau de cire et répondent dans le navigateur, sans créer de compte.",
+    "en": "Digital invitations and greeting cards that open like real mail. Guests open an envelope, break the wax seal and RSVP in the browser, no account needed.",
+    "fr": "Invitations et cartes de vœux numériques qui s’ouvrent comme du vrai courrier. Les invités ouvrent l’enveloppe, brisent le sceau et répondent sans compte.",
     "ar": "دعوات رقمية وبطاقات تهنئة تنفتح كالبريد الحقيقي. يفتح الضيوف الظرف ويكسرون ختم الشمع ويؤكدون الحضور في المتصفح، دون حاجة إلى حساب.",
-    "es": "Invitaciones y tarjetas de felicitación digitales que se abren como correo de verdad. Los invitados abren un sobre, rompen el sello de cera y confirman su asistencia en el navegador, sin necesidad de cuenta.",
-    "de": "Digitale Einladungen und Grußkarten, die sich wie echte Post öffnen. Gäste öffnen einen Umschlag, brechen das Wachssiegel und sagen im Browser zu, ohne Konto.",
-    "it": "Inviti digitali e biglietti d'auguri che si aprono come vera posta. Gli ospiti aprono una busta, rompono il sigillo di ceralacca e confermano la presenza dal browser, senza bisogno di un account."
+    "es": "Invitaciones y tarjetas digitales que se abren como correo de verdad. Los invitados abren el sobre, rompen el sello de cera y confirman sin crear cuenta.",
+    "de": "Digitale Einladungen und Grußkarten, die sich wie echte Post öffnen. Gäste öffnen den Umschlag, brechen das Wachssiegel und sagen ohne Konto zu.",
+    "it": "Inviti digitali e biglietti d'auguri che si aprono come vera posta. Gli ospiti aprono la busta, rompono il sigillo di ceralacca e rispondono senza account."
   },
   "outcomes": [
     {
@@ -164,7 +164,7 @@
     }
   ],
   "publicLinks": {
-    "liveUrl": "https://www.wishfora.com"
+    "liveUrl": "https://www.wishfora.com/en"
   },
   "hasFreePlan": true
 }

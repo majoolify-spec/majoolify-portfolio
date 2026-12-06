@@ -92,6 +92,7 @@ export const de: UiCopy = {
     analyticsBody: [
       "Mit Ihrer Erlaubnis setzt Google Analytics Cookies, um Besuche zu zählen und zu sehen, welche Seiten gelesen werden. Es wird nie für Werbung genutzt, und bis Sie Zulassen wählen, wird nichts geladen.",
       "Ein cookiefreier Zähler (Umami) kann Seitenaufrufe und Kontaktformular-Einsendungen erfassen, ohne Sie zu identifizieren. Er bleibt aus, wenn Sie unten ablehnen oder Ihr Browser Global Privacy Control sendet.",
+      "Das cookielose, aggregierte Ahrefs Web Analytics misst Besuche ohne Cookies und ohne Sie zu identifizieren.",
     ],
   },
   caseStudy: {
@@ -132,7 +133,7 @@ export const de: UiCopy = {
       "Fallstudien von Majoolify: Wishfora, PromptVar und ViewportKit, drei 2026 gebaute und veröffentlichte Produkte, dazu Konzepte und Prototypen.",
     servicesTitle: "Leistungen",
     servicesDescription:
-      "Beauftragen Sie Majoolify, einen Full-Stack-Entwickler, für Web-Apps, Chrome-Erweiterungen, Expo-Mobile-Apps und KI-Funktionen, vom Briefing bis zum Launch.",
+      "Beauftragen Sie Majoolify, Full-Stack-Entwickler, für Web-Apps, Chrome-Erweiterungen, Expo-Apps und KI-Funktionen, vom Briefing bis zum Launch.",
     contactTitle: "Kontakt",
     contactDescription:
       "Schicken Sie Majoolify ein kurzes Projektbriefing für eine Web-App, Chrome-Erweiterung oder Mobile App. Ahmed Majoul antwortet innerhalb von 24 Stunden.",
@@ -140,7 +141,7 @@ export const de: UiCopy = {
     aboutDescription:
       "Ahmed Majoul ist Full-Stack-Entwickler in Tunis: Next.js, React, Supabase, Chrome-Erweiterungen, Expo-Apps, KI-Funktionen und SEO.",
     privacyTitle: "Datenschutz",
-    privacyDescription: "Wie Majoolify Informationen aus dem Kontaktformular und optionale, einwilligungsbasierte Analytics handhabt.",
+    privacyDescription: "Wie Majoolify Informationen aus dem Kontaktformular, optionale einwilligungsbasierte Analytics und die cookielose, aggregierte Besuchsmessung handhabt.",
     shippedProducts: "Veröffentlichte Produkte",
     manifestName: "Das Softwarestudio von {founder}",
   },

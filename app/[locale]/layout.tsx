@@ -51,6 +51,8 @@ export default async function LocaleRootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Ahrefs Web Analytics is cookieless and aggregate, so it loads without the consent gate. */}
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="3n9Sgo6v+za/VSsHYTe0NA" async />
       </head>
       <body className="min-h-full">
         {children}

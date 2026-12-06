@@ -67,12 +67,12 @@
     "it": "ViewportKit"
   },
   "summary": {
-    "en": "Full-page screenshots at several device widths, in light and dark mode, from one click. Compare captures over time to spot layout changes before your users do.",
-    "fr": "Des captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en un clic. Comparez les captures dans le temps pour repérer les changements de mise en page avant vos utilisateurs.",
+    "en": "Full-page screenshots at several device widths, in light and dark mode, in one click. Compare captures over time to catch layout changes early.",
+    "fr": "Captures pleine page à plusieurs largeurs, en mode clair et sombre, en un clic. Comparez-les dans le temps pour repérer les changements de mise en page.",
     "ar": "لقطات كاملة للصفحة بعدة عروض أجهزة، في الوضعين الفاتح والداكن، بنقرة واحدة. قارن اللقطات عبر الزمن لاكتشاف تغيّر التخطيط قبل مستخدميك.",
-    "es": "Capturas de página completa en varios anchos de dispositivo, en modo claro y oscuro, con un solo clic. Compare las capturas a lo largo del tiempo para detectar cambios de diseño antes que sus usuarios.",
-    "de": "Ganzseitige Screenshots in mehreren Gerätebreiten, im hellen und dunklen Modus, mit einem Klick. Vergleichen Sie Aufnahmen im Zeitverlauf und erkennen Sie Layoutänderungen, bevor Ihre Nutzer sie sehen.",
-    "it": "Screenshot a pagina intera a più larghezze di dispositivo, in modalità chiara e scura, con un solo clic. Confronta le acquisizioni nel tempo per individuare i cambiamenti di layout prima dei tuoi utenti."
+    "es": "Capturas de página completa en varios anchos, en modo claro y oscuro, con un clic. Compárelas en el tiempo para detectar cambios de diseño a tiempo.",
+    "de": "Ganzseitige Screenshots in mehreren Gerätebreiten, hell und dunkel, mit einem Klick. Im Zeitverlauf vergleichen und Layoutänderungen früh erkennen.",
+    "it": "Screenshot a pagina intera a più larghezze, in modalità chiara e scura, con un clic. Confrontali nel tempo per individuare i cambiamenti di layout."
   },
   "outcomes": [
     {
