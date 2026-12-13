@@ -41,6 +41,8 @@ describe("numbers", () => {
   test("does not compare visitors with a time before they were counted", () => {
     const visits = (from: number) => ({ people: people({ visitors: [{ date: addDays(TODAY, -from), count: 4 }, { date: addDays(TODAY, -1), count: 5 }] }) });
     expect(compare(visits(10), "visitors", ["Wishfora"], addDays(TODAY, -1), 7)).toEqual({ now: 5, before: null });
+    // The log began today: nobody was counted yet, which is not zero visitors.
+    expect(compare({ people: people({ visitors: [{ date: TODAY, count: 4 }] }) }, "visitors", ["Wishfora"], addDays(TODAY, -1), 7)).toEqual({ now: null, before: null });
     expect(compare(visits(14), "visitors", ["Wishfora"], addDays(TODAY, -1), 7)).toEqual({ now: 5, before: 4 });
   });
 

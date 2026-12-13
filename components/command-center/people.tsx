@@ -7,7 +7,8 @@ import { Empty, Legend, Logo, logoOf, money, percent, whole, type View } from ".
 import { TrendCard } from "./trend-card";
 
 export function People({ view }: { view: View }) {
-  const totals = view.saved.sources.people?.data?.products.filter((item) => view.products.includes(item.product));
+  const data = view.saved.sources.people?.data?.products;
+  const totals = data && view.products.flatMap((product) => data.filter((item) => item.product === product));
   return (
     <>
       <TrendCard view={view} title="People, day by day" measures={["joined", "uses", "visitors"]} />
@@ -70,7 +71,7 @@ function Steps({ totals }: { totals: ProductTotals }) {
           <li key={name}>
             <span>{name}</span>
             <span>
-              <b>{whole(value)}</b> {i > 0 && people > 0 && <span className="cc-mut cc-sm">{percent(value / people)}</span>}
+              <b>{whole(value)}</b> {i > 0 && people > 0 && value > 0 && <span className="cc-mut cc-sm">{percent(value / people)}</span>}
             </span>
             <span className="cc-meter">
               <i style={{ width: `${people ? (value / people) * 100 : 0}%` }} />
@@ -116,8 +117,10 @@ function Earned({ view }: { view: View }) {
     <section className="cc-card">
       <h2 className="cc-h">Earned each month</h2>
       <p className="cc-mut cc-sm">What Paddle leaves you after tax, fees and refunds.</p>
-      <Legend products={view.products} />
-      <div className="cc-months">
+      {months.some((month) => month.total) ? (
+        <>
+          <Legend products={view.products} />
+          <div className="cc-months">
         {months.map(({ month, parts, total }) => (
           <div key={month} className="cc-month" tabIndex={0} aria-label={`${month}: ${money(total, data.currency)}`}>
             <strong>{money(total, data.currency)}</strong>
@@ -136,7 +139,11 @@ function Earned({ view }: { view: View }) {
             </div>
           </div>
         ))}
-      </div>
+          </div>
+        </>
+      ) : (
+        <p className="cc-empty">No sales in the last 6 months. The first one draws the chart.</p>
+      )}
       <ul className="cc-nums">
         <li>
           <b>{money(monthlyIncome(sources, view.products), data.currency)}</b>

@@ -48,3 +48,15 @@ test("a failed read keeps the last good numbers", async () => {
   const { sources } = await refresh(false, NOW);
   expect(sources.email).toMatchObject({ data: { days }, okAt: "2026-12-13T06:00:00.000Z", error: "Brevo answered with an error (500)" });
 });
+
+test("a submission goes live when its store shows the version, and is saved", async () => {
+  const submission = { id: "a", product: "PromptVar", place: "Firefox", version: "1.4.3", note: null, state: "review", since: "2026-12-12" };
+  const stores = [{ product: "PromptVar", store: "Firefox", version: "1.4.3", users: 0, rating: null, ratings: 0, url: "" }];
+  const fresh = "2026-12-13T08:59:00.000Z";
+  before = { sources: { submissions: { data: [submission] }, stores: { data: { stores }, okAt: fresh, triedAt: fresh, error: null } }, readings: [], notes: [], done: [] };
+  const saved = await refresh(false, NOW);
+  const live = { ...submission, state: "live", since: "2026-12-13" };
+  expect(saved.submissions).toEqual([live]);
+  expect(saved.sources).not.toHaveProperty("submissions");
+  expect(saves.find((save) => save.body.p_id === "submissions")?.body.p_record).toEqual({ data: [live] });
+});

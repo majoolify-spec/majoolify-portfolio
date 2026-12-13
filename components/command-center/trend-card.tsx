@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { compare, isWeekly, lastDay, lowerIsBetter, MEASURES, series, type Measure } from "../../lib/command-center/insights";
+import { isWeekly, lastDay, lowerIsBetter, MEASURES, series, type Measure } from "../../lib/command-center/insights";
 import { TrendChart } from "./charts";
-import { Delta, Empty, Legend, shortDay, show, Switch, whole, type View } from "./parts";
+import { Empty, Legend, shortDay, show, Switch, whole, type View } from "./parts";
 
 const SPANS = [
   { id: 28, name: "28 days" },
@@ -45,45 +45,6 @@ function Controls({ trend, measures }: { trend: ReturnType<typeof useTrend>; mea
   );
 }
 
-/** One measure at a time: the total, each product's part, and how it moved day by day. */
-export function Hero({ view }: { view: View }) {
-  const trend = useTrend(view, "impressions");
-  const { measure, days, last } = trend;
-  const { sources } = view.saved;
-  const all = compare(sources, measure, view.products, last, days);
-  return (
-    <section className="cc-hero" aria-label="Progress">
-      <div>
-        <h2>
-          {MEASURES[measure].title}, last {days} days
-        </h2>
-        <p className="cc-big">{show(measure, all.now)}</p>
-        <Delta measure={measure} value={all} />
-        {all.before !== null && <span className="cc-mut cc-sm"> against the {days} days before</span>}
-        {view.products.length > 1 && (
-          <ul className="cc-split">
-            {view.products.map((product) => {
-              const part = compare(sources, measure, [product], last, days);
-              return (
-                <li key={product} data-p={product}>
-                  <i className="cc-dot" />
-                  <span>{product}</span>
-                  <b>{show(measure, part.now)}</b>
-                  <Delta measure={measure} value={part} />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-      <div style={{ minWidth: 0 }}>
-        <Controls trend={trend} measures={Object.keys(MEASURES) as Measure[]} />
-        <Plot view={view} trend={trend} height={320} />
-      </div>
-    </section>
-  );
-}
-
 export function TrendCard({ view, title, measures }: { view: View; title: string; measures: readonly Measure[] }) {
   const trend = useTrend(view, measures[0]);
   return (
@@ -91,7 +52,8 @@ export function TrendCard({ view, title, measures }: { view: View; title: string
       <h2 className="cc-h" style={{ marginBottom: 14 }}>
         {title}
       </h2>
-      <Controls trend={trend} measures={measures} />
+      {/* Nothing to switch between before the source has answered. */}
+      {view.saved.sources[MEASURES[measures[0]].source]?.data && <Controls trend={trend} measures={measures} />}
       <Legend products={trend.lines.map((line) => line.product)} />
       <Plot view={view} trend={trend} height={300} />
     </section>
