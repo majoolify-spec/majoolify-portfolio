@@ -202,7 +202,9 @@ function checksOf(view: View): Check[] {
     return [bounced >= 3 ? "warn" : "ok", bounced ? `${bounced} did not arrive` : "All arrived"];
   });
   add("Automations", "github", sources.github?.data, ({ runs }) => {
-    const failed = runs.filter((run) => mine(run) && ["failure", "timed_out", "startup_failure"].includes(run.conclusion)).length;
+    const recent = runs.filter(mine);
+    if (!recent.length) return ["off", "None ran in 7 days"];
+    const failed = recent.filter((run) => ["failure", "timed_out", "startup_failure"].includes(run.conclusion)).length;
     return [failed ? "warn" : "ok", failed ? `${failed} failing` : "All working"];
   });
   add("Vercel bill", "bill", sources.bill?.data, ({ usage }) => [usage >= USAGE_BUDGET ? "bad" : usage >= USAGE_BUDGET * 0.8 ? "warn" : "ok", `${money(usage)} of ${money(USAGE_BUDGET)}`]);

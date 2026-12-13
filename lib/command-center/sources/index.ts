@@ -19,7 +19,7 @@ export const READERS: { [K in SourceId]: () => Promise<SourceData[K]> } = {
   bill: () => readBill(),
   email: readEmail,
   bing: readBing,
-  github: readGithub,
+  github: () => readGithub(),
   websites: readWebsites,
   stores: readStores,
   storeVisits: readStoreVisits,

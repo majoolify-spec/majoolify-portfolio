@@ -118,12 +118,18 @@ test("Brevo, Bing, GitHub and Product Hunt", async () => {
   answer({
     "api.brevo.com": { reports: [{ date: "2026-12-12", requests: 10, delivered: 8, hardBounces: 1, softBounces: 1, blocked: 0, uniqueOpens: 4 }] },
     "ssl.bing.com": (url: string) => ({ d: url.includes("wishfora") ? [{ Date: "/Date(1765440000000-0800)/", Clicks: 1, Impressions: 7 }] : [] }),
-    "api.github.com": { workflow_runs: [{ ...run, conclusion: "success" }, { ...run, conclusion: "failure" }] },
+    "api.github.com": {
+      workflow_runs: [
+        { ...run, conclusion: "success" },
+        { ...run, conclusion: "failure" },
+        { ...run, workflow_id: 2, name: "Moved elsewhere", conclusion: "failure", created_at: "2026-12-06T08:59:00Z" },
+      ],
+    },
     "api.producthunt.com": { data: { viewer: { user: { madePosts: { edges: [{ node: { name: "ViewportKit 2.0", votesCount: 5, commentsCount: 1, featuredAt: null, createdAt: "2026-12-14T08:00:00Z", url: "https://ph" } }, { node: { name: "Something else" } }] } } } } },
   });
   expect((await readEmail()).days).toEqual([{ date: "2026-12-12", sent: 10, delivered: 8, bounced: 2, opened: 4 }]);
   expect((await readBing()).days).toEqual([{ date: "2025-12-11", product: "Wishfora", clicks: 1, impressions: 7 }]);
-  expect((await readGithub()).runs).toEqual([{ product: "Wishfora", name: "Verify", conclusion: "success", createdAt: "2026-12-12T00:00:00Z", url: "https://github.com/x" }]);
+  expect((await readGithub(NOW)).runs).toEqual([{ product: "Wishfora", name: "Verify", conclusion: "success", createdAt: "2026-12-12T00:00:00Z", url: "https://github.com/x" }]);
   expect((await readLaunches()).launches).toMatchObject([{ product: "ViewportKit", date: "2026-12-14", votes: 5 }]);
 });
 
