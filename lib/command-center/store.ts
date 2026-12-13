@@ -2,23 +2,38 @@ import "server-only";
 import { isDevelopmentAdminEnvironment } from "../admin-environment";
 import { callDatabase, hasDatabase } from "./database";
 import { sampleSaved } from "./sample";
-import { EMPTY_SAVED, type Note, type Reading, type Saved, type SourceId, type SourceRecord } from "./types";
+import { EMPTY_SAVED, type Note, type Reading, type Saved, type SourceId, type SourceRecord, type Submission } from "./types";
 
 /** Without a database, local development shows made-up numbers kept in memory. */
 export const usesSampleData = () => isDevelopmentAdminEnvironment() && !hasDatabase("WISHFORA");
 const memory = globalThis as typeof globalThis & { __commandCenter?: Saved };
 const sample = () => (memory.__commandCenter ??= sampleSaved());
 
+/** Submissions are kept as one more record beside the sources, so the database needs no new table. */
+const SUBMISSIONS = "submissions";
+
 export async function loadSaved(): Promise<Saved> {
   if (usesSampleData()) return structuredClone(sample());
   // Before the database is set up, the other sources are still shown, read anew each time.
   if (!hasDatabase("WISHFORA")) return EMPTY_SAVED;
-  return { ...EMPTY_SAVED, ...(await callDatabase<Partial<Saved>>("WISHFORA", "command_center_load")) };
+  const answer = await callDatabase<Partial<Saved> & { sources?: Record<string, unknown> }>("WISHFORA", "command_center_load");
+  const { [SUBMISSIONS]: kept, ...sources } = answer.sources ?? {};
+  return { ...EMPTY_SAVED, ...answer, sources, submissions: (kept as { data?: Submission[] } | undefined)?.data ?? [] };
 }
 
 export async function saveSource(id: SourceId, record: SourceRecord): Promise<void> {
   if (!hasDatabase("WISHFORA")) return;
   await callDatabase("WISHFORA", "command_center_save_source", { p_id: id, p_record: record });
+}
+
+/** Changes the list as it is in the database right now, so a slow refresh cannot undo what the owner just did. */
+export async function changeSubmissions(change: (items: Submission[]) => Submission[]): Promise<Submission[]> {
+  const before = (await loadSaved()).submissions;
+  const items = change(before);
+  if (JSON.stringify(items) === JSON.stringify(before)) return before;
+  if (usesSampleData()) sample().submissions = items;
+  else if (hasDatabase("WISHFORA")) await callDatabase("WISHFORA", "command_center_save_source", { p_id: SUBMISSIONS, p_record: { data: items } });
+  return items;
 }
 
 export async function saveReadings(rows: Reading[]): Promise<void> {

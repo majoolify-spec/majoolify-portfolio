@@ -1,7 +1,7 @@
 import "server-only";
 import { SITES } from "../config";
 import { addDays, daysUpTo, toDay } from "../days";
-import { fetchJson, postJson } from "../http";
+import { fetchJson, postJson, SourceError } from "../http";
 import { PRODUCTS, type Product, type SearchData, type SearchRow } from "../types";
 import { googleToken } from "./google";
 
@@ -15,6 +15,15 @@ export async function readSearch(now = Date.now()): Promise<SearchData> {
   const today = toDay(now);
 
   const perProduct = await Promise.all(PRODUCTS.map(async (product) => {
+    try {
+      return await readProduct(product);
+    } catch (error) {
+      if (error instanceof SourceError && error.status === 403) throw new SourceError("Google has not let this page read your Search Console yet. Add its reader address as a restricted user of all three sites", 403);
+      throw error;
+    }
+  }));
+
+  async function readProduct(product: Product) {
     const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(`sc-domain:${SITES[product].domain}`)}`;
     const ask = async (dimension: string, days: number, rowLimit: number) =>
       (await fetchJson<{ rows?: Row[] }>("Search Console", `${base}/searchAnalytics/query`, postJson({ startDate: addDays(today, -days), endDate: today, dimensions: [dimension], rowLimit, dataState: "final" }, headers))).rows ?? [];
@@ -25,7 +34,7 @@ export async function readSearch(now = Date.now()): Promise<SearchData> {
       fetchJson<{ sitemap?: { path: string; errors?: string; warnings?: string }[] }>("Search Console", `${base}/sitemaps`, { headers }),
     ]);
     return { product, days, terms, pages, sitemaps: sitemaps.sitemap ?? [] };
-  }));
+  }
 
   // Google leaves out days without any view: fill them with zeros up to the newest published day.
   const last = perProduct.flatMap((item) => item.days.map((row) => row.keys[0])).sort().at(-1);

@@ -1,10 +1,11 @@
 import "server-only";
 import { missingKeys, SOURCE_IDS, SOURCES } from "./config";
-import { toDay } from "./days";
+import { localToday, toDay } from "./days";
 import { SourceError } from "./http";
 import { READERS } from "./sources";
-import { loadSaved, saveReadings, saveSource, usesSampleData } from "./store";
-import type { PeopleData, Reading, Saved, SourceId, SourceRecord, StoreData } from "./types";
+import { changeSubmissions, loadSaved, saveReadings, saveSource, usesSampleData } from "./store";
+import { isBuilding, settle } from "./submissions";
+import type { PeopleData, Reading, Saved, SourceId, SourceRecord, StoreData, VercelData } from "./types";
 
 const MINUTE = 60_000;
 /** "Refresh now" reads everything again, except the bill, which is large and changes once a day. */
@@ -12,7 +13,9 @@ const FORCED: Partial<Record<SourceId, number>> = { bill: 60 };
 
 export function isDue(id: SourceId, record: SourceRecord | undefined, now: number, force = false) {
   if (!record) return true;
-  const minutes = force ? (FORCED[id] ?? 1) : SOURCES[id].minutes;
+  // A running build is over in a few minutes, so it is followed closely.
+  const building = id === "vercel" && isBuilding(record.data as VercelData | null);
+  const minutes = force ? (FORCED[id] ?? 1) : building ? 1 : SOURCES[id].minutes;
   // A failed read is tried again sooner than the next normal one.
   const wait = record.error ? Math.min(minutes, 15) : minutes;
   return now - Date.parse(record.triedAt) >= wait * MINUTE;
@@ -63,9 +66,11 @@ export async function refresh(force = false, now = Date.now()): Promise<Saved> {
     }),
   );
   await saveReadings(readings);
+  const sources = { ...saved.sources, ...Object.fromEntries(records) };
   return {
     ...saved,
-    sources: { ...saved.sources, ...Object.fromEntries(records) },
+    sources,
+    submissions: await changeSubmissions((items) => settle(items, sources, localToday(new Date(now)))),
     readings: [...saved.readings.filter((old) => !readings.some((row) => sameReading(row, old))), ...readings],
   };
 }

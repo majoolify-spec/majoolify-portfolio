@@ -160,23 +160,3 @@ export function TrendChart({ label, lines, format, tick: formatTick = format, he
     </>
   );
 }
-
-/** A small line without axes, next to the number it explains. */
-export function Spark({ line, height = 64 }: { line: Series; height?: number }) {
-  const [box, width] = useWidth(300);
-  const highest = Math.max(1, ...line.points.map((point) => point.value ?? 0));
-  const x = (i: number) => 5 + (i / Math.max(1, line.points.length - 1)) * (width - 10);
-  const y = (value: number) => 6 + (1 - value / highest) * (height - 8);
-  const last = line.points.length - 1;
-  const path = pathOf(line.points, x, y);
-  const end = line.points[last]?.value;
-  return (
-    <div ref={box} className="cc-chart" style={{ height }} data-p={line.product} aria-hidden="true">
-      <svg viewBox={`0 0 ${width} ${height}`} height={height}>
-        {line.points.every((point) => point.value !== null) && <path className="area" d={`${path}L${x(last)} ${height}L${x(0)} ${height}Z`} />}
-        <path className="line" d={path} />
-        {end !== null && end !== undefined && <circle className="end" cx={x(last)} cy={y(end)} r={4.5} />}
-      </svg>
-    </div>
-  );
-}

@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { ReactNode } from "react";
-import { SITES } from "../../lib/command-center/config";
 import { isAverage, lowerIsBetter, type Comparison, type Measure } from "../../lib/command-center/insights";
 import { PRODUCTS, type Product, type Saved, type Scope, type SourceId } from "../../lib/command-center/types";
+import type { TabId } from "./tabs";
 
 /** Everything a tab needs to draw itself. */
 export type View = {
@@ -14,6 +14,10 @@ export type View = {
   products: readonly Product[];
   missing: Record<SourceId, string[]>;
   openConnections: () => void;
+  open: (tab: TabId, anchor?: string) => void;
+  choose: (scope: Scope) => void;
+  /** True for what belongs to the chosen product, or to every product. */
+  concerns: (item: { product: Scope }) => boolean;
 };
 
 export const logoOf = (product: Scope) => (product === "All" ? "majoolify.svg" : `${product.toLowerCase()}.webp`);
@@ -81,20 +85,12 @@ export function Empty({ view, source, children }: { view: View; source: SourceId
       <strong>{waiting ? "Not connected yet" : record?.error ? "No answer yet" : "Nothing here yet"}</strong>
       {waiting ? (
         <>
-          Waiting for a key. <button onClick={view.openConnections}>See what is needed</button>
+          Waiting for access. <button onClick={view.openConnections}>See what is needed</button>
         </>
       ) : (
         (record?.error ?? children ?? "Press Refresh to read it now.")
       )}
     </div>
-  );
-}
-
-export function OpenSite({ product }: { product: Product }) {
-  return (
-    <a className="cc-mut cc-sm" href={SITES[product].url} target="_blank" rel="noreferrer">
-      Open site ↗
-    </a>
   );
 }
 

@@ -1,4 +1,4 @@
-import type { Product, Scope, SourceId } from "./types";
+import type { Place, Product, Scope, SourceId } from "./types";
 
 export const SITES: Record<Product, { domain: string; url: string; firstUse: string; uses: string; people: string }> = {
   Wishfora: { domain: "wishfora.com", url: "https://www.wishfora.com", firstUse: "Sent a card", uses: "Cards sent", people: "Card makers" },
@@ -18,10 +18,12 @@ export const SOURCES: Record<SourceId, { name: string; keys: string[]; minutes: 
   bing: { name: "Bing Webmaster Tools", keys: ["BING_WEBMASTER_KEY"], minutes: 720 },
   github: { name: "GitHub", keys: ["GITHUB_READ_TOKEN", "COMMAND_CENTER_GITHUB_REPOS"], minutes: 60 },
   websites: { name: "Your websites", keys: [], minutes: 5 },
-  stores: { name: "Extension stores", keys: [], minutes: 720 },
+  stores: { name: "Extension stores", keys: [], minutes: 60 },
   storeVisits: { name: "Google Analytics", keys: ["GOOGLE_SERVICE_ACCOUNT", "COMMAND_CENTER_GA_PROPERTIES"], minutes: 720 },
   money: { name: "Paddle", keys: ["PADDLE_READ_KEY", "COMMAND_CENTER_PADDLE_PRODUCTS"], minutes: 60 },
   launches: { name: "Product Hunt", keys: ["PRODUCT_HUNT_TOKEN"], minutes: 60 },
+  chromeReviews: { name: "Chrome store reviews", keys: ["GOOGLE_SERVICE_ACCOUNT", "COMMAND_CENTER_CHROME_PUBLISHER"], minutes: 60 },
+  playReviews: { name: "Google Play reviews", keys: ["GOOGLE_SERVICE_ACCOUNT", "COMMAND_CENTER_PLAY_TRACKS"], minutes: 60 },
 };
 export const SOURCE_IDS = Object.keys(SOURCES) as SourceId[];
 
@@ -30,10 +32,20 @@ export const missingKeys = (id: SourceId, env: NodeJS.ProcessEnv = process.env) 
 /** Monthly Vercel usage the owner accepts on top of the plan, in dollars: $20 included credit plus $5. */
 export const USAGE_BUDGET = 25;
 
-export const EXTENSIONS: { product: Product; chrome: string; firefox?: string }[] = [
-  { product: "PromptVar", chrome: "hinpbadooelepegdadnaiankdhpcfkni", firefox: "promptvar-prompt-side-panel" },
-  { product: "ViewportKit", chrome: "fcbfmeclbgcidcjnjlbhpggcjpdeijbc" },
+export const EXTENSIONS: { product: Product; chrome: string; edge: string; firefox?: string }[] = [
+  { product: "PromptVar", chrome: "hinpbadooelepegdadnaiankdhpcfkni", edge: "ildjfldbcgennjenopgndcpmiginhgob", firefox: "promptvar-prompt-side-panel" },
+  { product: "ViewportKit", chrome: "fcbfmeclbgcidcjnjlbhpggcjpdeijbc", edge: "fbmmmgdmhabiccgdkmcfbmpkelblbdde" },
 ];
+
+/** Where versions are sent. `days` is how long a review usually takes at most, before it is worth asking. */
+export const PLACES: Record<Place, { name: string; icon: string; url?: string; days: number }> = {
+  Chrome: { name: "Chrome Web Store", icon: "googlechrome.svg", url: "https://chrome.google.com/webstore/devconsole", days: 5 },
+  Edge: { name: "Edge Add-ons", icon: "microsoftedge.svg", url: "https://partner.microsoft.com/en-us/dashboard/microsoftedge/overview", days: 10 },
+  Firefox: { name: "Firefox Add-ons", icon: "firefoxbrowser.svg", url: "https://addons.mozilla.org/en-US/developers/addons", days: 5 },
+  "Google Play": { name: "Google Play", icon: "googleplay.svg", url: "https://play.google.com/console/", days: 7 },
+  "Product Hunt": { name: "Product Hunt", icon: "producthunt.svg", url: "https://www.producthunt.com/my/products", days: 7 },
+  Other: { name: "Somewhere else", icon: "majoolify.svg", days: 14 },
+};
 
 export type PageLink = { name: string; group: string; product: Scope; icon: string; url: string; note: string };
 const searchConsole = (domain: string) => `https://search.google.com/search-console?resource_id=sc-domain%3A${domain}`;
