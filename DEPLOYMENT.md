@@ -65,6 +65,10 @@ Do not set development-only toggles in production:
 - `NEXT_PUBLIC_*` values are inlined at build time: redeploy after changing them.
 - After deploy, submit `https://majoolify.com/sitemap.xml` in Search Console.
 
+## 4c) Command center (optional, locked while unset)
+
+`/command-center` and its hourly timer in `vercel.json` need the keys listed in `command-center/README.md`.
+
 ## 5) Deploy
 
 1. Connect repo to Vercel.

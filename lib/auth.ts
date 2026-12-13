@@ -1,8 +1,11 @@
+import { randomBytes } from "node:crypto";
 import type { Session } from "next-auth";
 import NextAuth, { getServerSession, type NextAuthOptions } from "next-auth";
 import GitHubProvider from "next-auth/providers/github";
+import GoogleProvider from "next-auth/providers/google";
 import { cookies } from "next/headers";
 import { isDevelopmentAdminEnvironment, isProductionEnvironment } from "./admin-environment";
+import { COMMAND_CENTER_PATH, isOwnerEmail, ownerEmailFromSignIn } from "./command-center/owner";
 
 const ADMIN_BYPASS_COOKIE = "majoolify-admin-bypass";
 
@@ -21,25 +24,53 @@ function canUseGitHubProvider() {
   return Boolean(process.env.GITHUB_ID && process.env.GITHUB_SECRET && process.env.AUTH_SECRET);
 }
 
+/** Google sign-in exists only for the command center. */
+export function canUseGoogleProvider() {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.AUTH_SECRET);
+}
+
+// This repository is public: a fixed fallback in production would let anyone forge a session.
+const fallbackSecret = isProductionEnvironment() ? randomBytes(32).toString("hex") : "development-auth-secret";
+
 export const authOptions: NextAuthOptions = {
-  secret: process.env.AUTH_SECRET || "development-auth-secret",
+  secret: process.env.AUTH_SECRET || fallbackSecret,
   session: { strategy: "jwt" },
-  providers: canUseGitHubProvider()
-    ? [
-        GitHubProvider({
-          clientId: process.env.GITHUB_ID || "",
-          clientSecret: process.env.GITHUB_SECRET || "",
-        }),
-      ]
-    : [],
+  providers: [
+    ...(canUseGitHubProvider()
+      ? [
+          GitHubProvider({
+            clientId: process.env.GITHUB_ID || "",
+            clientSecret: process.env.GITHUB_SECRET || "",
+          }),
+        ]
+      : []),
+    ...(canUseGoogleProvider()
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID || "",
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+            authorization: { params: { scope: "openid email", prompt: "select_account" } },
+          }),
+        ]
+      : []),
+  ],
   callbacks: {
-    async jwt({ token, profile }) {
-      if (profile && "login" in profile) {
-        token.githubLogin = String(profile.login);
+    async signIn({ account, profile }) {
+      if (account?.provider !== "google") return true;
+      return isOwnerEmail(ownerEmailFromSignIn(account, profile)) || `${COMMAND_CENTER_PATH}?denied=1`;
+    },
+    async jwt({ token, account, profile }) {
+      if (account) {
+        // A new sign-in starts clean: one account never adds to what another was allowed.
+        token.githubLogin = account.provider === "github" && profile && "login" in profile ? String(profile.login) : undefined;
+        token.ownerEmail = ownerEmailFromSignIn(account, profile) ?? undefined;
       }
       return token;
     },
     async session({ session, token }) {
+      if (session.user) {
+        session.user.ownerEmail = token.ownerEmail;
+      }
       if (session.user && typeof token.githubLogin === "string") {
         session.user.githubLogin = token.githubLogin;
       }

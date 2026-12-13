@@ -19,6 +19,7 @@ Agency-first portfolio for **Majoolify** (Ahmed Majoul), built with Next.js App 
 - `/admin` backoffice
 - `/admin/case-studies/[slug]` case-study editor
 - `/api/contact` inquiry endpoint
+- `/command-center` private dashboard for one Google account (see `command-center/README.md`)
 
 ## Content structure
 
