@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
-export default async function CommandCenterPage({ searchParams }: PageProps<"/command-center">) {
+export default async function CommandCenterPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   if (!(await isOwner())) return <SignIn ready={signInReady()} denied={one(query.denied) === "1"} />;
 
