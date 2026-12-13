@@ -8,6 +8,7 @@ declare module "next-auth" {
       email?: string | null;
       image?: string | null;
       githubLogin?: string;
+      ownerEmail?: string;
     };
   }
 }
@@ -15,5 +16,6 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
   interface JWT {
     githubLogin?: string;
+    ownerEmail?: string;
   }
 }

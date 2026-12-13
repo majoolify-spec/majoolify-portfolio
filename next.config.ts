@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  async headers() {
+    // The private dashboard: never indexed, never framed, never kept in a cache.
+    return ["/command-center", "/api/command-center/:path*"].map((source) => ({
+      source,
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Cache-Control", value: "private, no-store" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+      ],
+    }));
+  },
   async redirects() {
     return [
       // There is no root page: each locale has its own root layout with the right <html lang>.
