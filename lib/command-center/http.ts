@@ -37,6 +37,8 @@ export async function fetchText(name: string, url: string, init: RequestInit = {
 
 export async function fetchJson<T>(name: string, url: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
   const text = await fetchText(name, url, init, timeoutMs);
+  // Supabase answers a function that returns nothing with 204 and no text at all.
+  if (!text) return null as T;
   try {
     return JSON.parse(text) as T;
   } catch {
