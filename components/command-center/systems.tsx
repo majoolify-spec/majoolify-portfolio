@@ -3,14 +3,9 @@
 import { SOURCE_IDS, SOURCES, USAGE_BUDGET } from "../../lib/command-center/config";
 import { addDays } from "../../lib/command-center/days";
 import { SOURCE_ICONS } from "../../lib/command-center/insights";
-import type { Scope } from "../../lib/command-center/types";
+import type { SourceId } from "../../lib/command-center/types";
 import { ago, Empty, Logo, logoOf, money, whole, type View } from "./parts";
 
-const DEPLOY: Record<string, { text: string; tone: string }> = {
-  READY: { text: "Live", tone: "ok" },
-  ERROR: { text: "Failed", tone: "bad" },
-  BLOCKED: { text: "Blocked", tone: "bad" },
-};
 const RUN: Record<string, { text: string; tone: string }> = {
   success: { text: "Passed", tone: "ok" },
   failure: { text: "Failed", tone: "bad" },
@@ -20,91 +15,81 @@ const RUN: Record<string, { text: string; tone: string }> = {
 
 export function Systems({ view }: { view: View }) {
   const { sources } = view.saved;
-  const mine = (item: { product: Scope }) => view.scope === "All" || item.product === "All" || item.product === view.scope;
-  const sites = sources.websites?.data?.sites.filter(mine);
-  const vercel = sources.vercel?.data;
-  const runs = sources.github?.data?.runs.filter(mine);
+  const sites = sources.websites?.data?.sites.filter(view.concerns);
+  const failures = sources.vercel?.data?.failures;
   return (
     <>
-      <div className="cc-three">
-        {sites?.map((site) => {
-          const deploy = vercel?.deploys.find((item) => item.product === site.product);
-          const failures = vercel?.failures?.filter((row) => row.product === site.product).reduce((sum, row) => sum + row.count, 0);
-          const state = deploy && (DEPLOY[deploy.state] ?? { text: "Building", tone: "warn" });
-          return (
-            <section className="cc-card" key={site.name}>
-              <h2 className="cc-h">
-                <Logo file={logoOf(site.product)} />
-                {site.name}
-              </h2>
-              <p className="cc-row" style={{ marginTop: 14 }}>
-                <span className={`cc-pill ${site.ok ? "ok" : "bad"}`}>{site.ok ? "Open" : "Down"}</span>
-                {site.ok && <span className="cc-mut cc-sm">answered in {(site.ms / 1000).toFixed(1)} s</span>}
-              </p>
-              <ul className="cc-list">
-                {deploy && state && (
-                  <li>
-                    <div>
-                      <strong>Last deploy</strong>
-                      <span className="cc-mut cc-sm">{ago(deploy.createdAt, view.now)}</span>
-                    </div>
-                    <span className={`cc-pill ${state.tone}`}>{state.text}</span>
-                  </li>
-                )}
-                {failures !== undefined && (
-                  <li>
-                    <div>
-                      <strong>Broken requests</strong>
-                      <span className="cc-mut cc-sm">in 7 days</span>
-                    </div>
-                    <span className={`cc-pill ${failures ? "warn" : "ok"}`}>{whole(failures)}</span>
-                  </li>
-                )}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-      {!sites && <Empty view={view} source="websites" />}
-
-      <div className="cc-two cc-sec">
-        <Bill view={view} />
-        <Email view={view} />
-      </div>
-
-      <section className="cc-card cc-sec">
-        <h2 className="cc-h">
-          <Logo file="github.svg" size="s" />
-          Automations
-        </h2>
-        {runs?.length ? (
+      {sites ? (
+        <section className="cc-card">
+          <h2 className="cc-h">Websites</h2>
           <ul className="cc-list">
-            {runs.map((run) => {
-              const state = RUN[run.conclusion] ?? { text: "Skipped", tone: "" };
+            {sites.map((site) => {
+              const broken = failures?.filter((row) => row.product === site.product).reduce((sum, row) => sum + row.count, 0);
               return (
-                <li key={run.product + run.name}>
-                  <Logo file={logoOf(run.product)} size="s" />
+                <li key={site.name}>
+                  <Logo file={logoOf(site.product)} />
                   <div>
-                    <strong>{run.name}</strong>
-                    <span className="cc-mut cc-sm">{ago(run.createdAt, view.now)}</span>
+                    <strong>{site.name}</strong>
+                    <span className="cc-mut cc-sm">
+                      {site.ok ? `Answered in ${(site.ms / 1000).toFixed(1)} s` : site.status ? `Answered with error ${site.status}` : "Did not answer"}
+                      {broken !== undefined && `, ${broken ? `${whole(broken)} broken ${broken === 1 ? "request" : "requests"}` : "no broken requests"} in 7 days`}
+                    </span>
                   </div>
-                  <span className={`cc-pill ${state.tone}`}>{state.text}</span>
-                  <a className="cc-btn" href={run.url} target="_blank" rel="noreferrer">
-                    Open
-                  </a>
+                  <span className={`cc-pill ${site.ok ? "ok" : "bad"}`}>{site.ok ? "Open" : "Down"}</span>
                 </li>
               );
             })}
           </ul>
-        ) : (
-          <Empty view={view} source="github">
-            No automation has finished in the last 7 days.
-          </Empty>
-        )}
-      </section>
+        </section>
+      ) : (
+        <Empty view={view} source="websites" />
+      )}
+
+      <div className="cc-two cc-sec">
+        <Automations view={view} />
+        <div className="cc-stack">
+          <Email view={view} />
+          <Bill view={view} />
+        </div>
+      </div>
 
       <Connections view={view} />
     </>
+  );
+}
+
+function Automations({ view }: { view: View }) {
+  const runs = view.saved.sources.github?.data?.runs.filter(view.concerns);
+  return (
+    <section className="cc-card">
+      <h2 className="cc-h">
+        <Logo file="github.svg" size="s" />
+        Automations
+      </h2>
+      {runs?.length ? (
+        <ul className="cc-list">
+          {runs.map((run) => {
+            const state = RUN[run.conclusion] ?? { text: "Skipped", tone: "" };
+            return (
+              <li key={run.product + run.name}>
+                <Logo file={logoOf(run.product)} size="s" />
+                <div>
+                  <strong>{run.name}</strong>
+                  <span className="cc-mut cc-sm">{ago(run.createdAt, view.now)}</span>
+                </div>
+                <a className={`cc-pill ${state.tone}`} href={run.url} target="_blank" rel="noreferrer" aria-label={`${run.name}: ${state.text}. Open it on GitHub`}>
+                  {state.text}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <Empty view={view} source="github">
+          No automation has finished in the last 7 days.
+        </Empty>
+      )}
+    </section>
   );
 }
 
@@ -138,7 +123,7 @@ function Bill({ view }: { view: View }) {
               </tr>
             </thead>
             <tbody>
-              {bill.services.map((service) => (
+              {bill.services.slice(0, 5).map((service) => (
                 <tr key={service.name}>
                   <td>{service.name}</td>
                   <td>${service.cost.toFixed(2)}</td>
@@ -196,40 +181,52 @@ function Email({ view }: { view: View }) {
   );
 }
 
-/** Where every number comes from, when it was last read, and which keys are still missing. */
+/** Where every number comes from, when it was last read, and which keys are still missing. Problems first. */
 function Connections({ view }: { view: View }) {
+  const isFine = (id: SourceId) => !view.missing[id].length && Boolean(view.saved.sources[id]?.okAt) && !view.saved.sources[id]?.error;
+  const list = (ids: SourceId[]) => (
+    <ul className="cc-list">
+      {ids.map((id) => (
+        <Connection key={id} id={id} view={view} />
+      ))}
+    </ul>
+  );
+  const fine = SOURCE_IDS.filter(isFine);
+  const other = SOURCE_IDS.filter((id) => !isFine(id));
   return (
     <section className="cc-card cc-sec" id="connections">
       <h2 className="cc-h">Where the numbers come from</h2>
-      <p className="cc-mut">This page only reads. The keys live in your Vercel project settings and are never sent to the browser.</p>
-      <ul className="cc-list">
-        {SOURCE_IDS.map((id) => {
-          const record = view.saved.sources[id];
-          const missing = view.missing[id];
-          const state = missing.length ? { text: "Needs a key", tone: "" } : record?.error ? { text: "No answer", tone: "bad" } : record?.okAt ? { text: "Live", tone: "ok" } : { text: "Not read yet", tone: "" };
-          return (
-            <li key={id}>
-              <Logo file={SOURCE_ICONS[id]} />
-              <div>
-                <strong>{SOURCES[id].name}</strong>
-                <span className="cc-mut cc-sm">
-                  {missing.length ? (
-                    <>
-                      Missing: <code>{missing.join(", ")}</code>
-                    </>
-                  ) : (
-                    <>
-                      {record?.okAt ? `Read ${ago(record.okAt, view.now)}` : "Nothing read yet"}
-                      {record?.error && `. ${record.error}`}
-                    </>
-                  )}
-                </span>
-              </div>
-              <span className={`cc-pill ${state.tone}`}>{state.text}</span>
-            </li>
-          );
-        })}
-      </ul>
+      {other.length ? list(other) : <p className="cc-mut">All {fine.length} sources answer.</p>}
+      {fine.length > 0 && (
+        <details>
+          <summary>Working ({fine.length})</summary>
+          {list(fine)}
+        </details>
+      )}
     </section>
+  );
+}
+
+function Connection({ id, view }: { id: SourceId; view: View }) {
+  const record = view.saved.sources[id];
+  const missing = view.missing[id];
+  const state = missing.length ? { text: "Not set up", tone: "" } : record?.error ? { text: "No answer", tone: "bad" } : record?.okAt ? { text: "Works", tone: "ok" } : { text: "Not read yet", tone: "" };
+  return (
+    <li>
+      <Logo file={SOURCE_ICONS[id]} />
+      <div>
+        <strong>{SOURCES[id].name}</strong>
+        <span className="cc-mut cc-sm">
+          {missing.length ? (
+            <>
+              Add <code>{missing.join(", ")}</code> in the Vercel project settings
+            </>
+          ) : (
+            [record?.okAt ? `Read ${ago(record.okAt, view.now)}` : "Nothing read yet", record?.error].filter(Boolean).join(". ")
+          )}
+        </span>
+      </div>
+      <span className={`cc-pill ${state.tone}`}>{state.text}</span>
+    </li>
   );
 }

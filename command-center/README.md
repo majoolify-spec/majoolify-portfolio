@@ -6,9 +6,10 @@ A private dashboard at `/command-center` for Wishfora, PromptVar and ViewportKit
 
 - `lib/command-center/sources/` reads each service through its official API. Only the Chrome store has none, so its public page is read.
 - The page shows the saved numbers at once, then reads whatever is out of date. Vercel's timer (`vercel.json`) does the same every hour. A failed read keeps the last good numbers and says so.
-- Saved numbers, reminders and ticks live in a private schema (`command_center`) in the Wishfora database.
+- Submissions are written down on the Releases tab. A Chrome, Edge or Firefox line turns live when the public store page shows that version. With the two review keys below, Chrome and Google Play also report "in review" and "refused" by themselves.
+- Saved numbers, submissions, reminders and ticks live in a private schema (`command_center`) in the Wishfora database.
 - Product totals are counted inside each database by `command-center/*.sql`. Those functions check a token and return totals only: no names, emails or content. The site holds no key that can read customer records.
-- `lib/command-center/insights.ts` holds the rules behind "Needs you now", "Later this week" and "Going well".
+- `lib/command-center/insights.ts` holds the rules behind "To do" and "Going well", `lib/command-center/submissions.ts` those for submissions and deploys.
 - `npm run dev` shows made-up numbers when no database is set.
 
 ## Access
@@ -27,6 +28,8 @@ A private dashboard at `/command-center` for Wishfora, PromptVar and ViewportKit
 | Sign-in | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client with the redirect address `https://<domain>/api/auth/callback/google` |
 | Search Console, Analytics | `GOOGLE_SERVICE_ACCOUNT` | The JSON key of a Google service account, added as a restricted user of each property |
 | Analytics | `COMMAND_CENTER_GA_PROPERTIES` | `{"PromptVar":"<property number>"}` |
+| Chrome store reviews | `COMMAND_CENTER_CHROME_PUBLISHER` | The publisher number from the Chrome developer dashboard. Add the service account there under Account, and turn on the Chrome Web Store API in its Google Cloud project |
+| Google Play reviews | `COMMAND_CENTER_PLAY_TRACKS` | `{"Wishfora":"package.name/track"}`. Invite the service account in Play Console with view-only access, and turn on the Google Play Android Developer API |
 | Databases | `WISHFORA_SUPABASE_URL`, `WISHFORA_SUPABASE_KEY`, `PROMPTVAR_SUPABASE_URL`, `PROMPTVAR_SUPABASE_KEY` | The project address and its public (publishable) key, never the secret one |
 | Vercel | `VERCEL_API_TOKEN`, `VERCEL_TEAM_ID` | A token limited to the team |
 | Vercel | `COMMAND_CENTER_VERCEL_PROJECTS` | `{"Wishfora":"prj_…","All":"prj_…"}`, where "All" is this site |

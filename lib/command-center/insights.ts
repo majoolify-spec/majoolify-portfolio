@@ -1,7 +1,8 @@
 /* Turns the saved numbers into what the page shows. Pure functions, shared by server and browser. */
-import { LINKS, SITES, SOURCES, SOURCE_IDS, USAGE_BUDGET } from "./config";
+import { LINKS, PLACES, SITES, SOURCES, SOURCE_IDS, USAGE_BUDGET } from "./config";
 import { addDays, daysBetween, daysUpTo, toDay } from "./days";
-import { PRODUCTS, type Note, type Product, type Saved, type Scope, type SourceId, type Sources } from "./types";
+import { compareVersions, hasFailed, newestDeploys } from "./submissions";
+import { PRODUCTS, type Note, type Product, type Saved, type Scope, type SourceId, type Sources, type Submission } from "./types";
 
 // ---- Series --------------------------------------------------------------
 
@@ -73,10 +74,16 @@ export function compare(sources: Sources, measure: Measure, products: readonly P
   if (measure === "visitors") {
     // The log of visits is young: comparing with days before it began would always look like growth.
     const first = (sources.people?.data?.products ?? []).filter((item) => products.includes(item.product) && item.visitors).map((item) => item.visitors![0]?.date ?? last);
-    if (!first.length || first.some((date) => date > addDays(start, -days))) return { now, before: null };
+    // Before its first full day the log knows nothing, which is not the same as nobody came.
+    if (!first.length || first.every((date) => date > last)) return { now: null, before: null };
+    if (first.some((date) => date > addDays(start, -days))) return { now, before: null };
   }
   return { now, before: total(sources, measure, products, addDays(start, -days), addDays(start, -1)) };
 }
+
+/** The first day any of these products counted its visitors. */
+export const countedSince = (sources: Sources, products: readonly Product[]) =>
+  (sources.people?.data?.products ?? []).flatMap((item) => (products.includes(item.product) && item.visitors?.[0] ? [item.visitors[0].date] : [])).sort()[0] ?? null;
 
 // ---- Alerts --------------------------------------------------------------
 
@@ -97,6 +104,23 @@ export const SOURCE_ICONS: Record<SourceId, string> = {
   storeVisits: "googleanalytics.svg",
   money: "paddle.svg",
   launches: "producthunt.svg",
+  chromeReviews: "googlechrome.svg",
+  playReviews: "googleplay.svg",
+};
+/** The page where a silent source can be looked at. */
+const SOURCE_LINKS: Partial<Record<SourceId, string>> = {
+  search: "Search Console: Wishfora",
+  people: "Supabase",
+  vercel: "Vercel",
+  bill: "Vercel",
+  email: "Brevo",
+  bing: "Bing Webmaster Tools",
+  github: "GitHub",
+  storeVisits: "Google Analytics",
+  money: "Paddle",
+  launches: "Product Hunt",
+  chromeReviews: "Chrome Web Store",
+  playReviews: "Google Play Console",
 };
 
 const link = (name: string) => LINKS.find((item) => item.name === name)?.url;
@@ -106,6 +130,8 @@ function sum(values: number[]) {
 const whole = (value: number) => Math.round(value).toLocaleString("en-US");
 const count = (value: number, one: string, many = `${one}s`) => `${whole(value)} ${Math.round(value) === 1 ? one : many}`;
 const money = (value: number) => `$${value.toFixed(2)}`;
+
+const BROKEN_RUNS = ["failure", "timed_out", "startup_failure"];
 
 /** Monday of the week: a ticked alert stays quiet for that week, then returns if the problem is still there. */
 export const weekOf = (day: string) => addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
@@ -129,8 +155,7 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
     });
   }
 
-  for (const deploy of sources.vercel?.data?.deploys ?? []) {
-    if (deploy.state !== "ERROR" && deploy.state !== "BLOCKED") continue;
+  for (const deploy of newestDeploys(sources.vercel?.data).filter(hasFailed)) {
     add("deploy", {
       level: "now",
       product: deploy.product,
@@ -140,6 +165,17 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
       button: "Open the log",
       link: deploy.url || link("Vercel"),
     });
+  }
+
+  for (const item of saved.submissions) {
+    const place = PLACES[item.place];
+    const what = `${item.product === "All" ? "" : `${item.product} `}${item.version}`;
+    const days = daysBetween(item.since, today);
+    const base = { product: item.product, icon: place.icon, button: "Open the dashboard", link: place.url };
+    const note = item.note ? `${item.note}. ` : "";
+    if (item.state === "rejected") add(`rejected-${item.id}`, { ...base, level: "now", title: `${place.name} refused ${what}`, detail: `${note}The reason is in its dashboard. Fix it and send it again.` });
+    if (item.state === "ready") add(`ready-${item.id}`, { ...base, level: "week", title: `Send ${what} to ${place.name}`, detail: `${note}It is ready and waits for you.` });
+    if (item.state === "review" && days > place.days) add(`slow-${item.id}`, { ...base, level: "week", title: `${what} is still in review at ${place.name}`, detail: `Sent ${days} days ago. ${place.days} days is usually the longest. Look for a message there.` });
   }
 
   for (const product of PRODUCTS) {
@@ -206,16 +242,19 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
       });
     }
 
-    const versions = (sources.stores?.data?.stores ?? []).filter((row) => row.product === product && row.version);
-    if (new Set(versions.map((row) => row.version)).size > 1) {
-      add("versions", {
+    const listed = (sources.stores?.data?.stores ?? []).flatMap((row) => (row.product === product && row.version ? [{ ...row, version: row.version }] : []));
+    const newest = listed.map((row) => row.version).sort(compareVersions).at(-1);
+    for (const row of listed) {
+      // A version that is already on its way has its own line.
+      if (!newest || compareVersions(row.version, newest) >= 0 || saved.submissions.some((item) => isOnItsWay(item, row))) continue;
+      add(`behind-${row.store}`, {
         level: "watch",
         product,
-        icon: "googlechrome.svg",
-        title: `${product} has different versions in the stores`,
-        detail: `${versions.map((row) => `${row.store} has ${row.version}`).join(", ")}.`,
-        button: "Open the Chrome store",
-        link: link("Chrome Web Store"),
+        icon: PLACES[row.store].icon,
+        title: `${PLACES[row.store].name} has an older ${product}`,
+        detail: `It has ${row.version}, the newest is ${newest}.`,
+        button: "Open the dashboard",
+        link: PLACES[row.store].url,
       });
     }
   }
@@ -226,18 +265,24 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
     add("bounced", { level: "week", product: "All", icon: "brevo.svg", title: `${whole(bounced)} emails did not arrive this week`, detail: "Too many of these and mail services start to treat you as spam.", button: "Open Brevo", link: link("Brevo") });
   }
 
-  const failed = (sources.github?.data?.runs ?? []).filter((run) => ["failure", "timed_out", "startup_failure"].includes(run.conclusion));
-  for (const product of new Set(failed.map((run) => run.product))) {
-    const runs = failed.filter((run) => run.product === product);
-    const one = runs.length === 1;
+  const failed = (sources.github?.data?.runs ?? []).filter((run) => BROKEN_RUNS.includes(run.conclusion));
+  const projects = [...new Set(failed.map((run) => run.product))];
+  if (failed.length) {
+    const names = (product: Scope) => failed.filter((run) => run.product === product).map((run) => run.name).join(", ");
+    const one = failed.length === 1;
+    // Failures in several projects at once have one cause and need one look, not one line each.
     add("github", {
       level: "week",
-      product,
+      product: projects.length === 1 ? projects[0] : "All",
       icon: "github.svg",
-      title: one ? `The automation “${runs[0].name}” fails` : `${runs.length} automations fail`,
-      detail: one ? "Its newest run on the main branch did not pass." : `${runs.map((run) => run.name).join(", ")}.`,
+      title: one ? `The automation “${failed[0].name}” fails` : `${failed.length} automations fail${projects.length > 1 ? ` in ${projects.length} projects` : ""}`,
+      detail: one
+        ? "Its newest run on the main branch did not pass."
+        : projects.length > 1
+          ? `${projects.map((product) => `${product === "All" ? "Majoolify" : product}: ${names(product)}`).join(". ")}. When projects stop together, GitHub is often out of free minutes or waiting for a payment.`
+          : `${names(projects[0])}.`,
       button: "Open GitHub",
-      link: runs[0].url,
+      link: failed[0].url,
     });
   }
 
@@ -245,7 +290,7 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
     const record = sources[id];
     // One missed read is normal. A source that never answered, or not for a day, is not.
     if (!record?.error || (record.okAt && now - Date.parse(record.okAt) < 86_400_000)) continue;
-    add(`source-${id}`, { level: "week", product: "All", icon: SOURCE_ICONS[id], title: `No new numbers from ${SOURCES[id].name}`, detail: `${record.error}.` });
+    add(`source-${id}`, { level: "week", product: "All", icon: SOURCE_ICONS[id], title: `No new numbers from ${SOURCES[id].name}`, detail: `${record.error}.`, button: "Open it", link: link(SOURCE_LINKS[id] ?? "") });
   }
 
   for (const note of saved.notes) {
@@ -257,10 +302,40 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
   return alerts;
 }
 
+const isOnItsWay = (item: Submission, row: { product: Scope; store: string; version: string }) =>
+  item.product === row.product && item.place === row.store && item.state !== "live" && compareVersions(item.version, row.version) > 0;
+
 function noteTiming(days: number | null) {
   if (days === null) return "Your own reminder.";
   if (days < -1) return `Was due ${-days} days ago.`;
   return { "-1": "Was due yesterday.", "0": "Today.", "1": "Tomorrow." }[String(days)] ?? `In ${days} days.`;
+}
+
+export type Check = { state: "ok" | "warn" | "bad"; text: string };
+
+/** What runs behind the sites, worst first. A source without an answer is left out: it says nothing about health. */
+export function checkSystems({ sources }: Saved, today: string, concerns: (item: { product: Scope }) => boolean): Check[] {
+  const checks: Check[] = [];
+  const runs = sources.github?.data?.runs.filter(concerns);
+  if (runs) {
+    const failed = runs.filter((run) => BROKEN_RUNS.includes(run.conclusion)).length;
+    checks.push(failed ? { state: "warn", text: `${count(failed, "automation")} ${failed === 1 ? "fails" : "fail"}` } : { state: "ok", text: "Automations work" });
+  }
+  const failures = sources.vercel?.data?.failures;
+  if (failures) {
+    const broken = sum(failures.filter(concerns).map((row) => row.count));
+    // A handful of broken requests in a week is normal for any site.
+    checks.push({ state: broken >= 50 ? "bad" : broken >= 10 ? "warn" : "ok", text: `${count(broken, "broken request")} this week` });
+  }
+  const mail = sources.email?.data?.days.filter((day) => day.date > addDays(today, -7));
+  if (mail) {
+    const bounced = sum(mail.map((day) => day.bounced));
+    checks.push({ state: bounced >= 3 ? "warn" : "ok", text: `${count(bounced, "email")} did not arrive` });
+  }
+  const usage = sources.bill?.data?.usage;
+  if (usage !== undefined) checks.push({ state: usage >= USAGE_BUDGET ? "bad" : usage >= USAGE_BUDGET * 0.8 ? "warn" : "ok", text: `Vercel usage is ${money(usage)} of ${money(USAGE_BUDGET)}` });
+  const order = { bad: 0, warn: 1, ok: 2 };
+  return checks.sort((a, b) => order[a.state] - order[b.state]);
 }
 
 export function findWins(saved: Saved, today: string): Win[] {

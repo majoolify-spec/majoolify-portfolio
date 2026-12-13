@@ -37,6 +37,26 @@ async function readFirefox(product: Product, slug: string): Promise<StoreRow> {
   };
 }
 
+/** The public data behind the Edge listing. An extension still in its first review has none. */
+async function readEdge(product: Product, id: string): Promise<StoreRow | null> {
+  try {
+    const addon = await fetchJson<{ version?: string; activeInstallCount?: number; averageRating?: number; ratingCount?: number }>("The Edge store", `https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/${id}`);
+    return {
+      product,
+      store: "Edge",
+      url: `https://microsoftedge.microsoft.com/addons/detail/${id}`,
+      version: addon.version ?? null,
+      users: addon.activeInstallCount ?? null,
+      ratings: addon.ratingCount ?? null,
+      rating: addon.ratingCount ? (addon.averageRating ?? null) : null,
+    };
+  } catch (error) {
+    if (error instanceof SourceError && error.status === 404) return null;
+    throw error;
+  }
+}
+
 export async function readStores(): Promise<StoreData> {
-  return { stores: await Promise.all(EXTENSIONS.flatMap(({ product, chrome, firefox }) => [readChrome(product, chrome), ...(firefox ? [readFirefox(product, firefox)] : [])])) };
+  const rows = await Promise.all(EXTENSIONS.flatMap(({ product, chrome, edge, firefox }) => [readChrome(product, chrome), readEdge(product, edge), ...(firefox ? [readFirefox(product, firefox)] : [])]));
+  return { stores: rows.filter((row) => row !== null) };
 }

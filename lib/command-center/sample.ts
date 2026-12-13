@@ -54,7 +54,16 @@ export function sampleSaved(now = Date.now()): Saved {
       }),
     },
     vercel: {
-      deploys: PRODUCTS.map((product, i) => ({ product, state: product === "ViewportKit" ? "ERROR" : "READY", createdAt: new Date(now - (i * 30 + 5) * 3_600_000).toISOString(), url: "https://vercel.com/dashboard" })),
+      deploys: PRODUCTS.flatMap((product, i) =>
+        [0, 1, 2, 3].map((step) => ({
+          product,
+          state: step || !i ? "READY" : product === "ViewportKit" ? "ERROR" : "BUILDING",
+          createdAt: new Date(now - (i * 3 + step * 29 + 0.1) * 3_600_000).toISOString(),
+          url: "https://vercel.com/dashboard",
+          title: ["Batch: 12 changes", "fix: keep the menu open while a template loads", "feat: run lifecycle cleanup from the database instead of GitHub", "Batch: 3 changes"][step],
+          seconds: step || !i ? 190 + step * 14 : null,
+        })),
+      ),
       failures: PRODUCTS.map((product, i) => ({ product, date: addDays(today, -3), count: i * 2 })),
     },
     bill: {
@@ -79,8 +88,9 @@ export function sampleSaved(now = Date.now()): Saved {
       ],
     },
     stores: {
-      stores: EXTENSIONS.flatMap(({ product, chrome, firefox }) => [
+      stores: EXTENSIONS.flatMap(({ product, chrome, edge, firefox }) => [
         { product, store: "Chrome" as const, version: "1.4.1", users: 7, rating: null, ratings: 0, url: `https://chromewebstore.google.com/detail/${chrome}` },
+        { product, store: "Edge" as const, version: "1.4.1", users: 3, rating: null, ratings: 0, url: `https://microsoftedge.microsoft.com/addons/detail/${edge}` },
         ...(firefox ? [{ product, store: "Firefox" as const, version: "1.4.0", users: 11, rating: 4.5, ratings: 2, url: `https://addons.mozilla.org/en-US/firefox/addon/${firefox}/` }] : []),
       ]),
     },
@@ -93,6 +103,8 @@ export function sampleSaved(now = Date.now()): Saved {
       subscriptions: [{ product: "ViewportKit", monthly: 19 }, { product: "ViewportKit", monthly: 59 }],
     },
     launches: { launches: [{ product: "ViewportKit", name: "ViewportKit", date: addDays(today, -9), votes: 84, comments: 21, url: "https://www.producthunt.com/" }] },
+    chromeReviews: { reviews: [] },
+    playReviews: { reviews: [] },
   };
 
   const sources = Object.fromEntries(Object.entries(data).map(([id, value]): [string, SourceRecord] => [id, { data: value, okAt, triedAt: okAt, error: null }])) as Sources;
@@ -105,6 +117,13 @@ export function sampleSaved(now = Date.now()): Saved {
       { id: "sample-3", title: "Renew trader status", product: "Wishfora", date: addDays(today, 50) },
     ],
     done: [],
+    submissions: [
+      { id: "sample-a", product: "PromptVar", place: "Chrome", version: "1.4.2", note: "Replace the 19 translated descriptions first", state: "ready", since: addDays(today, -1) },
+      { id: "sample-b", product: "PromptVar", place: "Edge", version: "1.4.2", note: null, state: "review", since: addDays(today, -2) },
+      { id: "sample-c", product: "Wishfora", place: "Google Play", version: "1.0.1 (44)", note: "New screenshots", state: "review", since: addDays(today, -12) },
+      { id: "sample-d", product: "ViewportKit", place: "Edge", version: "2.3.2", note: null, state: "rejected", since: addDays(today, -1) },
+      { id: "sample-e", product: "PromptVar", place: "Firefox", version: "1.4.0", note: null, state: "live", since: addDays(today, -5) },
+    ],
     readings: EXTENSIONS.flatMap(({ product }) => daysUpTo(today, 30).map((date, i) => ({ date, product, metric: "users:Chrome", value: Math.round(2 + i / 6) }))),
   };
 }

@@ -1,7 +1,15 @@
 import "server-only";
 
 /** A problem in words the owner can act on. Never carries an address or a key. */
-export class SourceError extends Error {}
+export class SourceError extends Error {
+  constructor(
+    message: string,
+    /** The answer's HTTP status, when there was an answer. */
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
 
 const REASONS: Record<number, string> = {
   400: "did not understand the question",
@@ -17,7 +25,9 @@ function messageIn(text: string): string {
     const body = JSON.parse(text) as Record<string, unknown>;
     const inner = body.error && typeof body.error === "object" ? (body.error as Record<string, unknown>) : body;
     const found = [inner.message, inner.detail, inner.error_description].find((value) => typeof value === "string");
-    return typeof found === "string" ? `: ${found.slice(0, 160)}` : "";
+    // Help addresses inside the message are long, cannot be clicked and say nothing.
+    const words = typeof found === "string" ? found.replace(/(See also:?\s*)?https?:\/\/\S+/gi, "").trim().replace(/\.+$/, "") : "";
+    return words ? `: ${words.slice(0, 160)}` : "";
   } catch {
     return "";
   }
@@ -31,7 +41,7 @@ export async function fetchText(name: string, url: string, init: RequestInit = {
     throw new SourceError((error as Error).name === "TimeoutError" ? `${name} took too long to answer` : `${name} could not be reached`);
   }
   const text = await response.text();
-  if (!response.ok) throw new SourceError(`${name} ${REASONS[response.status] ?? `answered with an error (${response.status})`}${messageIn(text)}`);
+  if (!response.ok) throw new SourceError(`${name} ${REASONS[response.status] ?? `answered with an error (${response.status})`}${messageIn(text)}`, response.status);
   return text;
 }
 

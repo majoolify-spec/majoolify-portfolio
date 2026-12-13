@@ -42,8 +42,17 @@ export type ProductTotals = {
 export type PeopleData = { products: ProductTotals[] };
 
 /** "All" is the portfolio site itself. */
-export type Deploy = { product: Scope; state: string; createdAt: string; url: string };
+export type Deploy = {
+  product: Scope;
+  state: string;
+  createdAt: string;
+  url: string;
+  /** What changed, from the commit, and how long the build took. Missing in answers saved before these were read. */
+  title?: string;
+  seconds?: number | null;
+};
 export type VercelData = {
+  /** The latest few of each site, newest first. */
   deploys: Deploy[];
   /** Failed requests (HTTP 500 and above) per day, or null when Vercel refused the question. */
   failures: { product: Scope; date: string; count: number }[] | null;
@@ -71,6 +80,24 @@ export type StoreRow = {
   url: string;
 };
 export type StoreData = { stores: StoreRow[] };
+
+/** Where something can be sent for review. The first three also have a public page that tells their version. */
+export type Place = StoreRow["store"] | "Google Play" | "Product Hunt" | "Other";
+export const SUBMISSION_STATES = ["ready", "review", "rejected", "live"] as const;
+/** "ready" waits for the owner, "review" waits for the store. */
+export type SubmissionState = (typeof SUBMISSION_STATES)[number];
+export type Submission = {
+  id: string;
+  product: Scope;
+  place: Place;
+  version: string;
+  note: string | null;
+  state: SubmissionState;
+  /** The day it entered this state. */
+  since: string;
+};
+/** What a store's own dashboard says about its newest versions. */
+export type ReviewData = { reviews: { product: Product; place: Place; version: string; state: SubmissionState }[] };
 export type StoreVisitData = { days: { date: string; product: Product; visitors: number; views: number }[] };
 export type MoneyData = {
   currency: string;
@@ -94,6 +121,8 @@ export type SourceData = {
   storeVisits: StoreVisitData;
   money: MoneyData;
   launches: LaunchData;
+  chromeReviews: ReviewData;
+  playReviews: ReviewData;
 };
 export type SourceId = keyof SourceData;
 
@@ -111,5 +140,5 @@ export type Note = { id: string; title: string; product: Scope; date: string | n
 /** Numbers whose source keeps no history, saved once a day. */
 export type Reading = { date: string; product: Scope; metric: string; value: number };
 
-export type Saved = { sources: Sources; notes: Note[]; done: string[]; readings: Reading[] };
-export const EMPTY_SAVED: Saved = { sources: {}, notes: [], done: [], readings: [] };
+export type Saved = { sources: Sources; notes: Note[]; done: string[]; readings: Reading[]; submissions: Submission[] };
+export const EMPTY_SAVED: Saved = { sources: {}, notes: [], done: [], readings: [], submissions: [] };
