@@ -98,7 +98,7 @@ export function Systems({ view }: { view: View }) {
           </ul>
         ) : (
           <Empty view={view} source="github">
-            No automation has finished yet.
+            No automation has finished in the last 7 days.
           </Empty>
         )}
       </section>
