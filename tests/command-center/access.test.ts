@@ -7,6 +7,8 @@ vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 const { authOptions, getAdminAccess } = await import("../../lib/auth");
 const { isOwner, requireOwner } = await import("../../lib/command-center/access");
 const { isTimer } = await import("../../lib/command-center/cron");
+const { unlock } = await import("../../lib/command-center/google-access");
+const { loadSaved } = await import("../../lib/command-center/store");
 
 type Callback = (input: Record<string, unknown>) => Promise<unknown>;
 const callbacks = authOptions.callbacks as unknown as Record<"signIn" | "jwt" | "session", Callback>;
@@ -96,4 +98,49 @@ test("the timer needs its secret", () => {
   expect(isTimer(request("Bearer tick"))).toBe(true);
   expect(isTimer(request("Bearer tock"))).toBe(false);
   expect(isTimer(request())).toBe(false);
+});
+
+describe("the owner's permission for Search Console", () => {
+  const READ = "https://www.googleapis.com/auth/webmasters.readonly";
+  const saves: Record<string, unknown>[] = [];
+  const after = (account: object) => (authOptions.events as unknown as Record<"signIn", Callback>).signIn({ account });
+  beforeEach(() => {
+    saves.length = 0;
+    vi.stubEnv("COMMAND_CENTER_TOKEN", "token");
+    vi.stubEnv("WISHFORA_SUPABASE_URL", "https://wishfora.example");
+    vi.stubEnv("WISHFORA_SUPABASE_KEY", "public");
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (url.endsWith("command_center_load")) return Response.json({ sources: { googleAccess: { data: "locked" }, email: { data: null } } });
+      saves.push(JSON.parse(String(init?.body)));
+      return new Response(null, { status: 204 });
+    });
+  });
+  afterEach(() => void vi.unstubAllGlobals());
+
+  test("is kept encrypted, and only when Google really gave it", async () => {
+    await after({ provider: "google", scope: "openid email" });
+    await after({ provider: "google", scope: "openid email", refresh_token: "long-lived" });
+    await after({ provider: "github", scope: READ, refresh_token: "long-lived" });
+    expect(saves).toEqual([]);
+    await after({ provider: "google", scope: `openid ${READ}`, refresh_token: "long-lived" });
+    expect(saves).toHaveLength(1);
+    expect(saves[0]).toMatchObject({ p_id: "googleAccess" });
+    expect(JSON.stringify(saves)).not.toContain("long-lived");
+    const { data } = saves[0].p_record as { data: string };
+    expect(unlock(data)).toBe("long-lived");
+    vi.stubEnv("AUTH_SECRET", "another");
+    expect(unlock(data)).toBeNull();
+  });
+
+  test("never reaches the page", async () => {
+    expect(Object.keys((await loadSaved()).sources)).toEqual(["email"]);
+  });
+
+  test("a database that does not answer does not break the sign-in", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 500 }));
+    await expect(after({ provider: "google", scope: READ, refresh_token: "long-lived" })).resolves.toBeUndefined();
+    expect(JSON.stringify(log.mock.calls)).not.toContain("long-lived");
+    log.mockRestore();
+  });
 });

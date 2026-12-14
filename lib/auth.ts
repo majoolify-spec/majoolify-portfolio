@@ -5,6 +5,7 @@ import GitHubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import { cookies } from "next/headers";
 import { isDevelopmentAdminEnvironment, isProductionEnvironment } from "./admin-environment";
+import { keepGoogleAccess } from "./command-center/google-access";
 import { COMMAND_CENTER_PATH, isOwnerEmail, ownerEmailFromSignIn } from "./command-center/owner";
 
 const ADMIN_BYPASS_COOKIE = "majoolify-admin-bypass";
@@ -75,6 +76,17 @@ export const authOptions: NextAuthOptions = {
         session.user.githubLogin = token.githubLogin;
       }
       return session;
+    },
+  },
+  events: {
+    // Runs only for someone signIn() above let in, so for Google that is the owner.
+    async signIn({ account }) {
+      try {
+        await keepGoogleAccess(account);
+      } catch (error) {
+        // The sign-in itself is fine. The page goes on asking for the permission.
+        console.error("Command center: the Google permission could not be kept", error instanceof Error ? error.message : "");
+      }
     },
   },
   pages: {

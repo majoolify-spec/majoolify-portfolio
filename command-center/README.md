@@ -16,6 +16,8 @@ A private dashboard at `/command-center` for Wishfora, PromptVar and ViewportKit
 
 `COMMAND_CENTER_EMAIL` names the owner. Every page, action and refresh checks for a Google session with that verified address. The GitHub sign-in of `/admin` does not open it, and the other way round. Without `AUTH_SECRET` or the Google keys, nobody gets in.
 
+Search Console is read with the owner's own permission, because Google often refuses new service accounts there ("email not found"). "Connect Google" on the Search tab asks for read-only access once. Google's long-lived key is encrypted with `AUTH_SECRET`, kept beside the saved numbers and never sent to the browser. A new `AUTH_SECRET` means connecting again. To take the permission back, open https://myaccount.google.com/connections. The Google app must be "In production": in "Testing" the permission ends after 7 days.
+
 ## Setup
 
 1. Run `node command-center/setup.mjs <folder outside this repository> <your Google address>`. It makes the secrets and three files.
@@ -26,7 +28,8 @@ A private dashboard at `/command-center` for Wishfora, PromptVar and ViewportKit
 | Source | Setting | What to create |
 | --- | --- | --- |
 | Sign-in | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client with the redirect address `https://<domain>/api/auth/callback/google` |
-| Search Console, Analytics | `GOOGLE_SERVICE_ACCOUNT` | The JSON key of a Google service account, added as a restricted user of each property |
+| Search Console | The two sign-in keys | Press "Connect Google" on the Search tab. The Search Console API must be on in the same Google Cloud project |
+| Analytics, store reviews | `GOOGLE_SERVICE_ACCOUNT` | The JSON key of a Google service account, added as a viewer of each property |
 | Analytics | `COMMAND_CENTER_GA_PROPERTIES` | `{"PromptVar":"<property number>"}` |
 | Chrome store reviews | `COMMAND_CENTER_CHROME_PUBLISHER` | The publisher number from the Chrome developer dashboard. Add the service account there under Account, and turn on the Chrome Web Store API in its Google Cloud project |
 | Google Play reviews | `COMMAND_CENTER_PLAY_TRACKS` | `{"Wishfora":"package.name/track"}`. Invite the service account in Play Console with view-only access, and turn on the Google Play Android Developer API |
