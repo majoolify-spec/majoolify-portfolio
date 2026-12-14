@@ -1,5 +1,7 @@
 import { createVerify, generateKeyPairSync } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { SEARCH_ACCESS } from "../../lib/command-center/config";
+import { lock } from "../../lib/command-center/google-access";
 import { readBing } from "../../lib/command-center/sources/bing";
 import { readEmail } from "../../lib/command-center/sources/email";
 import { readGithub } from "../../lib/command-center/sources/github";
@@ -26,7 +28,16 @@ const bodyOf = (call: number) => JSON.parse(String(fetchMock.mock.calls[call][1]
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048, privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
 
+let kept: string | null;
+const connectOwner = (locked: string | null) => void (kept = locked);
+
 beforeEach(() => {
+  vi.stubEnv("AUTH_SECRET", "a-secret");
+  vi.stubEnv("GOOGLE_CLIENT_ID", "client");
+  vi.stubEnv("GOOGLE_CLIENT_SECRET", "client-secret");
+  vi.stubEnv("COMMAND_CENTER_TOKEN", "token");
+  vi.stubEnv("WISHFORA_SUPABASE_URL", "https://wishfora.example");
+  vi.stubEnv("WISHFORA_SUPABASE_KEY", "public");
   vi.stubGlobal("fetch", fetchMock);
   vi.stubEnv("GOOGLE_SERVICE_ACCOUNT", JSON.stringify({ client_email: "reader@example.com", private_key: privateKey }));
   vi.stubEnv("VERCEL_API_TOKEN", "vercel-token");
@@ -47,8 +58,27 @@ test("Google access is asked for with a signed, read-only request", async () => 
   expect(JSON.parse(Buffer.from(body, "base64url").toString())).toMatchObject({ iss: "reader@example.com", scope: "scope.readonly", iat: NOW / 1000 });
 });
 
+test("Search Console is read with the owner's permission, and says so when there is none", async () => {
+  connectOwner(lock("long-lived"));
+  answer({ command_center_load: () => ({ sources: { googleAccess: { data: kept } } }), "oauth2.googleapis.com": { access_token: "t" }, "/sitemaps": {}, "/searchAnalytics": {} });
+  await readSearch(NOW);
+  const asked = fetchMock.mock.calls.find(([url]) => url.includes("oauth2"));
+  expect(Object.fromEntries(new URLSearchParams(String(asked?.[1]?.body)))).toEqual({ grant_type: "refresh_token", refresh_token: "long-lived", client_id: "client", client_secret: "client-secret" });
+  expect(fetchMock.mock.calls.at(-1)?.[1]?.headers).toMatchObject({ authorization: "Bearer t" });
+
+  for (const nothing of [null, "changed.by.someone", lock("long-lived").slice(0, -4) + "AAAA"]) {
+    connectOwner(nothing);
+    await expect(readSearch(NOW)).rejects.toThrow(SEARCH_ACCESS);
+  }
+  connectOwner(lock("taken-back"));
+  answer({ command_center_load: () => ({ sources: { googleAccess: { data: kept } } }), "oauth2.googleapis.com": () => new Response('{"error":"invalid_grant"}', { status: 400 }) });
+  await expect(readSearch(NOW)).rejects.toThrow(SEARCH_ACCESS);
+});
+
 test("Search Console: days Google leaves out become zeros, up to the newest published day", async () => {
+  connectOwner(lock("long-lived"));
   answer({
+    command_center_load: () => ({ sources: { googleAccess: { data: kept } } }),
     "oauth2.googleapis.com": { access_token: "t" },
     "/sitemaps": { sitemap: [{ path: "https://x/sitemap.xml", errors: "2", warnings: "0" }] },
     "wishfora.com/searchAnalytics": { rows: [{ keys: ["2026-12-09"], clicks: 1, impressions: 10, position: 4 }, { keys: ["2026-12-11"], clicks: 2, impressions: 30, position: 5 }] },

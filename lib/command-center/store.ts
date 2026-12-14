@@ -11,19 +11,35 @@ const sample = () => (memory.__commandCenter ??= sampleSaved());
 
 /** Submissions are kept as one more record beside the sources, so the database needs no new table. */
 const SUBMISSIONS = "submissions";
+/** So is the encrypted key to the owner's Search Console. It is taken out before anything reaches the page. */
+const GOOGLE_ACCESS = "googleAccess";
+
+type Answer = Partial<Saved> & { sources?: Record<string, unknown> };
+const load = () => callDatabase<Answer>("WISHFORA", "command_center_load");
 
 export async function loadSaved(): Promise<Saved> {
   if (usesSampleData()) return structuredClone(sample());
   // Before the database is set up, the other sources are still shown, read anew each time.
   if (!hasDatabase("WISHFORA")) return EMPTY_SAVED;
-  const answer = await callDatabase<Partial<Saved> & { sources?: Record<string, unknown> }>("WISHFORA", "command_center_load");
+  const answer = await load();
   const { [SUBMISSIONS]: kept, ...sources } = answer.sources ?? {};
+  delete sources[GOOGLE_ACCESS];
   return { ...EMPTY_SAVED, ...answer, sources, submissions: (kept as { data?: Submission[] } | undefined)?.data ?? [] };
 }
 
 export async function saveSource(id: SourceId, record: SourceRecord): Promise<void> {
   if (!hasDatabase("WISHFORA")) return;
   await callDatabase("WISHFORA", "command_center_save_source", { p_id: id, p_record: record });
+}
+
+export async function loadGoogleAccess(): Promise<string | null> {
+  if (!hasDatabase("WISHFORA")) return null;
+  const kept = (await load()).sources?.[GOOGLE_ACCESS] as { data?: unknown } | undefined;
+  return typeof kept?.data === "string" ? kept.data : null;
+}
+
+export async function saveGoogleAccess(locked: string): Promise<void> {
+  await callDatabase("WISHFORA", "command_center_save_source", { p_id: GOOGLE_ACCESS, p_record: { data: locked } });
 }
 
 /** Changes the list as it is in the database right now, so a slow refresh cannot undo what the owner just did. */

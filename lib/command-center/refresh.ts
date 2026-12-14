@@ -1,5 +1,5 @@
 import "server-only";
-import { missingKeys, SOURCE_IDS, SOURCES } from "./config";
+import { missingKeys, SEARCH_ACCESS, SOURCE_IDS, SOURCES } from "./config";
 import { localToday, toDay } from "./days";
 import { SourceError } from "./http";
 import { READERS } from "./sources";
@@ -12,7 +12,8 @@ const MINUTE = 60_000;
 const FORCED: Partial<Record<SourceId, number>> = { bill: 60 };
 
 export function isDue(id: SourceId, record: SourceRecord | undefined, now: number, force = false) {
-  if (!record) return true;
+  // Waiting for the owner's permission: looked at every time, so the numbers come as soon as it is given.
+  if (!record || record.error === SEARCH_ACCESS) return true;
   // A running build is over in a few minutes, so it is followed closely.
   const building = id === "vercel" && isBuilding(record.data as VercelData | null);
   const minutes = force ? (FORCED[id] ?? 1) : building ? 1 : SOURCES[id].minutes;
