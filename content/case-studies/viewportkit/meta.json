@@ -149,12 +149,12 @@
       "it": "Estensione Chrome che cattura la scheda corrente e la salva nel tuo account."
     },
     {
-      "en": "Recurring captures, Smart Cut cropping, exports and an MCP integration for AI agents.",
-      "fr": "Captures récurrentes, recadrage Smart Cut, exports et intégration MCP pour les agents IA.",
-      "ar": "لقطات متكررة وقص Smart Cut وتصدير وتكامل MCP لوكلاء الذكاء الاصطناعي.",
-      "es": "Capturas recurrentes, recorte Smart Cut, exportaciones y una integración MCP para agentes de IA.",
-      "de": "Wiederkehrende Aufnahmen, Smart-Cut-Zuschnitt, Exporte und eine MCP-Integration für KI-Agenten.",
-      "it": "Acquisizioni ricorrenti, ritaglio Smart Cut, esportazioni e un'integrazione MCP per agenti AI."
+      "en": "Recurring captures, cropping, exports and an MCP integration for coding assistants.",
+      "fr": "Captures récurrentes, recadrage, exports et intégration MCP pour les assistants de code.",
+      "ar": "لقطات متكررة وقص وتصدير وتكامل MCP لمساعدي البرمجة.",
+      "es": "Capturas recurrentes, recorte, exportaciones y una integración MCP para asistentes de programación.",
+      "de": "Wiederkehrende Aufnahmen, Zuschnitt, Exporte und eine MCP-Integration für Programmierassistenten.",
+      "it": "Acquisizioni ricorrenti, ritaglio, esportazioni e un'integrazione MCP per assistenti di programmazione."
     }
   ],
   "publicLinks": {
