@@ -1,5 +1,6 @@
 /* Turns the saved numbers into what the page shows. Pure functions, shared by server and browser. */
-import { LINKS, PLACES, SITES, SOURCES, SOURCE_IDS, USAGE_BUDGET } from "./config";
+import { LINKS, PLACES, SITES, SOURCES, SEARCH_ACCESS, SOURCE_IDS, USAGE_BUDGET } from "./config";
+import { COMMAND_CENTER_PATH } from "./owner";
 import { addDays, daysBetween, daysUpTo, toDay } from "./days";
 import { compareVersions, hasFailed, newestDeploys } from "./submissions";
 import { PRODUCTS, type Note, type Product, type Saved, type Scope, type SourceId, type Sources, type Submission } from "./types";
@@ -290,7 +291,7 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
     const record = sources[id];
     // One missed read is normal. A source that never answered, or not for a day, is not.
     if (!record?.error || (record.okAt && now - Date.parse(record.okAt) < 86_400_000)) continue;
-    add(`source-${id}`, { level: "week", product: "All", icon: SOURCE_ICONS[id], title: `No new numbers from ${SOURCES[id].name}`, detail: `${record.error}.`, button: "Open it", link: link(SOURCE_LINKS[id] ?? "") });
+    add(`source-${id}`, { level: "week", product: "All", icon: SOURCE_ICONS[id], title: `No new numbers from ${SOURCES[id].name}`, detail: `${record.error}.`, ...(record.error === SEARCH_ACCESS ? { button: "Connect", link: `${COMMAND_CENTER_PATH}?tab=search` } : { button: "Open it", link: link(SOURCE_LINKS[id] ?? "") }) });
   }
 
   for (const note of saved.notes) {

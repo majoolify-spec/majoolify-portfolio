@@ -10,7 +10,7 @@ export const PORTFOLIO_URL = "https://majoolify.com";
 
 /** What each source is called on the page, which keys it needs, and how often it is read. */
 export const SOURCES: Record<SourceId, { name: string; keys: string[]; minutes: number }> = {
-  search: { name: "Google Search Console", keys: ["GOOGLE_SERVICE_ACCOUNT"], minutes: 180 },
+  search: { name: "Google Search Console", keys: ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"], minutes: 180 },
   people: { name: "Your product databases", keys: ["COMMAND_CENTER_TOKEN", "WISHFORA_SUPABASE_URL", "WISHFORA_SUPABASE_KEY", "PROMPTVAR_SUPABASE_URL", "PROMPTVAR_SUPABASE_KEY"], minutes: 30 },
   vercel: { name: "Vercel", keys: ["VERCEL_API_TOKEN", "VERCEL_TEAM_ID", "COMMAND_CENTER_VERCEL_PROJECTS"], minutes: 10 },
   bill: { name: "Vercel bill", keys: ["VERCEL_API_TOKEN", "VERCEL_TEAM_ID"], minutes: 1200 },
@@ -25,6 +25,10 @@ export const SOURCES: Record<SourceId, { name: string; keys: string[]; minutes: 
   chromeReviews: { name: "Chrome store reviews", keys: ["GOOGLE_SERVICE_ACCOUNT", "COMMAND_CENTER_CHROME_PUBLISHER"], minutes: 60 },
   playReviews: { name: "Google Play reviews", keys: ["GOOGLE_SERVICE_ACCOUNT", "COMMAND_CENTER_PLAY_TRACKS"], minutes: 60 },
 };
+/** Look, but never change. */
+export const SEARCH_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
+/** The page shows its "Connect Google" button next to exactly this message. */
+export const SEARCH_ACCESS = "Google needs your permission first. Press Connect Google on the Search tab";
 export const SOURCE_IDS = Object.keys(SOURCES) as SourceId[];
 
 export const missingKeys = (id: SourceId, env: NodeJS.ProcessEnv = process.env) => SOURCES[id].keys.filter((key) => !env[key]?.trim());

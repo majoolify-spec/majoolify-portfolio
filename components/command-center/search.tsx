@@ -4,6 +4,7 @@ import { LINKS } from "../../lib/command-center/config";
 import { addDays } from "../../lib/command-center/days";
 import { compare, lastSearchDay, type Measure } from "../../lib/command-center/insights";
 import type { SearchRow } from "../../lib/command-center/types";
+import { ConnectSearch } from "./connect-search";
 import { Delta, Empty, Logo, logoOf, percent, shortDay, show, whole, type View } from "./parts";
 import { TrendCard } from "./trend-card";
 
@@ -20,6 +21,7 @@ export function SearchTab({ view }: { view: View }) {
   const last = lastSearchDay(sources);
   return (
     <>
+      <ConnectSearch view={view} />
       <TrendCard view={view} title="Google search, day by day" measures={["impressions", "clicks", "rate", "position"]} />
       {data && last && (
         <>

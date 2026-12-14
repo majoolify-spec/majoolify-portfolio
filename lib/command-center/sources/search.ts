@@ -1,27 +1,19 @@
 import "server-only";
 import { SITES } from "../config";
 import { addDays, daysUpTo, toDay } from "../days";
-import { fetchJson, postJson, SourceError } from "../http";
+import { searchToken } from "../google-access";
+import { fetchJson, postJson } from "../http";
 import { PRODUCTS, type Product, type SearchData, type SearchRow } from "../types";
-import { googleToken } from "./google";
 
 const DAYS = 180;
 type Row = { keys: string[]; clicks: number; impressions: number; position: number };
 
-/** Clicks, times shown and position from Google Search Console. */
+/** Clicks, times shown and position from Google Search Console, read with the owner's permission. */
 export async function readSearch(now = Date.now()): Promise<SearchData> {
-  const token = await googleToken("https://www.googleapis.com/auth/webmasters.readonly", now);
-  const headers = { authorization: `Bearer ${token}` };
+  const headers = { authorization: `Bearer ${await searchToken()}` };
   const today = toDay(now);
 
-  const perProduct = await Promise.all(PRODUCTS.map(async (product) => {
-    try {
-      return await readProduct(product);
-    } catch (error) {
-      if (error instanceof SourceError && error.status === 403) throw new SourceError("Google has not let this page read your Search Console yet. Add its reader address as a restricted user of all three sites", 403);
-      throw error;
-    }
-  }));
+  const perProduct = await Promise.all(PRODUCTS.map(readProduct));
 
   async function readProduct(product: Product) {
     const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(`sc-domain:${SITES[product].domain}`)}`;
