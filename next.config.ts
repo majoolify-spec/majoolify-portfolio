@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
     return [
       // There is no root page: each locale has its own root layout with the right <html lang>.
       { source: "/", destination: "/en", permanent: false },
+      // A broken outside link sent Google to "/&" (404 in Search Console, Dec 2026).
+      { source: "/&", destination: "/en", permanent: true },
       ...Object.entries(retiredCaseStudies).map(([from, to]) => ({
         source: `/:locale(en|fr|ar|es|de|it)/work/${from}`,
         destination: `/:locale/work/${to}`,
