@@ -92,7 +92,7 @@ export const es: UiCopy = {
     analyticsBody: [
       "Con su permiso, Google Analytics instala cookies para contar las visitas y ver qué páginas se leen. Nunca se usa con fines publicitarios y no se carga nada hasta que usted elige Permitir.",
       "Un contador sin cookies (Umami) puede registrar las vistas de página y los envíos del formulario de contacto sin identificarle. Permanece desactivado si usted rechaza más abajo o si su navegador envía Global Privacy Control.",
-      "Ahrefs Web Analytics, sin cookies y agregado, mide las visitas sin usar cookies y sin identificarle.",
+      "Ahrefs Web Analytics ofrece recuentos de visitas agregados, sin cookies y sin identificarle.",
     ],
   },
   caseStudy: {

@@ -94,7 +94,7 @@ export const en = {
     analyticsBody: [
       "With your permission, Google Analytics sets cookies to count visits and see which pages are read. It is never used for advertising, and nothing loads until you choose Allow.",
       "A cookie-free counter (Umami) may record page views and contact-form submissions without identifying you. It stays off if you decline below or your browser sends Global Privacy Control.",
-      "Cookieless, aggregate Ahrefs Web Analytics measures visits without cookies and without identifying you.",
+      "Ahrefs Web Analytics gives aggregate visit counts without cookies and without identifying you.",
     ],
   },
   caseStudy: {

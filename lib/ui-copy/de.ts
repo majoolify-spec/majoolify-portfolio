@@ -92,7 +92,7 @@ export const de: UiCopy = {
     analyticsBody: [
       "Mit Ihrer Erlaubnis setzt Google Analytics Cookies, um Besuche zu zählen und zu sehen, welche Seiten gelesen werden. Es wird nie für Werbung genutzt, und bis Sie Zulassen wählen, wird nichts geladen.",
       "Ein cookiefreier Zähler (Umami) kann Seitenaufrufe und Kontaktformular-Einsendungen erfassen, ohne Sie zu identifizieren. Er bleibt aus, wenn Sie unten ablehnen oder Ihr Browser Global Privacy Control sendet.",
-      "Das cookielose, aggregierte Ahrefs Web Analytics misst Besuche ohne Cookies und ohne Sie zu identifizieren.",
+      "Ahrefs Web Analytics liefert zusammengefasste Besuchszahlen ohne Cookies und ohne Sie zu identifizieren.",
     ],
   },
   caseStudy: {
