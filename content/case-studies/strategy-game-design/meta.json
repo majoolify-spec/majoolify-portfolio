@@ -29,7 +29,14 @@
     "React",
     "Vite",
     "Capacitor",
-    "Game UI"
+    {
+      "en": "Game UI",
+      "fr": "UI de jeu",
+      "ar": "واجهة ألعاب",
+      "es": "Interfaz de juego",
+      "de": "Spiel-UI",
+      "it": "UI di gioco"
+    }
   ],
   "previewMedia": [
     {
@@ -46,7 +53,7 @@
     "ar": "تصميم لعبة استراتيجية",
     "es": "Diseño de juego de estrategia",
     "de": "Strategiespiel-Design",
-    "it": "Strategy Game Design"
+    "it": "Design di un gioco di strategia"
   },
   "summary": {
     "en": "A strategy-game interface concept focused on readability, action hierarchy and responsive HUD composition across desktop and mobile screens.",

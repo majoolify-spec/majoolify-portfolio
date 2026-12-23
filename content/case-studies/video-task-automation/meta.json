@@ -29,7 +29,14 @@
   "stack": [
     "React",
     "Vite",
-    "Chrome extension",
+    {
+      "en": "Chrome extension",
+      "fr": "Extension Chrome",
+      "ar": "إضافة Chrome",
+      "es": "Extensión de Chrome",
+      "de": "Chrome-Erweiterung",
+      "it": "Estensione Chrome"
+    },
     "Supabase",
     "Playwright"
   ],

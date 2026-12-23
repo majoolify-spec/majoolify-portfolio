@@ -86,7 +86,7 @@
           "en": "Tunis, Tunisia · works remotely",
           "fr": "Tunis, Tunisie · en télétravail",
           "ar": "تونس · يعمل عن بُعد",
-          "es": "Túnez, Túnez · trabaja de forma remota",
+          "es": "Ciudad de Túnez, Túnez · trabaja de forma remota",
           "de": "Tunis, Tunesien · arbeitet remote",
           "it": "Tunisi, Tunisia · lavora da remoto"
         }
@@ -101,12 +101,12 @@
           "it": "Lanciati nel 2026"
         },
         "value": {
-          "en": "3 products, 2 Chrome extensions, 1 Android app",
-          "fr": "3 produits, 2 extensions Chrome, 1 app Android",
-          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android واحد",
-          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android",
-          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App",
-          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android"
+          "en": "3 products, 2 Chrome extensions, 1 Android app in testing",
+          "fr": "3 produits, 2 extensions Chrome, 1 app Android en test",
+          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android قيد الاختبار",
+          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android en pruebas",
+          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App im Test",
+          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android in test"
         }
       },
       {
@@ -124,7 +124,7 @@
           "ar": "أكثر من 2,400 في PromptVar وViewportKit",
           "es": "Más de 2400 entre PromptVar y ViewportKit",
           "de": "Über 2.400 in PromptVar und ViewportKit",
-          "it": "2,400+ tra PromptVar e ViewportKit"
+          "it": "2.400+ tra PromptVar e ViewportKit"
         }
       },
       {
@@ -192,11 +192,46 @@
           "it": "Dal brief o da un file Figma a interfacce accessibili e responsive, basate su un sistema di componenti riutilizzabile."
         },
         "tools": [
-          "Component systems",
-          "Responsive UI",
-          "Accessibility",
-          "Working from Figma",
-          "UX writing"
+          {
+            "en": "Component systems",
+            "fr": "Systèmes de composants",
+            "ar": "أنظمة المكوّنات",
+            "es": "Sistemas de componentes",
+            "de": "Komponentensysteme",
+            "it": "Sistemi di componenti"
+          },
+          {
+            "en": "Responsive UI",
+            "fr": "UI responsive",
+            "ar": "واجهات متجاوبة",
+            "es": "Interfaz adaptable",
+            "de": "Responsive Oberflächen",
+            "it": "UI responsive"
+          },
+          {
+            "en": "Accessibility",
+            "fr": "Accessibilité",
+            "ar": "إمكانية الوصول",
+            "es": "Accesibilidad",
+            "de": "Barrierefreiheit",
+            "it": "Accessibilità"
+          },
+          {
+            "en": "Working from Figma",
+            "fr": "Travail depuis Figma",
+            "ar": "العمل من Figma",
+            "es": "Trabajo desde Figma",
+            "de": "Arbeit mit Figma",
+            "it": "Lavoro da Figma"
+          },
+          {
+            "en": "UX writing",
+            "fr": "Rédaction d’interface",
+            "ar": "كتابة نصوص الواجهة",
+            "es": "Redacción UX",
+            "de": "UX-Texte",
+            "it": "Testi UX"
+          }
         ]
       },
       {
@@ -299,8 +334,22 @@
         "tools": [
           "LLM APIs",
           "MCP servers",
-          "Prompt design",
-          "AI coding agents"
+          {
+            "en": "Prompt design",
+            "fr": "Conception de prompts",
+            "ar": "تصميم الأوامر",
+            "es": "Diseño de prompts",
+            "de": "Prompt-Design",
+            "it": "Progettazione di prompt"
+          },
+          {
+            "en": "AI coding agents",
+            "fr": "Agents de code IA",
+            "ar": "وكلاء البرمجة بالذكاء الاصطناعي",
+            "es": "Agentes de programación con IA",
+            "de": "KI-Coding-Agenten",
+            "it": "Agenti di coding AI"
+          }
         ]
       },
       {
@@ -325,7 +374,14 @@
           "Vitest",
           "Playwright",
           "Lighthouse",
-          "Accessibility audits"
+          {
+            "en": "Accessibility audits",
+            "fr": "Audits d’accessibilité",
+            "ar": "مراجعات إمكانية الوصول",
+            "es": "Auditorías de accesibilidad",
+            "de": "Barrierefreiheits-Audits",
+            "it": "Audit di accessibilità"
+          }
         ]
       },
       {
@@ -349,9 +405,30 @@
         "tools": [
           "Vercel",
           "Search Console",
-          "SEO in 42 languages",
-          "Analytics",
-          "Store listings"
+          {
+            "en": "Multilingual SEO",
+            "fr": "SEO multilingue",
+            "ar": "SEO متعدد اللغات",
+            "es": "SEO multilingüe",
+            "de": "Mehrsprachiges SEO",
+            "it": "SEO multilingue"
+          },
+          {
+            "en": "Analytics",
+            "fr": "Mesure d’audience",
+            "ar": "التحليلات",
+            "es": "Analítica",
+            "de": "Analytics",
+            "it": "Analytics"
+          },
+          {
+            "en": "Store listings",
+            "fr": "Fiches store",
+            "ar": "صفحات المتاجر",
+            "es": "Fichas de tienda",
+            "de": "Store-Einträge",
+            "it": "Schede store"
+          }
         ]
       }
     ]
@@ -427,12 +504,12 @@
           "it": "Sviluppo con Next.js e React, con autenticazione Supabase, funzioni edge e pagamenti."
         },
         {
-          "en": "Multilingual SEO at scale: one of my products runs in 42 languages.",
-          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues.",
-          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 42 لغة.",
-          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 42 idiomas.",
-          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 42 Sprachen.",
-          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 42 lingue."
+          "en": "Multilingual SEO at scale: one of my products runs in 20 languages.",
+          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 20 langues.",
+          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 20 لغة.",
+          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 20 idiomas.",
+          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 20 Sprachen.",
+          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 20 lingue."
         }
       ],
       "featured": true
@@ -474,7 +551,7 @@
         },
         {
           "en": "Chrome Web Store listing, screenshots, demo video and review preparation.",
-          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la revue.",
+          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la validation.",
           "ar": "صفحة Chrome Web Store ولقطات الشاشة وفيديو تجريبي والتحضير للمراجعة.",
           "es": "Ficha en la Chrome Web Store, capturas de pantalla, video de demostración y preparación para la revisión.",
           "de": "Chrome-Web-Store-Eintrag, Screenshots, Demovideo und Vorbereitung auf die Prüfung.",

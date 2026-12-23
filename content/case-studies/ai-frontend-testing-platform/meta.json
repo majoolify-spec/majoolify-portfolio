@@ -27,8 +27,22 @@
   ],
   "stack": [
     "Figma",
-    "Product design",
-    "QA workflows"
+    {
+      "en": "Product design",
+      "fr": "Design produit",
+      "ar": "تصميم المنتج",
+      "es": "Diseño de producto",
+      "de": "Produktdesign",
+      "it": "Design di prodotto"
+    },
+    {
+      "en": "QA workflows",
+      "fr": "Processus QA",
+      "ar": "سير عمل الجودة",
+      "es": "Flujos de QA",
+      "de": "QA-Abläufe",
+      "it": "Flussi QA"
+    }
   ],
   "previewMedia": [
     {
@@ -52,7 +66,7 @@
     "ar": "منصة اختبار الواجهات الأمامية بالذكاء الاصطناعي",
     "es": "Plataforma de pruebas frontend con IA",
     "de": "KI-Plattform für Frontend-Tests",
-    "it": "AI Frontend Testing Platform"
+    "it": "Piattaforma di test frontend con AI"
   },
   "summary": {
     "en": "A multi-flow product surface for testing frontend states, capturing validation signals, and tightening the loop between UI review and AI-assisted work.",

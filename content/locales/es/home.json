@@ -23,10 +23,10 @@
       },
       {
         "value": "2",
-        "label": "extensiones de Chrome creadas y empaquetadas"
+        "label": "extensiones de Chrome publicadas"
       },
       {
-        "value": "42",
+        "value": "20",
         "label": "idiomas compatibles en Wishfora"
       },
       {
@@ -105,7 +105,7 @@
   "contact": {
     "eyebrow": "Empezar un proyecto",
     "title": "¿Tiene un producto que construir? Hablemos.",
-    "intro": "Envíe un brief breve: qué está construyendo, en qué punto se encuentra y cuándo le gustaría lanzarlo. Responderé en un plazo de 24 horas con preguntas o un primer plan.",
+    "intro": "Envíe un resumen breve: qué está construyendo, en qué punto se encuentra y cuándo le gustaría lanzarlo. Responderé en un plazo de 24 horas con preguntas o un primer plan.",
     "submitLabel": "Enviar brief",
     "formSuccess": "Gracias, recibí su brief. Responderé en un plazo de 24 horas."
   }

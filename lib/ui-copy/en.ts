@@ -83,7 +83,7 @@ export const en = {
       },
       {
         title: "Where it is sent",
-        body: "When email delivery is configured, the inquiry is delivered to Majoolify by email through the configured transactional email provider.",
+        body: "Your inquiry is sent to Majoolify by email through Brevo. The website is hosted by Vercel, which keeps short technical logs.",
       },
       {
         title: "Retention and requests",
@@ -94,7 +94,7 @@ export const en = {
     analyticsBody: [
       "With your permission, Google Analytics sets cookies to count visits and see which pages are read. It is never used for advertising, and nothing loads until you choose Allow.",
       "A cookie-free counter (Umami) may record page views and contact-form submissions without identifying you. It stays off if you decline below or your browser sends Global Privacy Control.",
-      "Cookieless, aggregate Ahrefs Web Analytics measures visits without cookies and without identifying you.",
+      "Ahrefs Web Analytics gives aggregate visit counts without cookies and without identifying you.",
     ],
   },
   caseStudy: {
@@ -112,6 +112,7 @@ export const en = {
     nextTitle: "Want something like this built?",
   },
   contactForm: {
+    emailShort: "Email",
     name: "Your name",
     email: "Email address",
     company: "Company or product",

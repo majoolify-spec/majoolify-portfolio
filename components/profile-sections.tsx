@@ -15,7 +15,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
-import { localizeCopy, type Locale } from "../lib/locale";
+import { localizeCopy, localizeText, type Locale } from "../lib/locale";
 import { ui } from "../lib/ui-copy";
 import type { Capability, SiteSettings } from "../lib/schemas";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "../lib/ui-classes";
@@ -175,7 +175,7 @@ export function CapabilityGrid({
               {localizeCopy(capability.summary, locale)}
             </p>
             <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={ui(locale).profile.tools}>
-              {capability.tools.map((tool) => (
+              {capability.tools.map((item) => localizeText(item, locale)).map((tool) => (
                 <li key={tool} className="chip">
                   {tool}
                 </li>
