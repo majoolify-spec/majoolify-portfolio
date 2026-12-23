@@ -44,22 +44,20 @@ export function ContactForm({
         }),
       });
 
-      const body = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-      };
+      const body = (await response.json().catch(() => ({}))) as { ok?: boolean };
 
       if (!response.ok || !body.ok) {
-        throw new Error(body.error || labels.error);
+        throw new Error("contact request failed");
       }
 
       setStatus("success");
       setMessage(successMessage);
       trackEvent("generate_lead", { form: "contact", locale });
       formRef.current?.reset();
-    } catch (error) {
+    } catch {
+      // The API's error text is English only, so show the translated message.
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : labels.error);
+      setMessage(labels.error);
     }
   }
 
@@ -85,6 +83,7 @@ export function ContactForm({
             required
             name="name"
             autoComplete="name"
+            minLength={2}
             maxLength={120}
             className="w-full rounded-full field px-4 py-3"
           />
@@ -116,6 +115,7 @@ export function ContactForm({
           required
           name="brief"
           rows={6}
+          minLength={10}
           maxLength={5000}
           className="w-full rounded-[1.5rem] field px-4 py-3"
         />
