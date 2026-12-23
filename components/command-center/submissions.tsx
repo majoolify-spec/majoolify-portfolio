@@ -13,7 +13,7 @@ export type SubmissionChanges = {
   remove: (id: string) => Promise<boolean>;
 };
 
-export const STATES: Record<SubmissionState, { text: string; tone: string }> = {
+const STATES: Record<SubmissionState, { text: string; tone: string }> = {
   ready: { text: "Waits for you", tone: "warn" },
   review: { text: "In review", tone: "info" },
   rejected: { text: "Refused", tone: "bad" },

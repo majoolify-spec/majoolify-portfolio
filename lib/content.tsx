@@ -78,7 +78,7 @@ export async function getHomeContent(locale: Locale) {
   return cached();
 }
 
-export async function getCaseStudySlugs() {
+async function getCaseStudySlugs() {
   const entries = await readdir(join(CONTENT_ROOT, "case-studies"), {
     withFileTypes: true,
   });
@@ -109,7 +109,7 @@ export async function getCaseStudyMeta(slug: string) {
   return cached();
 }
 
-export async function getCaseStudyBodySource(slug: string, locale: Locale) {
+async function getCaseStudyBodySource(slug: string, locale: Locale) {
   if (IS_DEV) {
     return readFile(join(CONTENT_ROOT, "case-studies", slug, `${locale}.mdx`), "utf8");
   }
@@ -145,7 +145,6 @@ export async function getVisibleCaseStudySlugs() {
 export async function getCaseStudyDetail(
   slug: string,
   locale: Locale,
-  options?: { allowDraft?: boolean },
 ) {
   const meta = await getCaseStudyMeta(slug).catch(() => null);
 
@@ -153,7 +152,7 @@ export async function getCaseStudyDetail(
     notFound();
   }
 
-  if (meta.status === "draft" && !options?.allowDraft) {
+  if (meta.status === "draft") {
     notFound();
   }
 

@@ -4,7 +4,6 @@
     "legalName": "Majoolify Individual Software Development Agency",
     "founder": "Ahmed Majoul",
     "location": "Tunis, Tunisia",
-    "country": "Tunisia",
     "taglines": {
       "en": "Web apps, Chrome extensions and mobile apps, built and shipped end to end.",
       "fr": "Applications web, extensions Chrome et applications mobiles, développées et lancées de bout en bout.",
@@ -360,7 +359,6 @@
   "contact": {
     "email": "majoolify@gmail.com",
     "whatsapp": "+216 92 036 046",
-    "calendly": "",
     "responseTime": {
       "en": "I reply to every project brief within 24 hours.",
       "fr": "Je réponds à chaque brief projet sous 24 heures.",
@@ -578,7 +576,6 @@
       "featured": false
     }
   ],
-  "testimonials": [],
   "seo": {
     "siteUrl": "https://majoolify.com",
     "defaultTitle": "Majoolify | Full-stack developer for web apps, Chrome extensions and mobile apps",
@@ -599,9 +596,5 @@
       "PromptVar",
       "ViewportKit"
     ]
-  },
-  "admin": {
-    "repository": "majoolify/portfolio",
-    "branch": "main"
   }
 }

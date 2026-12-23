@@ -7,7 +7,7 @@ import { ui } from "./ui-copy";
 
 export const publicPageSegments = ["work", "services", "contact", "about", "privacy"] as const;
 
-export type PublicPageSegment = (typeof publicPageSegments)[number];
+type PublicPageSegment = (typeof publicPageSegments)[number];
 
 // Sitemap priority of the English page; translations sit just below it.
 const priorities: Record<PublicPageSegment, number> = {

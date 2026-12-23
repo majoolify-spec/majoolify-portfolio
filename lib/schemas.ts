@@ -10,19 +10,19 @@ const localeTextSchema = z.object({
   it: z.string().min(1).optional(),
 });
 
-export const socialLinkSchema = z.object({
+const socialLinkSchema = z.object({
   label: z.string().min(1),
   href: z.string().url(),
 });
 
-export const mediaAssetSchema = z.object({
+const mediaAssetSchema = z.object({
   src: z.string().startsWith("/"),
   alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 });
 
-export const serviceOfferingSchema = z.object({
+const serviceOfferingSchema = z.object({
   slug: z.string().min(1),
   name: localeTextSchema,
   summary: localeTextSchema,
@@ -30,14 +30,7 @@ export const serviceOfferingSchema = z.object({
   featured: z.boolean().default(false),
 });
 
-export const testimonialSchema = z.object({
-  name: z.string().min(1),
-  role: z.string().min(1),
-  company: z.string().min(1),
-  quote: localeTextSchema,
-});
-
-export const capabilitySchema = z.object({
+const capabilitySchema = z.object({
   slug: z.string().min(1),
   title: localeTextSchema,
   summary: localeTextSchema,
@@ -45,7 +38,7 @@ export const capabilitySchema = z.object({
 });
 
 /** Who is behind the studio: shown on the home page and the about page. */
-export const profileSchema = z.object({
+const profileSchema = z.object({
   role: localeTextSchema,
   headline: localeTextSchema,
   intro: localeTextSchema,
@@ -61,7 +54,6 @@ export const siteSettingsSchema = z.object({
     legalName: z.string().min(1),
     founder: z.string().min(1),
     location: z.string().min(1),
-    country: z.string().min(1),
     taglines: localeTextSchema,
     overview: localeTextSchema,
     legalBlurb: localeTextSchema,
@@ -70,23 +62,17 @@ export const siteSettingsSchema = z.object({
   contact: z.object({
     email: z.string().email(),
     whatsapp: z.string().min(1),
-    calendly: z.string().url().optional().or(z.literal("")),
     responseTime: localeTextSchema,
     availabilityNote: localeTextSchema,
   }),
   socials: z.array(socialLinkSchema).min(1),
   services: z.array(serviceOfferingSchema).min(1),
-  testimonials: z.array(testimonialSchema).default([]),
   seo: z.object({
     siteUrl: z.string().url(),
     defaultTitle: z.string().min(1),
     defaultDescription: z.string().min(1),
     defaultOgImage: z.string().startsWith("/"),
     keywords: z.array(z.string().min(1)).min(1),
-  }),
-  admin: z.object({
-    repository: z.string().min(1),
-    branch: z.string().min(1),
   }),
 });
 
@@ -152,13 +138,6 @@ export const homeContentSchema = z.object({
     title: z.string().min(1),
     body: z.array(z.string().min(1)).min(1),
   }),
-  testimonials: z
-    .object({
-      eyebrow: z.string().min(1),
-      title: z.string().min(1),
-      intro: z.string().min(1),
-    })
-    .optional(),
   otherWork: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
@@ -211,14 +190,7 @@ export const caseStudyMetaSchema = z.object({
   }),
 });
 
-export type SocialLink = z.infer<typeof socialLinkSchema>;
-export type MediaAsset = z.infer<typeof mediaAssetSchema>;
-export type ServiceOffering = z.infer<typeof serviceOfferingSchema>;
-export type Testimonial = z.infer<typeof testimonialSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
-export type Profile = z.infer<typeof profileSchema>;
 export type Capability = z.infer<typeof capabilitySchema>;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type CaseStudyMeta = z.infer<typeof caseStudyMetaSchema>;
-export type LocalizableText = z.infer<typeof localizableTextSchema>;
-export type LocaleText = z.infer<typeof localeTextSchema>;

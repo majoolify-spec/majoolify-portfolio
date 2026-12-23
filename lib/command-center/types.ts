@@ -4,7 +4,7 @@ export type Product = (typeof PRODUCTS)[number];
 export type Scope = Product | "All";
 
 /** One number per product and day. `date` is YYYY-MM-DD in UTC. */
-export type DayCount = { date: string; count: number };
+type DayCount = { date: string; count: number };
 
 export type SearchDay = {
   date: string;
