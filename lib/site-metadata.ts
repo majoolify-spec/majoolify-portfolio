@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { localizeCopy, locales, type Locale } from "./locale";
+import { localizeCopy, localizeText, locales, type Locale } from "./locale";
 import { ui } from "./ui-copy";
 import { OG_IMAGE_SIZE, getOgImagePath } from "./og";
 import type { CaseStudyMeta, SiteSettings } from "./schemas";
@@ -113,7 +113,7 @@ function buildPersonNode(site: SiteSettings, locale: Locale) {
     knowsLanguage: profile.languages.map((language) => language.en),
     knowsAbout: [
       ...profile.capabilities.map((capability) => localizeCopy(capability.title, locale)),
-      ...new Set(profile.capabilities.flatMap((capability) => capability.tools)),
+      ...new Set(profile.capabilities.flatMap((capability) => capability.tools.map((tool) => localizeText(tool, locale)))),
     ],
   };
 }
@@ -298,7 +298,7 @@ export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: C
         ...(meta.datePublished ? { datePublished: meta.datePublished } : {}),
         ...(meta.dateModified ? { dateModified: meta.dateModified } : {}),
         dateCreated: String(meta.year),
-        keywords: meta.stack.join(", "),
+        keywords: meta.stack.map((item) => localizeText(item, locale)).join(", "),
         image: pageImage,
         // Inlined (not just @id refs) so the author and publisher resolve within this page's own JSON-LD.
         author: author,

@@ -392,7 +392,7 @@ function ShippedProduct({
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-1.5">
-          {study.stack.map((item) => (
+          {study.stack.map((entry) => localizeText(entry, locale)).map((item) => (
             <span key={item} className="chip">
               {item}
             </span>

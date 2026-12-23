@@ -57,7 +57,7 @@ export async function generateMetadata({
       canonical: canonicalUrl,
       languages: getCaseStudyLanguageAlternates(site.seo.siteUrl, slug),
     },
-    keywords: [title, ...meta.stack, site.brand.name, site.brand.founder],
+    keywords: [title, ...meta.stack.map((item) => localizeText(item, resolvedLocale)), site.brand.name, site.brand.founder],
     openGraph: {
       type: "article",
       title: pageTitle,
@@ -196,7 +196,7 @@ export default async function CaseStudyPage({
         </section>
 
         <div className="mt-6 flex flex-wrap gap-1.5">
-          {meta.stack.map((item) => (
+          {meta.stack.map((entry) => localizeText(entry, resolvedLocale)).map((item) => (
             <span key={item} className="chip">
               {item}
             </span>

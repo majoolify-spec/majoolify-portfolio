@@ -192,11 +192,46 @@
           "it": "Dal brief o da un file Figma a interfacce accessibili e responsive, basate su un sistema di componenti riutilizzabile."
         },
         "tools": [
-          "Component systems",
-          "Responsive UI",
-          "Accessibility",
-          "Working from Figma",
-          "UX writing"
+          {
+            "en": "Component systems",
+            "fr": "Systèmes de composants",
+            "ar": "أنظمة المكوّنات",
+            "es": "Sistemas de componentes",
+            "de": "Komponentensysteme",
+            "it": "Sistemi di componenti"
+          },
+          {
+            "en": "Responsive UI",
+            "fr": "UI responsive",
+            "ar": "واجهات متجاوبة",
+            "es": "Interfaz adaptable",
+            "de": "Responsive Oberflächen",
+            "it": "UI responsive"
+          },
+          {
+            "en": "Accessibility",
+            "fr": "Accessibilité",
+            "ar": "إمكانية الوصول",
+            "es": "Accesibilidad",
+            "de": "Barrierefreiheit",
+            "it": "Accessibilità"
+          },
+          {
+            "en": "Working from Figma",
+            "fr": "Travail depuis Figma",
+            "ar": "العمل من Figma",
+            "es": "Trabajo desde Figma",
+            "de": "Arbeit mit Figma",
+            "it": "Lavoro da Figma"
+          },
+          {
+            "en": "UX writing",
+            "fr": "Rédaction d’interface",
+            "ar": "كتابة نصوص الواجهة",
+            "es": "Redacción UX",
+            "de": "UX-Texte",
+            "it": "Testi UX"
+          }
         ]
       },
       {
@@ -299,8 +334,22 @@
         "tools": [
           "LLM APIs",
           "MCP servers",
-          "Prompt design",
-          "AI coding agents"
+          {
+            "en": "Prompt design",
+            "fr": "Conception de prompts",
+            "ar": "تصميم الأوامر",
+            "es": "Diseño de prompts",
+            "de": "Prompt-Design",
+            "it": "Progettazione di prompt"
+          },
+          {
+            "en": "AI coding agents",
+            "fr": "Agents de code IA",
+            "ar": "وكلاء البرمجة بالذكاء الاصطناعي",
+            "es": "Agentes de programación con IA",
+            "de": "KI-Coding-Agenten",
+            "it": "Agenti di coding AI"
+          }
         ]
       },
       {
@@ -325,7 +374,14 @@
           "Vitest",
           "Playwright",
           "Lighthouse",
-          "Accessibility audits"
+          {
+            "en": "Accessibility audits",
+            "fr": "Audits d’accessibilité",
+            "ar": "مراجعات إمكانية الوصول",
+            "es": "Auditorías de accesibilidad",
+            "de": "Barrierefreiheits-Audits",
+            "it": "Audit di accessibilità"
+          }
         ]
       },
       {
@@ -349,9 +405,30 @@
         "tools": [
           "Vercel",
           "Search Console",
-          "Multilingual SEO",
-          "Analytics",
-          "Store listings"
+          {
+            "en": "Multilingual SEO",
+            "fr": "SEO multilingue",
+            "ar": "SEO متعدد اللغات",
+            "es": "SEO multilingüe",
+            "de": "Mehrsprachiges SEO",
+            "it": "SEO multilingue"
+          },
+          {
+            "en": "Analytics",
+            "fr": "Mesure d’audience",
+            "ar": "التحليلات",
+            "es": "Analítica",
+            "de": "Analytics",
+            "it": "Analytics"
+          },
+          {
+            "en": "Store listings",
+            "fr": "Fiches store",
+            "ar": "صفحات المتاجر",
+            "es": "Fichas de tienda",
+            "de": "Store-Einträge",
+            "it": "Schede store"
+          }
         ]
       }
     ]

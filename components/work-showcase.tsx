@@ -144,7 +144,7 @@ export function WorkShowcase({ locale, caseStudies, copy, serviceNames = {}, sho
                   {localizeCopy(study.summary, locale)}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {study.stack.slice(0, 4).map((item) => (
+                  {study.stack.slice(0, 4).map((entry) => localizeText(entry, locale)).map((item) => (
                     <span key={item} className="chip">
                       {item}
                     </span>
