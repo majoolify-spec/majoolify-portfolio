@@ -110,6 +110,7 @@ export const it: UiCopy = {
     nextTitle: "Vuoi che realizzi qualcosa di simile?",
   },
   contactForm: {
+    emailShort: "Email",
     name: "Il tuo nome",
     email: "Indirizzo email",
     company: "Azienda o prodotto",

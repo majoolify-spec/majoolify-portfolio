@@ -110,6 +110,7 @@ export const ar: UiCopy = {
     nextTitle: "تريد بناء شيء مثل هذا؟",
   },
   contactForm: {
+    emailShort: "البريد الإلكتروني",
     name: "اسمك",
     email: "البريد الإلكتروني",
     company: "الشركة أو المنتج",

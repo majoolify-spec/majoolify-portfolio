@@ -112,6 +112,7 @@ export const en = {
     nextTitle: "Want something like this built?",
   },
   contactForm: {
+    emailShort: "Email",
     name: "Your name",
     email: "Email address",
     company: "Company or product",

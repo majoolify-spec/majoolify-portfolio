@@ -297,7 +297,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
               <p className="mt-5 max-w-xl text-pretty leading-7 text-[var(--muted)]">{home.contact.intro}</p>
               <dl className="mt-8 grid gap-4 text-sm">
                 <div>
-                  <dt className="text-[var(--muted)]">Email</dt>
+                  <dt className="text-[var(--muted)]">{ui(locale).contactForm.emailShort}</dt>
                   <dd className="mt-1 text-lg font-semibold">
                     <a href={`mailto:${site.contact.email}`} className="hover:text-[var(--accent-strong)]">
                       {site.contact.email}
