@@ -81,7 +81,7 @@ export const it: UiCopy = {
       },
       {
         title: "Dove viene inviato",
-        body: "Quando l'invio email è configurato, la richiesta viene recapitata a Majoolify via email tramite il provider di email transazionali configurato.",
+        body: "La richiesta viene inviata a Majoolify via email tramite Brevo. Il sito è ospitato da Vercel, che conserva per breve tempo i log tecnici.",
       },
       {
         title: "Conservazione e richieste",

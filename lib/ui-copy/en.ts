@@ -83,7 +83,7 @@ export const en = {
       },
       {
         title: "Where it is sent",
-        body: "When email delivery is configured, the inquiry is delivered to Majoolify by email through the configured transactional email provider.",
+        body: "Your inquiry is sent to Majoolify by email through Brevo. The website is hosted by Vercel, which keeps short technical logs.",
       },
       {
         title: "Retention and requests",

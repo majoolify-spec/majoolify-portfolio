@@ -81,7 +81,7 @@ export const de: UiCopy = {
       },
       {
         title: "Wohin es gesendet wird",
-        body: "Ist der E-Mail-Versand eingerichtet, wird die Anfrage per E-Mail über den konfigurierten Anbieter für Transaktions-E-Mails an Majoolify zugestellt.",
+        body: "Ihre Anfrage wird per E-Mail über Brevo an Majoolify gesendet. Die Website wird von Vercel gehostet, das kurzzeitig technische Protokolle speichert.",
       },
       {
         title: "Speicherung und Anfragen",

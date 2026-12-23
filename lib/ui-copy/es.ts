@@ -81,7 +81,7 @@ export const es: UiCopy = {
       },
       {
         title: "A dónde se envía",
-        body: "Cuando el envío de correo está configurado, la consulta se entrega a Majoolify por correo electrónico a través del proveedor de correo transaccional configurado.",
+        body: "Su consulta se envía a Majoolify por correo a través de Brevo. El sitio está alojado en Vercel, que conserva registros técnicos durante poco tiempo.",
       },
       {
         title: "Conservación y solicitudes",

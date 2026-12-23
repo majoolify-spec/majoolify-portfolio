@@ -81,7 +81,7 @@ export const fr: UiCopy = {
       },
       {
         title: "Transmission",
-        body: "Quand l’envoi d’e-mail est configuré, la demande est transmise à Majoolify par e-mail via le fournisseur transactionnel configuré.",
+        body: "Votre demande est envoyée à Majoolify par e-mail via Brevo. Le site est hébergé par Vercel, qui conserve brièvement des journaux techniques.",
       },
       {
         title: "Conservation et demandes",
