@@ -306,7 +306,16 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
                 </div>
                 <div>
                   <dt className="text-[var(--muted)]">WhatsApp</dt>
-                  <dd className="mt-1 text-lg font-semibold">{site.contact.whatsapp}</dd>
+                  <dd className="mt-1 text-lg font-semibold">
+                    <a
+                      href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-[var(--accent-strong)]"
+                    >
+                      {site.contact.whatsapp}
+                    </a>
+                  </dd>
                 </div>
               </dl>
               <div className="mt-8 space-y-2 text-sm leading-6 text-[var(--muted)]">
