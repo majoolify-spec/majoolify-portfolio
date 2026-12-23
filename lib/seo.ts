@@ -17,15 +17,15 @@ export function getOgLocale(locale: Locale) {
   return OG_LOCALE_BY_LOCALE[locale];
 }
 
-export function getLocaleHomePath(locale: Locale) {
+function getLocaleHomePath(locale: Locale) {
   return `/${locale}`;
 }
 
-export function getCaseStudyPath(locale: Locale, slug: string) {
+function getCaseStudyPath(locale: Locale, slug: string) {
   return `/${locale}/work/${slug}`;
 }
 
-export function getLocalizedPagePath(locale: Locale, segment: string) {
+function getLocalizedPagePath(locale: Locale, segment: string) {
   return `/${locale}/${segment}`;
 }
 

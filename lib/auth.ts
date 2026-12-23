@@ -96,7 +96,7 @@ export const authOptions: NextAuthOptions = {
 
 export const authHandler = NextAuth(authOptions);
 
-export function isAuthorizedAdmin(session: Session | null) {
+function isAuthorizedAdmin(session: Session | null) {
   const login = session?.user?.githubLogin?.toLowerCase();
   return Boolean(login && getAllowedUsers().includes(login));
 }

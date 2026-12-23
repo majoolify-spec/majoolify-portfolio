@@ -1,4 +1,4 @@
-export type AdminSearchParams = Record<string, string | string[] | undefined>;
+type AdminSearchParams = Record<string, string | string[] | undefined>;
 
 export function parseStatusAndDetail(params: AdminSearchParams) {
   return {

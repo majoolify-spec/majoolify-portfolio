@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { getPublishMode } from "./publish-mode";
 
-export type PublishEntry = {
+type PublishEntry = {
   path: string;
   content: string | Buffer;
 };

@@ -10,19 +10,19 @@ const localeTextSchema = z.object({
   it: z.string().min(1).optional(),
 });
 
-export const socialLinkSchema = z.object({
+const socialLinkSchema = z.object({
   label: z.string().min(1),
   href: z.string().url(),
 });
 
-export const mediaAssetSchema = z.object({
+const mediaAssetSchema = z.object({
   src: z.string().startsWith("/"),
   alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 });
 
-export const serviceOfferingSchema = z.object({
+const serviceOfferingSchema = z.object({
   slug: z.string().min(1),
   name: localeTextSchema,
   summary: localeTextSchema,
@@ -30,7 +30,7 @@ export const serviceOfferingSchema = z.object({
   featured: z.boolean().default(false),
 });
 
-export const testimonialSchema = z.object({
+const testimonialSchema = z.object({
   name: z.string().min(1),
   role: z.string().min(1),
   company: z.string().min(1),
@@ -45,7 +45,7 @@ export const capabilitySchema = z.object({
 });
 
 /** Who is behind the studio: shown on the home page and the about page. */
-export const profileSchema = z.object({
+const profileSchema = z.object({
   role: localeTextSchema,
   headline: localeTextSchema,
   intro: localeTextSchema,
@@ -211,14 +211,7 @@ export const caseStudyMetaSchema = z.object({
   }),
 });
 
-export type SocialLink = z.infer<typeof socialLinkSchema>;
-export type MediaAsset = z.infer<typeof mediaAssetSchema>;
-export type ServiceOffering = z.infer<typeof serviceOfferingSchema>;
-export type Testimonial = z.infer<typeof testimonialSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
-export type Profile = z.infer<typeof profileSchema>;
 export type Capability = z.infer<typeof capabilitySchema>;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type CaseStudyMeta = z.infer<typeof caseStudyMetaSchema>;
-export type LocalizableText = z.infer<typeof localizableTextSchema>;
-export type LocaleText = z.infer<typeof localeTextSchema>;
