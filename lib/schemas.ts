@@ -30,13 +30,6 @@ const serviceOfferingSchema = z.object({
   featured: z.boolean().default(false),
 });
 
-const testimonialSchema = z.object({
-  name: z.string().min(1),
-  role: z.string().min(1),
-  company: z.string().min(1),
-  quote: localeTextSchema,
-});
-
 const capabilitySchema = z.object({
   slug: z.string().min(1),
   title: localeTextSchema,
@@ -69,13 +62,11 @@ export const siteSettingsSchema = z.object({
   contact: z.object({
     email: z.string().email(),
     whatsapp: z.string().min(1),
-    calendly: z.string().url().optional().or(z.literal("")),
     responseTime: localeTextSchema,
     availabilityNote: localeTextSchema,
   }),
   socials: z.array(socialLinkSchema).min(1),
   services: z.array(serviceOfferingSchema).min(1),
-  testimonials: z.array(testimonialSchema).default([]),
   seo: z.object({
     siteUrl: z.string().url(),
     defaultTitle: z.string().min(1),
@@ -147,13 +138,6 @@ export const homeContentSchema = z.object({
     title: z.string().min(1),
     body: z.array(z.string().min(1)).min(1),
   }),
-  testimonials: z
-    .object({
-      eyebrow: z.string().min(1),
-      title: z.string().min(1),
-      intro: z.string().min(1),
-    })
-    .optional(),
   otherWork: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
