@@ -308,7 +308,7 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
           </div>
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#141414] transition hover:bg-white hover:text-[#141414]"
           >
             {home.hero.primaryCtaLabel}
             <ArrowRight className="h-4 w-4" aria-hidden />
