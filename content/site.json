@@ -349,7 +349,7 @@
         "tools": [
           "Vercel",
           "Search Console",
-          "SEO in 42 languages",
+          "Multilingual SEO",
           "Analytics",
           "Store listings"
         ]
@@ -427,12 +427,12 @@
           "it": "Sviluppo con Next.js e React, con autenticazione Supabase, funzioni edge e pagamenti."
         },
         {
-          "en": "Multilingual SEO at scale: one of my products runs in 42 languages.",
-          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues.",
-          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 42 لغة.",
-          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 42 idiomas.",
-          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 42 Sprachen.",
-          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 42 lingue."
+          "en": "Multilingual SEO at scale: one of my products runs in 20 languages.",
+          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 20 langues.",
+          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 20 لغة.",
+          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 20 idiomas.",
+          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 20 Sprachen.",
+          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 20 lingue."
         }
       ],
       "featured": true
