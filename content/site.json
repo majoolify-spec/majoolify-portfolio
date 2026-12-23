@@ -101,12 +101,12 @@
           "it": "Lanciati nel 2026"
         },
         "value": {
-          "en": "3 products, 2 Chrome extensions, 1 Android app",
-          "fr": "3 produits, 2 extensions Chrome, 1 app Android",
-          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android واحد",
-          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android",
-          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App",
-          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android"
+          "en": "3 products, 2 Chrome extensions, 1 Android app in testing",
+          "fr": "3 produits, 2 extensions Chrome, 1 app Android en test",
+          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android قيد الاختبار",
+          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android en pruebas",
+          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App im Test",
+          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android in test"
         }
       },
       {
