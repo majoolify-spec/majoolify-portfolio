@@ -20,8 +20,8 @@
   },
   "dependencies": {
     "lucide-react": "^1.14.0",
-    "next": "^16.2.5",
-    "next-auth": "^4.24.14",
+    "next": "^16.5.3",
+    "next-auth": "^4.24.15",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

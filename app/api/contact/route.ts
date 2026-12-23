@@ -3,12 +3,16 @@ import { locales } from "../../../lib/locale";
 
 const BREVO_SEND_URL = "https://api.brevo.com/v3/smtp/email";
 
-const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
+// Both limits are counted in this server's memory, so each instance counts for itself and a
+// new one starts from zero. A limit across servers needs a Vercel Firewall rate rule on
+// /api/contact (set in the dashboard, not in this code).
+const PER_ADDRESS_LIMIT = { max: 5, windowMs: 5 * 60 * 1000 };
+// All senders together, so a flood from many addresses cannot drain the shared mail account at once.
+const GLOBAL_LIMIT = { max: 10, windowMs: 60 * 1000 };
 
 type RateLimitEntry = {
   count: number;
-  windowStart: number;
+  resetAt: number;
 };
 
 const rateLimitStore = new Map<string, RateLimitEntry>();
@@ -22,50 +26,65 @@ const contactSchema = z.object({
   website: z.string().max(0).optional().default(""),
 });
 
-function getClientFingerprint(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for") || "";
-  const firstIp = forwardedFor.split(",")[0]?.trim() || "unknown-ip";
-  const userAgent = request.headers.get("user-agent")?.trim() || "unknown-ua";
-  return `${firstIp}:${userAgent}`;
+// Vercel overwrites x-forwarded-for with the address that connected to it, so the caller cannot
+// choose it. Nothing the caller controls (such as User-Agent) may be part of the key.
+function getClientAddress(request: Request) {
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown-ip";
 }
 
-function isRateLimited(request: Request) {
+function isRateLimited(key: string, limit: { max: number; windowMs: number }) {
   const now = Date.now();
-  const fingerprint = getClientFingerprint(request);
 
-  for (const [key, value] of rateLimitStore.entries()) {
-    if (now - value.windowStart > RATE_LIMIT_WINDOW_MS) {
-      rateLimitStore.delete(key);
+  for (const [storedKey, entry] of rateLimitStore.entries()) {
+    if (now >= entry.resetAt) {
+      rateLimitStore.delete(storedKey);
     }
   }
 
-  const current = rateLimitStore.get(fingerprint);
+  const current = rateLimitStore.get(key);
 
   if (!current) {
-    rateLimitStore.set(fingerprint, { count: 1, windowStart: now });
+    rateLimitStore.set(key, { count: 1, resetAt: now + limit.windowMs });
     return false;
   }
 
-  if (now - current.windowStart > RATE_LIMIT_WINDOW_MS) {
-    rateLimitStore.set(fingerprint, { count: 1, windowStart: now });
-    return false;
-  }
-
-  if (current.count >= RATE_LIMIT_MAX_REQUESTS) {
+  if (current.count >= limit.max) {
     return true;
   }
 
   current.count += 1;
-  rateLimitStore.set(fingerprint, current);
   return false;
 }
 
+// Browsers send Origin on every POST. Requests without one (scripts) are left to the limits.
+function isForeignOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+
+  const host = request.headers.get("host") || new URL(request.url).host;
+  return !URL.canParse(origin) || new URL(origin).host !== host;
+}
+
+function tooManyRequests() {
+  return Response.json(
+    { ok: false, error: "Too many requests. Please try again in a few minutes." },
+    { status: 429 },
+  );
+}
+
 export async function POST(request: Request) {
-  if (isRateLimited(request)) {
-    return Response.json(
-      { ok: false, error: "Too many requests. Please try again in a few minutes." },
-      { status: 429 },
-    );
+  if (isForeignOrigin(request)) {
+    return Response.json({ ok: false, error: "Cross-origin requests are not allowed." }, { status: 403 });
+  }
+
+  // A plain-text or form post can be sent from another site without a preflight; JSON cannot.
+  const contentType = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return Response.json({ ok: false, error: "Expected a JSON request." }, { status: 415 });
+  }
+
+  if (isRateLimited(`ip:${getClientAddress(request)}`, PER_ADDRESS_LIMIT)) {
+    return tooManyRequests();
   }
 
   const payload = contactSchema.safeParse(await request.json().catch(() => null));
@@ -75,6 +94,11 @@ export async function POST(request: Request) {
       { ok: false, error: "Invalid contact request payload." },
       { status: 400 },
     );
+  }
+
+  // Counted after validation so junk that sends nothing cannot use up everyone's allowance.
+  if (isRateLimited("all", GLOBAL_LIMIT)) {
+    return tooManyRequests();
   }
 
   const { locale, name, email, company, brief } = payload.data;
