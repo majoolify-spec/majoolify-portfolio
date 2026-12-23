@@ -78,7 +78,7 @@ export async function getHomeContent(locale: Locale) {
   return cached();
 }
 
-export async function getCaseStudySlugs() {
+async function getCaseStudySlugs() {
   const entries = await readdir(join(CONTENT_ROOT, "case-studies"), {
     withFileTypes: true,
   });
@@ -109,7 +109,7 @@ export async function getCaseStudyMeta(slug: string) {
   return cached();
 }
 
-export async function getCaseStudyBodySource(slug: string, locale: Locale) {
+async function getCaseStudyBodySource(slug: string, locale: Locale) {
   if (IS_DEV) {
     return readFile(join(CONTENT_ROOT, "case-studies", slug, `${locale}.mdx`), "utf8");
   }

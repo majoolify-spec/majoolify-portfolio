@@ -51,7 +51,7 @@ export const PLACES: Record<Place, { name: string; icon: string; url?: string; d
   Other: { name: "Somewhere else", icon: "majoolify.svg", days: 14 },
 };
 
-export type PageLink = { name: string; group: string; product: Scope; icon: string; url: string; note: string };
+type PageLink = { name: string; group: string; product: Scope; icon: string; url: string; note: string };
 const searchConsole = (domain: string) => `https://search.google.com/search-console?resource_id=sc-domain%3A${domain}`;
 /** Every console the owner used to open one by one. */
 export const LINKS: PageLink[] = [

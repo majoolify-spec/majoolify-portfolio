@@ -5,7 +5,7 @@ import { ago, type View } from "./parts";
 export const siteName = (product: Scope) => (product === "All" ? "Majoolify" : product);
 
 /** `live` marks the deploy visitors see now: the newest one that worked. */
-export function deployState(deploy: Deploy, live: boolean) {
+function deployState(deploy: Deploy, live: boolean) {
   if (hasFailed(deploy)) return { text: "Failed", tone: "bad" };
   if (isRunning(deploy)) return { text: "Building", tone: "info busy" };
   return live ? { text: "Live", tone: "ok" } : { text: "Replaced", tone: "" };

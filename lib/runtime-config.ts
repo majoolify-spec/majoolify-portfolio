@@ -1,11 +1,11 @@
 import { getPublishMode, type PublishMode } from "./publish-mode";
 
-export type ConfigAreaStatus = {
+type ConfigAreaStatus = {
   ready: boolean;
   missing: string[];
 };
 
-export type RuntimeConfigStatus = {
+type RuntimeConfigStatus = {
   auth: ConfigAreaStatus;
   publish: ConfigAreaStatus & { mode: PublishMode };
   contact: ConfigAreaStatus;

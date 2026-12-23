@@ -15,7 +15,7 @@ const rawUmamiId = (process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? "").trim();
 export const GA4_MEASUREMENT_ID = /^G-[A-Z0-9]{6,}$/i.test(rawGa4Id) ? rawGa4Id : "";
 export const UMAMI_WEBSITE_ID = /^[0-9a-f-]{36}$/i.test(rawUmamiId) ? rawUmamiId : "";
 
-export const CONSENT_STORAGE_KEY = "majoolify.analytics-consent";
+const CONSENT_STORAGE_KEY = "majoolify.analytics-consent";
 export const CONSENT_CHANGE_EVENT = "majoolify:analytics-consent-change";
 
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
