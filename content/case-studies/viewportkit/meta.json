@@ -102,7 +102,14 @@
         "de": "Automatisierte Tests",
         "it": "Test automatici"
       },
-      "value": "781"
+      "value": {
+        "en": "1,400+",
+        "fr": "1 400+",
+        "ar": "+1,400",
+        "es": "Más de 1400",
+        "de": "1.400+",
+        "it": "1.400+"
+      }
     },
     {
       "label": {
