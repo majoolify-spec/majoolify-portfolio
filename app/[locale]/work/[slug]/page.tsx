@@ -259,7 +259,7 @@ export default async function CaseStudyPage({
             </div>
             <Link
               href={`/${resolvedLocale}#contact`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#141414] transition hover:bg-white hover:text-[#141414]"
             >
               {copy.chrome.startProject}
               <ArrowRight className="h-4 w-4" />
