@@ -30,7 +30,7 @@
         "label": "lingue supportate da Wishfora"
       },
       {
-        "value": "2,400+",
+        "value": "2.400+",
         "label": "test automatici in PromptVar e ViewportKit"
       }
     ]
@@ -89,7 +89,7 @@
     "points": [
       "Agenti AI di coding per il lavoro di routine, con un piano scritto su quale modello fa cosa, così dedico il mio tempo ad architettura e decisioni.",
       "Audit multi-agente prima di ogni lancio, su sicurezza, accessibilità, prestazioni e testi, con ogni segnalazione verificata a mano.",
-      "Test unitari e controlli end-to-end con Playwright su ogni prodotto: oltre 2,400 test tra PromptVar e ViewportKit.",
+      "Test unitari e controlli end-to-end con Playwright su ogni prodotto: oltre 2.400 test tra PromptVar e ViewportKit.",
       "Un mio server MCP per i dati Supabase, con tabelle in allow-list e nessun SQL libero, così gli strumenti AI possono aiutare senza mettere a rischio il database."
     ]
   },
