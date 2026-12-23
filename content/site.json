@@ -15,7 +15,7 @@
     "overview": {
       "en": "Majoolify is the independent software studio of Ahmed Majoul, a full-stack developer in Tunis. He builds web apps, browser extensions and mobile apps from the first commit to launch, and in 2026 the studio shipped three products of its own.",
       "fr": "Majoolify est le studio logiciel indépendant d’Ahmed Majoul, développeur full-stack à Tunis. Il développe des applications web, des extensions de navigateur et des applications mobiles, du premier commit jusqu’au lancement, et le studio a lancé trois produits maison en 2026.",
-      "ar": "Majoolify هو استوديو البرمجيات المستقل لأحمد المعول، مطوّر full-stack في تونس. يبني تطبيقات ويب وإضافات متصفح وتطبيقات جوال من أول commit حتى الإطلاق، وقد أطلق الاستوديو في 2026 ثلاثة منتجات من صنعه.",
+      "ar": "Majoolify هو استوديو البرمجيات المستقل لأحمد ماجول، مطوّر full-stack في تونس. يبني تطبيقات ويب وإضافات متصفح وتطبيقات جوال من أول commit حتى الإطلاق، وقد أطلق الاستوديو في 2026 ثلاثة منتجات من صنعه.",
       "es": "Majoolify es el estudio de software independiente de Ahmed Majoul, desarrollador full-stack en Túnez. Crea aplicaciones web, extensiones de navegador y apps móviles desde el primer commit hasta el lanzamiento, y en 2026 el estudio lanzó tres productos propios.",
       "de": "Majoolify ist das unabhängige Softwarestudio von Ahmed Majoul, einem Full-Stack-Entwickler in Tunis. Er baut Web-Apps, Browser-Erweiterungen und Mobile Apps vom ersten Commit bis zum Launch, und 2026 hat das Studio drei eigene Produkte veröffentlicht.",
       "it": "Majoolify è lo studio software indipendente di Ahmed Majoul, sviluppatore full-stack a Tunisi. Realizza web app, estensioni per browser e app mobile dal primo commit al lancio e nel 2026 lo studio ha pubblicato tre prodotti propri."
@@ -23,7 +23,7 @@
     "legalBlurb": {
       "en": "Majoolify is Ahmed Majoul's registered independent software development studio in Tunisia. It builds and launches web apps, Chrome extensions and mobile apps for clients and for itself.",
       "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même.",
-      "ar": "Majoolify هو استوديو أحمد المعول المستقل لتطوير البرمجيات، المسجّل في تونس. يبني ويطلق تطبيقات ويب وإضافات Chrome وتطبيقات جوال للعملاء ولنفسه.",
+      "ar": "Majoolify هو استوديو أحمد ماجول المستقل لتطوير البرمجيات، المسجّل في تونس. يبني ويطلق تطبيقات ويب وإضافات Chrome وتطبيقات جوال للعملاء ولنفسه.",
       "es": "Majoolify es el estudio independiente de desarrollo de software de Ahmed Majoul, registrado en Túnez. Crea y lanza aplicaciones web, extensiones de Chrome y apps móviles, para clientes y para sí mismo.",
       "de": "Majoolify ist das eingetragene, unabhängige Softwareentwicklungsstudio von Ahmed Majoul in Tunesien. Es baut und veröffentlicht Web-Apps, Chrome-Erweiterungen und Mobile Apps für Kunden und für sich selbst.",
       "it": "Majoolify è lo studio indipendente di sviluppo software registrato di Ahmed Majoul in Tunisia. Sviluppa e lancia web app, estensioni Chrome e app mobile per i clienti e per sé."
@@ -49,7 +49,7 @@
     "intro": {
       "en": "I'm Ahmed Majoul, a full-stack developer. I build the web app, the backend, the Chrome extension and the mobile app myself, working from your designs or a written brief. Because one developer owns the whole codebase, decisions get made once and ship fast.",
       "fr": "Je suis Ahmed Majoul, développeur full-stack. Je développe moi-même l’application web, le backend, l’extension Chrome et l’application mobile, à partir de vos maquettes ou d’un brief écrit. Comme un seul développeur porte tout le code, chaque décision n’est prise qu’une fois et part vite en production.",
-      "ar": "أنا أحمد المعول، مطوّر full-stack. أبني بنفسي تطبيق الويب والخلفية وإضافة Chrome وتطبيق الجوال، انطلاقًا من تصاميمك أو من ملخص مكتوب. ولأن مطوّرًا واحدًا يملك الشيفرة كاملة، تُتخذ القرارات مرة واحدة وتنتقل إلى الإنتاج بسرعة.",
+      "ar": "أنا أحمد ماجول، مطوّر full-stack. أبني بنفسي تطبيق الويب والخلفية وإضافة Chrome وتطبيق الجوال، انطلاقًا من تصاميمك أو من ملخص مكتوب. ولأن مطوّرًا واحدًا يملك الشيفرة كاملة، تُتخذ القرارات مرة واحدة وتنتقل إلى الإنتاج بسرعة.",
       "es": "Soy Ahmed Majoul, desarrollador full-stack. Construyo yo mismo la aplicación web, el backend, la extensión de Chrome y la app móvil, a partir de sus diseños o de un brief escrito. Como un solo desarrollador se encarga de todo el código, cada decisión se toma una sola vez y llega rápido a producción.",
       "de": "Ich bin Ahmed Majoul, Full-Stack-Entwickler. Web-App, Backend, Chrome-Erweiterung und Mobile App baue ich selbst, nach Ihren Entwürfen oder einem schriftlichen Briefing. Weil ein Entwickler den gesamten Code verantwortet, werden Entscheidungen nur einmal getroffen und gehen schnell live.",
       "it": "Sono Ahmed Majoul, sviluppatore full-stack. Sviluppo io stesso la web app, il backend, l'estensione Chrome e l'app mobile, partendo dai tuoi design o da un brief scritto. Poiché un solo sviluppatore segue l'intero codice, le decisioni si prendono una volta sola e si arriva online in fretta."
