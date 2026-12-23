@@ -144,6 +144,5 @@ export const fr: UiCopy = {
     privacyDescription:
       "Comment Majoolify traite les informations du formulaire de contact, la mesure d’audience facultative et la mesure agrégée sans cookies.",
     shippedProducts: "Produits lancés",
-    manifestName: "Le studio logiciel de {founder}",
   },
 };

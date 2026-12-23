@@ -143,6 +143,5 @@ export const de: UiCopy = {
     privacyTitle: "Datenschutz",
     privacyDescription: "Wie Majoolify Informationen aus dem Kontaktformular, optionale einwilligungsbasierte Analytics und die cookielose, aggregierte Besuchsmessung handhabt.",
     shippedProducts: "Veröffentlichte Produkte",
-    manifestName: "Das Softwarestudio von {founder}",
   },
 };

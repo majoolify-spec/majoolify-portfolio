@@ -145,7 +145,6 @@ export const en = {
     privacyTitle: "Privacy",
     privacyDescription: "How Majoolify handles contact-form information, optional consent-based analytics and cookieless, aggregate visit measurement.",
     shippedProducts: "Shipped products",
-    manifestName: "{founder}'s software studio",
   },
 };
 

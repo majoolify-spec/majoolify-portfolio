@@ -143,6 +143,5 @@ export const es: UiCopy = {
     privacyTitle: "Privacidad",
     privacyDescription: "Cómo gestiona Majoolify la información del formulario de contacto y la analítica opcional basada en el consentimiento.",
     shippedProducts: "Productos lanzados",
-    manifestName: "El estudio de software de {founder}",
   },
 };

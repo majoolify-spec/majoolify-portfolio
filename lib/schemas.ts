@@ -37,7 +37,7 @@ const testimonialSchema = z.object({
   quote: localeTextSchema,
 });
 
-export const capabilitySchema = z.object({
+const capabilitySchema = z.object({
   slug: z.string().min(1),
   title: localeTextSchema,
   summary: localeTextSchema,
@@ -61,7 +61,6 @@ export const siteSettingsSchema = z.object({
     legalName: z.string().min(1),
     founder: z.string().min(1),
     location: z.string().min(1),
-    country: z.string().min(1),
     taglines: localeTextSchema,
     overview: localeTextSchema,
     legalBlurb: localeTextSchema,
@@ -83,10 +82,6 @@ export const siteSettingsSchema = z.object({
     defaultDescription: z.string().min(1),
     defaultOgImage: z.string().startsWith("/"),
     keywords: z.array(z.string().min(1)).min(1),
-  }),
-  admin: z.object({
-    repository: z.string().min(1),
-    branch: z.string().min(1),
   }),
 });
 
