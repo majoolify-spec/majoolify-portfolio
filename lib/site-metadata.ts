@@ -318,9 +318,9 @@ export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: C
               url: liveUrl,
               brand: { "@type": "Brand", name: title },
               offers: {
-                "@type": "Offer",
+                "@type": "AggregateOffer",
                 url: liveUrl,
-                price: "0",
+                lowPrice: "0",
                 priceCurrency: "USD",
                 availability: "https://schema.org/InStock",
               },
