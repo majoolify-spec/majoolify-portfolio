@@ -143,6 +143,5 @@ export const ar: UiCopy = {
     privacyTitle: "الخصوصية",
     privacyDescription: "كيف تتعامل Majoolify مع معلومات نموذج التواصل ومع التحليلات الاختيارية القائمة على الموافقة وقياس الزيارات المجمّع دون ملفات تعريف ارتباط.",
     shippedProducts: "المنتجات المُطلقة",
-    manifestName: "استوديو برمجيات {founder}",
   },
 };

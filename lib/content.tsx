@@ -145,7 +145,6 @@ export async function getVisibleCaseStudySlugs() {
 export async function getCaseStudyDetail(
   slug: string,
   locale: Locale,
-  options?: { allowDraft?: boolean },
 ) {
   const meta = await getCaseStudyMeta(slug).catch(() => null);
 
@@ -153,7 +152,7 @@ export async function getCaseStudyDetail(
     notFound();
   }
 
-  if (meta.status === "draft" && !options?.allowDraft) {
+  if (meta.status === "draft") {
     notFound();
   }
 

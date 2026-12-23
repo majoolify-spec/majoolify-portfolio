@@ -39,8 +39,6 @@
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
   --scroll-progress: 0;
-  --pointer-x: 50vw;
-  --pointer-y: 35vh;
 }
 
 /*
@@ -82,11 +80,7 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
   --font-sans: var(--font-space-grotesk);
-  --font-serif: var(--font-cormorant);
 }
 
 * {
@@ -115,11 +109,6 @@ body::before {
   background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: linear-gradient(180deg, black 0%, transparent 70%);
-}
-
-/* The pointer glow from the previous design is retired; the layer now only drives scroll progress. */
-.interactive-aura {
-  display: none;
 }
 
 :where(a) {
@@ -232,20 +221,12 @@ select {
   top: 0.85rem;
 }
 
-.on-ink {
-  color: #fff !important;
-}
-
 .on-ink-muted {
   color: rgba(243, 241, 236, 0.82);
 }
 
 .on-ink-soft {
   color: rgba(243, 241, 236, 0.72);
-}
-
-.on-ink-subtle {
-  color: rgba(243, 241, 236, 0.62);
 }
 
 .shell {
@@ -331,12 +312,6 @@ select {
 
 .display-title .mark {
   color: var(--accent);
-}
-
-.serif {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .eyebrow-badge {
