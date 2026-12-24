@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { caseStudyMetaSchema, siteSettingsSchema } from "../lib/schemas";
+import { ui } from "../lib/ui-copy";
 import {
   buildCaseStudyJsonLd,
   buildProfileJsonLd,
@@ -79,6 +80,12 @@ describe("case study and work index structured data", () => {
     const graph = buildCaseStudyJsonLd(site, "en", meta)["@graph"] as Node[];
     expect(graph.some((node) => node["@type"] === "Product")).toBe(false);
     expect(graph[0].datePublished).toBeTruthy();
+  });
+
+  it("does not promise concept projects in the work page description", () => {
+    for (const locale of ["en", "fr", "ar", "es", "de", "it"] as const) {
+      expect(ui(locale).meta.workDescription).not.toMatch(/concept|konzept|أفكار/i);
+    }
   });
 
   it("lists the case studies on the work index and keeps availableLanguage off the organization", async () => {

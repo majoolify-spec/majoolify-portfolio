@@ -133,7 +133,7 @@ export const en = {
   meta: {
     workTitle: "Work",
     workDescription:
-      "Case studies by Majoolify: Wishfora, PromptVar and ViewportKit, three products built and launched in 2026, plus concepts and prototypes.",
+      "Case studies by Majoolify: Wishfora, PromptVar and ViewportKit, three products built and launched in 2026, plus one paused prototype.",
     servicesTitle: "Services",
     servicesDescription:
       "Hire Majoolify, a full-stack developer, to build web apps, Chrome extensions, Expo mobile apps and AI features, from the brief to launch.",

@@ -131,7 +131,7 @@ export const ar: UiCopy = {
   meta: {
     workTitle: "الأعمال",
     workDescription:
-      "دراسات حالة من Majoolify: Wishfora وPromptVar وViewportKit، ثلاثة منتجات بُنيت وأُطلقت في 2026، إضافة إلى أفكار ونماذج أولية.",
+      "دراسات حالة من Majoolify: Wishfora وPromptVar وViewportKit، ثلاثة منتجات بُنيت وأُطلقت في 2026، إضافة إلى نموذج أولي متوقف.",
     servicesTitle: "الخدمات",
     servicesDescription:
       "وظّف Majoolify، مطوّر full-stack، لبناء تطبيقات ويب وإضافات Chrome وتطبيقات جوال بـ Expo وميزات ذكاء اصطناعي، من الطلب إلى الإطلاق.",
