@@ -89,8 +89,12 @@ const ids = (siteUrl: string) => ({
   website: `${siteUrl}/#website`,
 });
 
-function socialProfiles(site: SiteSettings) {
-  return site.socials.filter((social) => social.href.startsWith("http")).map((social) => social.href);
+/** Profile links, minus the LinkedIn address type that belongs to the other entity (company page or person). */
+function socialProfiles(site: SiteSettings, owner: "person" | "organization") {
+  const other = owner === "person" ? "linkedin.com/company/" : "linkedin.com/in/";
+  return site.socials
+    .map((social) => social.href)
+    .filter((href) => href.startsWith("http") && !href.includes(other));
 }
 
 /** Ahmed as a schema.org Person: role, skills and languages come from site.json's profile. */
@@ -108,7 +112,7 @@ function buildPersonNode(site: SiteSettings, locale: Locale) {
     url: toAbsoluteUrl(site.seo.siteUrl, `/${locale}/about`),
     email: `mailto:${site.contact.email}`,
     ...(profile.portrait ? { image: toAbsoluteUrl(site.seo.siteUrl, profile.portrait.src) } : {}),
-    sameAs: socialProfiles(site),
+    sameAs: socialProfiles(site, "person"),
     homeLocation: { "@type": "Place", name: site.brand.location },
     knowsLanguage: profile.languages.map((language) => language.en),
     knowsAbout: [
@@ -150,7 +154,7 @@ export function buildProfileJsonLd(site: SiteSettings, locale: Locale) {
 /** Organization, founder and website, linked by @id so search engines treat them as one entity. */
 export function buildSiteJsonLd(site: SiteSettings, locale: Locale, shipped: CaseStudyMeta[]) {
   const id = ids(site.seo.siteUrl);
-  const profiles = socialProfiles(site);
+  const profiles = socialProfiles(site, "organization");
 
   return {
     "@context": "https://schema.org",
@@ -279,7 +283,7 @@ export function buildCaseStudyJsonLd(site: SiteSettings, locale: Locale, meta: C
     name: site.brand.name,
     url: site.seo.siteUrl,
     logo: { "@type": "ImageObject", url: toAbsoluteUrl(site.seo.siteUrl, "/icons/icon-512.png") },
-    sameAs: socialProfiles(site),
+    sameAs: socialProfiles(site, "organization"),
   };
   const productImage = toAbsoluteUrl(site.seo.siteUrl, meta.icon ?? meta.previewMedia[0].src);
 
