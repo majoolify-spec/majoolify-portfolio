@@ -75,7 +75,7 @@ describe("case study and work index structured data", () => {
 
   it("emits no Product for a case study without a live free product", async () => {
     const site = await loadSite();
-    const meta = await loadMeta("strategy-game-design");
+    const meta = await loadMeta("video-task-automation");
     const graph = buildCaseStudyJsonLd(site, "en", meta)["@graph"] as Node[];
     expect(graph.some((node) => node["@type"] === "Product")).toBe(false);
     expect(graph[0].datePublished).toBeTruthy();
