@@ -299,7 +299,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
                 <div>
                   <dt className="text-[var(--muted)]">{ui(locale).contactForm.emailShort}</dt>
                   <dd className="mt-1 text-lg font-semibold">
-                    <a href={`mailto:${site.contact.email}`} className="hover:text-[var(--accent-strong)]">
+                    <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center hover:text-[var(--accent-strong)]">
                       {site.contact.email}
                     </a>
                   </dd>
@@ -311,7 +311,7 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
                       href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="hover:text-[var(--accent-strong)]"
+                      className="inline-flex min-h-11 items-center hover:text-[var(--accent-strong)]"
                     >
                       {site.contact.whatsapp}
                     </a>

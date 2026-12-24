@@ -22,7 +22,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   weight: ["400", "500", "700"],
   subsets: ["arabic"],
-  display: "swap",
+  // "optional": a late swap from the system Arabic face moved the whole page on first load.
+  display: "optional",
   preload: false,
 });
 
