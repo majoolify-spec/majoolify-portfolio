@@ -50,7 +50,7 @@
     "intro": "Four kinds of work, each one backed by a product I built and launched myself."
   },
   "work": {
-    "eyebrow": "Shipped in 2026",
+    "eyebrow": "Shipped products",
     "title": "Three products, live on their own domains.",
     "intro": "I built and launched each one myself: the interface, the backend, the extension or mobile app, and the store listings. They're the clearest proof of what I can do for you."
   },
@@ -105,8 +105,8 @@
   "contact": {
     "eyebrow": "Start a project",
     "title": "Have a product to build? Let's talk.",
-    "intro": "Send a short brief: what you're building, where it stands today, and when you'd like to launch. I'll reply within 24 hours with questions or a first plan.",
+    "intro": "Send a short brief: what you're building, where it stands today, and when you'd like to launch. I'll reply with questions or a first plan.",
     "submitLabel": "Send brief",
-    "formSuccess": "Thanks, your brief is in. I'll reply within 24 hours."
+    "formSuccess": "Thanks, your brief is in. I'll reply by email."
   }
 }

@@ -161,7 +161,6 @@ export function ContactPage({ locale, site, home }: SharedPageProps) {
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--secondary)]" />
               <span>{copy.chrome.location}</span>
             </p>
-            <p>{localizeCopy(site.contact.responseTime, locale)}</p>
           </div>
         }
       />

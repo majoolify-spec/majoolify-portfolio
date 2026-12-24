@@ -137,7 +137,7 @@ export const ar: UiCopy = {
       "وظّف Majoolify، مطوّر full-stack، لبناء تطبيقات ويب وإضافات Chrome وتطبيقات جوال بـ Expo وميزات ذكاء اصطناعي، من الطلب إلى الإطلاق.",
     contactTitle: "تواصل",
     contactDescription:
-      "أرسل إلى Majoolify ملخصًا قصيرًا لمشروعك: تطبيق ويب أو إضافة Chrome أو تطبيق جوال. يرد Ahmed Majoul خلال 24 ساعة.",
+      "أرسل إلى Majoolify ملخصًا قصيرًا لمشروعك: تطبيق ويب أو إضافة Chrome أو تطبيق جوال. يرد Ahmed Majoul بأسئلة أو بخطة أولى.",
     aboutTitle: "عن Ahmed Majoul",
     aboutDescription:
       "Ahmed Majoul مطوّر full-stack في تونس: Next.js وReact وSupabase وإضافات Chrome وتطبيقات Expo وميزات الذكاء الاصطناعي وSEO.",

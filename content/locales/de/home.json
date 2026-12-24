@@ -50,7 +50,7 @@
     "intro": "Vier Arten von Arbeit, jede durch ein Produkt belegt, das ich selbst gebaut und veröffentlicht habe."
   },
   "work": {
-    "eyebrow": "2026 veröffentlicht",
+    "eyebrow": "Veröffentlichte Produkte",
     "title": "Drei Produkte, live auf eigenen Domains.",
     "intro": "Ich habe jedes selbst gebaut und veröffentlicht: Oberfläche, Backend, Erweiterung oder Mobile App und die Store-Einträge. Sie sind der beste Beleg dafür, was ich für Sie leisten kann."
   },
@@ -105,8 +105,8 @@
   "contact": {
     "eyebrow": "Projekt starten",
     "title": "Sie haben ein Produkt zu bauen? Sprechen wir darüber.",
-    "intro": "Schicken Sie ein kurzes Briefing: was Sie bauen, wo es heute steht und wann Sie starten möchten. Ich antworte innerhalb von 24 Stunden mit Rückfragen oder einem ersten Plan.",
+    "intro": "Schicken Sie ein kurzes Briefing: was Sie bauen, wo es heute steht und wann Sie starten möchten. Ich antworte mit Rückfragen oder einem ersten Plan.",
     "submitLabel": "Briefing senden",
-    "formSuccess": "Danke, Ihr Briefing ist angekommen. Ich antworte innerhalb von 24 Stunden."
+    "formSuccess": "Danke, Ihr Briefing ist angekommen. Ich antworte per E-Mail."
   }
 }

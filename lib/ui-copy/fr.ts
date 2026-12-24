@@ -137,7 +137,7 @@ export const fr: UiCopy = {
       "Confiez à Majoolify, développeur full-stack, vos apps web, extensions Chrome, apps mobiles Expo et fonctions IA, du brief au lancement.",
     contactTitle: "Contact",
     contactDescription:
-      "Envoyez à Majoolify un brief court pour une application web, une extension Chrome ou une app mobile. Ahmed Majoul répond sous 24 heures.",
+      "Envoyez à Majoolify un brief court pour une application web, une extension Chrome ou une app mobile. Ahmed Majoul répond avec des questions ou un premier plan.",
     aboutTitle: "À propos d’Ahmed Majoul",
     aboutDescription:
       "Ahmed Majoul est développeur full-stack à Tunis : Next.js, React, Supabase, extensions Chrome, apps Expo, IA et SEO.",
