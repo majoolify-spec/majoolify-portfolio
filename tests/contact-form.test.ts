@@ -9,7 +9,10 @@ describe("contact form", () => {
     const html = renderToStaticMarkup(
       createElement(ContactForm, { locale: "fr", labels: ui("fr").contactForm, submitLabel: "Envoyer", successMessage: "Merci" }),
     );
-    expect(html).toMatch(/<input[^>]*name="name"[^>]*minlength="2"/i);
-    expect(html).toMatch(/<textarea[^>]*name="brief"[^>]*minlength="10"/i);
+    // React decides the attribute order, so look inside the whole tag.
+    const nameInput = html.match(/<input[^>]*name="name"[^>]*>/i)?.[0] ?? "";
+    const briefArea = html.match(/<textarea[^>]*name="brief"[^>]*>/i)?.[0] ?? "";
+    expect(nameInput).toMatch(/minlength="2"/i);
+    expect(briefArea).toMatch(/minlength="10"/i);
   });
 });
