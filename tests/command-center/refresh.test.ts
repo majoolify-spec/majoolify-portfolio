@@ -35,7 +35,7 @@ afterEach(() => {
 
 test("saves every source that is due, also when some fail", async () => {
   const { sources, readings } = await refresh(false, NOW);
-  expect(saves.filter((save) => save.fn === "command_center_save_source").map((save) => save.body.p_id).sort()).toEqual(["email", "people", "stores", "websites"]);
+  expect(saves.filter((save) => save.fn === "command_center_save_source").map((save) => save.body.p_id).sort()).toEqual(["email", "people", "replies", "stores", "websites"]);
   expect(sources.people).toMatchObject({ error: null });
   expect(sources.email).toMatchObject({ data: null, error: "Brevo answered with an error (500)" });
   expect(readings).toContainEqual({ date: "2026-12-13", product: "PromptVar", metric: "active30", value: 5 });

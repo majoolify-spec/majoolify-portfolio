@@ -14,6 +14,7 @@ export const SOURCES: Record<SourceId, { name: string; keys: string[]; minutes: 
   people: { name: "Your product databases", keys: ["COMMAND_CENTER_TOKEN", "WISHFORA_SUPABASE_URL", "WISHFORA_SUPABASE_KEY", "PROMPTVAR_SUPABASE_URL", "PROMPTVAR_SUPABASE_KEY"], minutes: 30 },
   vercel: { name: "Vercel", keys: ["VERCEL_API_TOKEN", "VERCEL_TEAM_ID", "COMMAND_CENTER_VERCEL_PROJECTS"], minutes: 10 },
   bill: { name: "Vercel bill", keys: ["VERCEL_API_TOKEN", "VERCEL_TEAM_ID"], minutes: 1200 },
+  replies: { name: "Prospect replies", keys: ["BREVO_API_KEY"], minutes: 15 },
   email: { name: "Brevo", keys: ["BREVO_API_KEY"], minutes: 60 },
   bing: { name: "Bing Webmaster Tools", keys: ["BING_WEBMASTER_KEY"], minutes: 720 },
   github: { name: "GitHub", keys: ["GITHUB_READ_TOKEN", "COMMAND_CENTER_GITHUB_REPOS"], minutes: 60 },

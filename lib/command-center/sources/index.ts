@@ -6,6 +6,7 @@ import { readGithub } from "./github";
 import { readLaunches } from "./launches";
 import { readMoney } from "./money";
 import { readPeople } from "./people";
+import { readReplies } from "./replies";
 import { readChromeReviews, readPlayReviews } from "./reviews";
 import { readSearch } from "./search";
 import { readStoreVisits } from "./store-visits";
@@ -18,6 +19,7 @@ export const READERS: { [K in SourceId]: () => Promise<SourceData[K]> } = {
   people: readPeople,
   vercel: () => readVercel(),
   bill: () => readBill(),
+  replies: readReplies,
   email: readEmail,
   bing: readBing,
   github: () => readGithub(),

@@ -108,7 +108,11 @@ export type LaunchData = {
   launches: { product: Product; name: string; date: string; votes: number; comments: number; url: string }[];
 };
 
+/** Forwarded mail that answers the owner's outreach, newest first. */
+export type ReplyData = { replies: { id: string; product: Product; subject: string; at: string }[] };
+
 export type SourceData = {
+  replies: ReplyData;
   search: SearchData;
   people: PeopleData;
   vercel: VercelData;
