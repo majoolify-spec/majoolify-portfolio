@@ -44,7 +44,7 @@ export const it: UiCopy = {
     projectsShown: "{count} progetti mostrati",
     openCaseStudy: "Apri il caso di studio",
     portfolio: "Portfolio",
-    portfolioNote: "Casi di studio, dai prodotti lanciati ai concept e ai prototipi.",
+    portfolioNote: "Casi di studio di prodotti lanciati e di un prototipo in pausa.",
   },
   services: {
     bestFit: "Ideale per",
@@ -131,13 +131,13 @@ export const it: UiCopy = {
   meta: {
     workTitle: "Lavori",
     workDescription:
-      "Casi di studio di Majoolify: Wishfora, PromptVar e ViewportKit, tre prodotti sviluppati e lanciati nel 2026, più concept e prototipi.",
+      "Casi di studio di Majoolify: Wishfora, PromptVar e ViewportKit, tre prodotti sviluppati e lanciati nel 2026, più un prototipo in pausa.",
     servicesTitle: "Servizi",
     servicesDescription:
       "Affida a Majoolify, sviluppatore full-stack, web app, estensioni Chrome, app mobile Expo e funzioni AI, dal brief al lancio.",
     contactTitle: "Contatti",
     contactDescription:
-      "Invia a Majoolify un breve brief per una web app, un'estensione Chrome o un'app mobile. Ahmed Majoul risponde entro 24 ore.",
+      "Invia a Majoolify un breve brief per una web app, un'estensione Chrome o un'app mobile. Ahmed Majoul risponde con domande o un primo piano.",
     aboutTitle: "Su Ahmed Majoul",
     aboutDescription:
       "Ahmed Majoul è uno sviluppatore full-stack a Tunisi: Next.js, React, Supabase, estensioni Chrome, app Expo, funzioni AI e SEO.",

@@ -93,12 +93,12 @@
       },
       {
         "label": {
-          "en": "Shipped in 2026",
-          "fr": "Lancés en 2026",
-          "ar": "أُطلق في 2026",
-          "es": "Lanzados en 2026",
-          "de": "2026 veröffentlicht",
-          "it": "Lanciati nel 2026"
+          "en": "Shipped products",
+          "fr": "Produits lancés",
+          "ar": "منتجات مُطلقة",
+          "es": "Productos lanzados",
+          "de": "Veröffentlichte Produkte",
+          "it": "Prodotti lanciati"
         },
         "value": {
           "en": "3 products, 2 Chrome extensions, 1 Android app in testing",
@@ -125,24 +125,6 @@
           "es": "Más de 2400 entre PromptVar y ViewportKit",
           "de": "Über 2.400 in PromptVar und ViewportKit",
           "it": "2.400+ tra PromptVar e ViewportKit"
-        }
-      },
-      {
-        "label": {
-          "en": "Replies within",
-          "fr": "Répond sous",
-          "ar": "يرد خلال",
-          "es": "Responde en",
-          "de": "Antwort innerhalb von",
-          "it": "Risposta entro"
-        },
-        "value": {
-          "en": "24 hours",
-          "fr": "24 heures",
-          "ar": "24 ساعة",
-          "es": "24 horas",
-          "de": "24 Stunden",
-          "it": "24 ore"
         }
       }
     ],
@@ -436,14 +418,6 @@
   "contact": {
     "email": "majoolify@gmail.com",
     "whatsapp": "+216 92 036 046",
-    "responseTime": {
-      "en": "I reply to every project brief within 24 hours.",
-      "fr": "Je réponds à chaque brief projet sous 24 heures.",
-      "ar": "أرد على كل ملخص مشروع خلال 24 ساعة.",
-      "es": "Respondo a cada brief de proyecto en un plazo de 24 horas.",
-      "de": "Ich antworte auf jedes Projektbriefing innerhalb von 24 Stunden.",
-      "it": "Rispondo a ogni brief di progetto entro 24 ore."
-    },
     "availabilityNote": {
       "en": "Open to freelance product builds, extension and mobile work, and long-term collaborations.",
       "fr": "Disponible pour des missions freelance produit, extension ou mobile, et des collaborations long terme.",
@@ -454,10 +428,6 @@
     }
   },
   "socials": [
-    {
-      "label": "GitHub",
-      "href": "https://github.com/ahmedmajoul"
-    },
     {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/ahmedmajoul/"

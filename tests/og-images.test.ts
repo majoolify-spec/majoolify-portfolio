@@ -32,6 +32,6 @@ describe("share images", () => {
   });
 
   it("falls back to the localized home image when a study has no image", () => {
-    expect(getOgImagePath(site, "ar", "ai-frontend-testing-platform")).toBe("/og/home-ar.jpg");
+    expect(getOgImagePath(site, "ar", "confidential-agency-dashboard")).toBe("/og/home-ar.jpg");
   });
 });
