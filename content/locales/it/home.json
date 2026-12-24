@@ -50,7 +50,7 @@
     "intro": "Quattro tipi di lavoro, ciascuno supportato da un prodotto che ho sviluppato e lanciato io stesso."
   },
   "work": {
-    "eyebrow": "Lanciati nel 2026",
+    "eyebrow": "Prodotti lanciati",
     "title": "Tre prodotti, online su domini propri.",
     "intro": "Ho sviluppato e lanciato ciascuno di persona: interfaccia, backend, estensione o app mobile e schede degli store. Sono la prova più chiara di ciò che posso fare per te."
   },
@@ -105,8 +105,8 @@
   "contact": {
     "eyebrow": "Avvia un progetto",
     "title": "Hai un prodotto da costruire? Parliamone.",
-    "intro": "Invia un breve brief: cosa stai costruendo, a che punto sei e quando vorresti lanciare. Rispondo entro 24 ore con domande o un primo piano.",
+    "intro": "Invia un breve brief: cosa stai costruendo, a che punto sei e quando vorresti lanciare. Rispondo con domande o un primo piano.",
     "submitLabel": "Invia il brief",
-    "formSuccess": "Grazie, il tuo brief è arrivato. Ti rispondo entro 24 ore."
+    "formSuccess": "Grazie, il tuo brief è arrivato. Ti rispondo via email."
   }
 }

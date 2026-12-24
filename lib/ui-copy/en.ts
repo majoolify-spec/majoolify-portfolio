@@ -139,7 +139,7 @@ export const en = {
       "Hire Majoolify, a full-stack developer, to build web apps, Chrome extensions, Expo mobile apps and AI features, from the brief to launch.",
     contactTitle: "Contact",
     contactDescription:
-      "Send Majoolify a short project brief for a web app, Chrome extension or mobile app. Ahmed Majoul replies within 24 hours.",
+      "Send Majoolify a short project brief for a web app, Chrome extension or mobile app. Ahmed Majoul replies with questions or a first plan.",
     aboutTitle: "About Ahmed Majoul",
     aboutDescription:
       "Ahmed Majoul is a full-stack developer in Tunis: Next.js, React, Supabase, Chrome extensions, Expo apps, AI features and SEO.",

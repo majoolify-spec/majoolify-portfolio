@@ -50,7 +50,7 @@
     "intro": "Quatre types de missions, chacun appuyé sur un produit que j’ai développé et lancé moi-même."
   },
   "work": {
-    "eyebrow": "Lancés en 2026",
+    "eyebrow": "Produits lancés",
     "title": "Trois produits, en ligne sur leur propre domaine.",
     "intro": "Je les ai développés et lancés seul : l’interface, le backend, l’extension ou l’application mobile, et les fiches store. C’est la preuve la plus claire de ce que je peux faire pour vous."
   },
@@ -105,8 +105,8 @@
   "contact": {
     "eyebrow": "Lancer un projet",
     "title": "Un produit à construire ? Parlons-en.",
-    "intro": "Envoyez un brief court : ce que vous construisez, où en est le projet et quand vous voulez lancer. Je réponds sous 24 heures avec des questions ou un premier plan.",
+    "intro": "Envoyez un brief court : ce que vous construisez, où en est le projet et quand vous voulez lancer. Je réponds avec des questions ou un premier plan.",
     "submitLabel": "Envoyer le brief",
-    "formSuccess": "Merci, votre brief est bien arrivé. Je vous réponds sous 24 heures."
+    "formSuccess": "Merci, votre brief est bien arrivé. Je vous réponds par e-mail."
   }
 }

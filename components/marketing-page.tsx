@@ -319,7 +319,6 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
                 </div>
               </dl>
               <div className="mt-8 space-y-2 text-sm leading-6 text-[var(--muted)]">
-                <p>{localizeCopy(site.contact.responseTime, locale)}</p>
                 <p>{localizeCopy(site.contact.availabilityNote, locale)}</p>
               </div>
             </div>

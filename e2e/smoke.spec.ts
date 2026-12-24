@@ -34,7 +34,7 @@ test("@smoke renders case studies and redirects retired slugs", async ({ page })
   await expect(page.getByRole("heading", { level: 1, name: /ViewportKit/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Visit viewportkit\.com/i })).toBeVisible();
 
-  await page.goto("/en/work/ai-frontend-testing-platform");
+  await page.goto("/en/work/video-task-automation");
   await expect(page.getByRole("link", { name: /Figma file/i })).toBeVisible();
 
   await page.goto("/en/work/website-screenshot-tool");

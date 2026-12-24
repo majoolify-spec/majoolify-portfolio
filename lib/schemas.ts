@@ -64,7 +64,6 @@ export const siteSettingsSchema = z.object({
   contact: z.object({
     email: z.string().email(),
     whatsapp: z.string().min(1),
-    responseTime: localeTextSchema,
     availabilityNote: localeTextSchema,
   }),
   socials: z.array(socialLinkSchema).min(1),
