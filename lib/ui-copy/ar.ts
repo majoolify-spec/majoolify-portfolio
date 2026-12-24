@@ -44,7 +44,7 @@ export const ar: UiCopy = {
     projectsShown: "المشاريع المعروضة: {count}",
     openCaseStudy: "افتح دراسة الحالة",
     portfolio: "الأعمال",
-    portfolioNote: "دراسات حالة، من المنتجات المُطلقة إلى الأفكار والنماذج الأولية.",
+    portfolioNote: "دراسات حالة لمنتجات مُطلقة ولنموذج أولي متوقف.",
   },
   services: {
     bestFit: "الأنسب لـ",

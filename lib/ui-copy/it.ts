@@ -44,7 +44,7 @@ export const it: UiCopy = {
     projectsShown: "{count} progetti mostrati",
     openCaseStudy: "Apri il caso di studio",
     portfolio: "Portfolio",
-    portfolioNote: "Casi di studio, dai prodotti lanciati ai concept e ai prototipi.",
+    portfolioNote: "Casi di studio di prodotti lanciati e di un prototipo in pausa.",
   },
   services: {
     bestFit: "Ideale per",
