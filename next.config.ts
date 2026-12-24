@@ -21,8 +21,20 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   async headers() {
+    // Every page: no framing by other sites, no plugins, and only the origin is sent as referrer.
+    // The policy has no script rules, so analytics and inline scripts keep working.
+    const everyPage = {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+      ],
+    };
     // The private dashboard: never indexed, never framed, never kept in a cache.
-    return ["/command-center", "/api/command-center/:path*"].map((source) => ({
+    // Listed after everyPage, so these values win where both set the same header.
+    const dashboard = ["/command-center", "/api/command-center/:path*"].map((source) => ({
       source,
       headers: [
         { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
@@ -32,6 +44,7 @@ const nextConfig: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
       ],
     }));
+    return [everyPage, ...dashboard];
   },
   async redirects() {
     return [
