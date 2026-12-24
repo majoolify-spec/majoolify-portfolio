@@ -46,7 +46,7 @@ export const en = {
     projectsShown: "{count} projects shown",
     openCaseStudy: "Open case study",
     portfolio: "Portfolio",
-    portfolioNote: "Case studies, from launched products to concepts and prototypes.",
+    portfolioNote: "Case studies of launched products and one paused prototype.",
   },
   services: {
     bestFit: "Best fit",

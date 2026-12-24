@@ -9,6 +9,9 @@ const retiredCaseStudies: Record<string, string> = {
   "website-screenshot-tool-expectation-alignment": "viewportkit",
 };
 
+// Removed case studies send visitors to the work page in their language.
+const removedCaseStudies = ["ai-frontend-testing-platform", "strategy-game-design"];
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
@@ -52,6 +55,11 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/en", permanent: false },
       // A broken outside link sent Google to "/&" (404 in Search Console, Dec 2026).
       { source: "/&", destination: "/en", permanent: true },
+      ...removedCaseStudies.map((slug) => ({
+        source: `/:locale(en|fr|ar|es|de|it)/work/${slug}`,
+        destination: "/:locale/work",
+        permanent: true,
+      })),
       ...Object.entries(retiredCaseStudies).map(([from, to]) => ({
         source: `/:locale(en|fr|ar|es|de|it)/work/${from}`,
         destination: `/:locale/work/${to}`,

@@ -44,7 +44,7 @@ export const fr: UiCopy = {
     projectsShown: "{count} projets affichés",
     openCaseStudy: "Voir l’étude de cas",
     portfolio: "Portfolio",
-    portfolioNote: "Études de cas, des produits lancés aux concepts et prototypes.",
+    portfolioNote: "Études de cas de produits lancés et d’un prototype en pause.",
   },
   services: {
     bestFit: "Idéal pour",
