@@ -97,6 +97,7 @@ export const SOURCE_ICONS: Record<SourceId, string> = {
   people: "supabase.svg",
   vercel: "vercel.svg",
   bill: "vercel.svg",
+  replies: "brevo.svg",
   email: "brevo.svg",
   bing: "microsoftbing.svg",
   github: "github.svg",
@@ -114,6 +115,7 @@ const SOURCE_LINKS: Partial<Record<SourceId, string>> = {
   people: "Supabase",
   vercel: "Vercel",
   bill: "Vercel",
+  replies: "Brevo",
   email: "Brevo",
   bing: "Bing Webmaster Tools",
   github: "GitHub",
@@ -142,6 +144,21 @@ export function findAlerts(saved: Saved, today: string, now: number): Alert[] {
   const week = weekOf(today);
   const alerts: Alert[] = [];
   const add = (key: string, alert: Omit<Alert, "id">) => alerts.push({ id: `${key}:${alert.product}:${week}`, ...alert });
+
+  // One line per reply, until it is ticked. The id is not tied to the week, so a tick stays.
+  for (const reply of sources.replies?.data?.replies ?? []) {
+    if (now - Date.parse(reply.at) > 7 * 86_400_000) continue;
+    alerts.push({
+      id: `reply:${reply.id}`.slice(0, 200),
+      level: "now",
+      product: reply.product,
+      icon: "brevo.svg",
+      title: `A prospect replied about ${reply.product}`,
+      detail: `“${reply.subject}”. Answer it in Gmail, then tick this.`,
+      button: "Open Gmail",
+      link: `https://mail.google.com/mail/#search/${encodeURIComponent(`in:anywhere subject:("${reply.subject.replace(/"/g, "")}")`)}`,
+    });
+  }
 
   for (const site of sources.websites?.data?.sites ?? []) {
     if (site.ok) continue;

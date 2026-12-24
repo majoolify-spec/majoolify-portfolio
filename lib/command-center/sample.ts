@@ -73,6 +73,7 @@ export function sampleSaved(now = Date.now()): Saved {
       usage: 21.4,
       services: [{ name: "Deployment Storage", cost: 9.1 }, { name: "ISR Writes", cost: 6.3 }, { name: "Function Storage", cost: 4.2 }, { name: "Fluid Active CPU", cost: 1.8 }],
     },
+    replies: { replies: [{ id: "sample-reply", product: "PromptVar", subject: "Re: sample outreach", at: okAt }] },
     email: {
       days: daysUpTo(today, 30).map((date) => {
         const sent = around(12);
