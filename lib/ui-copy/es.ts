@@ -81,7 +81,7 @@ export const es: UiCopy = {
       },
       {
         title: "A dónde se envía",
-        body: "Cuando el envío de correo está configurado, la consulta se entrega a Majoolify por correo electrónico a través del proveedor de correo transaccional configurado.",
+        body: "Su consulta se envía a Majoolify por correo a través de Brevo. El sitio está alojado en Vercel, que conserva registros técnicos durante poco tiempo.",
       },
       {
         title: "Conservación y solicitudes",
@@ -92,7 +92,7 @@ export const es: UiCopy = {
     analyticsBody: [
       "Con su permiso, Google Analytics instala cookies para contar las visitas y ver qué páginas se leen. Nunca se usa con fines publicitarios y no se carga nada hasta que usted elige Permitir.",
       "Un contador sin cookies (Umami) puede registrar las vistas de página y los envíos del formulario de contacto sin identificarle. Permanece desactivado si usted rechaza más abajo o si su navegador envía Global Privacy Control.",
-      "Ahrefs Web Analytics, sin cookies y agregado, mide las visitas sin usar cookies y sin identificarle.",
+      "Ahrefs Web Analytics ofrece recuentos de visitas agregados, sin cookies y sin identificarle.",
     ],
   },
   caseStudy: {
@@ -110,6 +110,7 @@ export const es: UiCopy = {
     nextTitle: "¿Quiere que construya algo así?",
   },
   contactForm: {
+    emailShort: "Correo",
     name: "Su nombre",
     email: "Dirección de correo",
     company: "Empresa o producto",

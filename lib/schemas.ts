@@ -10,6 +10,8 @@ const localeTextSchema = z.object({
   it: z.string().min(1).optional(),
 });
 
+const localizableTextSchema = z.union([z.string().min(1), localeTextSchema]);
+
 const socialLinkSchema = z.object({
   label: z.string().min(1),
   href: z.string().url(),
@@ -34,7 +36,7 @@ const capabilitySchema = z.object({
   slug: z.string().min(1),
   title: localeTextSchema,
   summary: localeTextSchema,
-  tools: z.array(z.string().min(1)).min(1),
+  tools: z.array(localizableTextSchema).min(1),
 });
 
 /** Who is behind the studio: shown on the home page and the about page. */
@@ -152,8 +154,6 @@ export const homeContentSchema = z.object({
   }),
 });
 
-const localizableTextSchema = z.union([z.string().min(1), localeTextSchema]);
-
 const caseStudyOutcomeSchema = z.object({
   label: localeTextSchema,
   value: localizableTextSchema,
@@ -169,13 +169,13 @@ export const caseStudyMetaSchema = z.object({
   /** ISO dates (YYYY-MM-DD) for structured data; from the content's first and last git commits. */
   datePublished: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   dateModified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-  /** The live product has a free plan, so its Product offer is priced 0 USD. */
+  /** The live product has a free plan, so its Product offer starts at 0 USD. */
   hasFreePlan: z.boolean().optional(),
   clientLabel: localizableTextSchema,
   role: localizableTextSchema,
   icon: z.string().startsWith("/").optional(),
   services: z.array(z.string().min(1)).min(1),
-  stack: z.array(z.string().min(1)).min(1),
+  stack: z.array(localizableTextSchema).min(1),
   previewMedia: z.array(mediaAssetSchema).min(1),
   gallery: z.array(mediaAssetSchema).default([]),
   title: localeTextSchema,

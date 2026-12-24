@@ -15,7 +15,7 @@
     "overview": {
       "en": "Majoolify is the independent software studio of Ahmed Majoul, a full-stack developer in Tunis. He builds web apps, browser extensions and mobile apps from the first commit to launch, and in 2026 the studio shipped three products of its own.",
       "fr": "Majoolify est le studio logiciel indépendant d’Ahmed Majoul, développeur full-stack à Tunis. Il développe des applications web, des extensions de navigateur et des applications mobiles, du premier commit jusqu’au lancement, et le studio a lancé trois produits maison en 2026.",
-      "ar": "Majoolify هو استوديو البرمجيات المستقل لأحمد المعول، مطوّر full-stack في تونس. يبني تطبيقات ويب وإضافات متصفح وتطبيقات جوال من أول commit حتى الإطلاق، وقد أطلق الاستوديو في 2026 ثلاثة منتجات من صنعه.",
+      "ar": "Majoolify هو استوديو البرمجيات المستقل لأحمد ماجول، مطوّر full-stack في تونس. يبني تطبيقات ويب وإضافات متصفح وتطبيقات جوال من أول commit حتى الإطلاق، وقد أطلق الاستوديو في 2026 ثلاثة منتجات من صنعه.",
       "es": "Majoolify es el estudio de software independiente de Ahmed Majoul, desarrollador full-stack en Túnez. Crea aplicaciones web, extensiones de navegador y apps móviles desde el primer commit hasta el lanzamiento, y en 2026 el estudio lanzó tres productos propios.",
       "de": "Majoolify ist das unabhängige Softwarestudio von Ahmed Majoul, einem Full-Stack-Entwickler in Tunis. Er baut Web-Apps, Browser-Erweiterungen und Mobile Apps vom ersten Commit bis zum Launch, und 2026 hat das Studio drei eigene Produkte veröffentlicht.",
       "it": "Majoolify è lo studio software indipendente di Ahmed Majoul, sviluppatore full-stack a Tunisi. Realizza web app, estensioni per browser e app mobile dal primo commit al lancio e nel 2026 lo studio ha pubblicato tre prodotti propri."
@@ -23,7 +23,7 @@
     "legalBlurb": {
       "en": "Majoolify is Ahmed Majoul's registered independent software development studio in Tunisia. It builds and launches web apps, Chrome extensions and mobile apps for clients and for itself.",
       "fr": "Majoolify est le studio indépendant de développement logiciel d’Ahmed Majoul, enregistré en Tunisie. Il développe et lance des applications web, des extensions Chrome et des applications mobiles, pour ses clients et pour lui-même.",
-      "ar": "Majoolify هو استوديو أحمد المعول المستقل لتطوير البرمجيات، المسجّل في تونس. يبني ويطلق تطبيقات ويب وإضافات Chrome وتطبيقات جوال للعملاء ولنفسه.",
+      "ar": "Majoolify هو استوديو أحمد ماجول المستقل لتطوير البرمجيات، المسجّل في تونس. يبني ويطلق تطبيقات ويب وإضافات Chrome وتطبيقات جوال للعملاء ولنفسه.",
       "es": "Majoolify es el estudio independiente de desarrollo de software de Ahmed Majoul, registrado en Túnez. Crea y lanza aplicaciones web, extensiones de Chrome y apps móviles, para clientes y para sí mismo.",
       "de": "Majoolify ist das eingetragene, unabhängige Softwareentwicklungsstudio von Ahmed Majoul in Tunesien. Es baut und veröffentlicht Web-Apps, Chrome-Erweiterungen und Mobile Apps für Kunden und für sich selbst.",
       "it": "Majoolify è lo studio indipendente di sviluppo software registrato di Ahmed Majoul in Tunisia. Sviluppa e lancia web app, estensioni Chrome e app mobile per i clienti e per sé."
@@ -49,7 +49,7 @@
     "intro": {
       "en": "I'm Ahmed Majoul, a full-stack developer. I build the web app, the backend, the Chrome extension and the mobile app myself, working from your designs or a written brief. Because one developer owns the whole codebase, decisions get made once and ship fast.",
       "fr": "Je suis Ahmed Majoul, développeur full-stack. Je développe moi-même l’application web, le backend, l’extension Chrome et l’application mobile, à partir de vos maquettes ou d’un brief écrit. Comme un seul développeur porte tout le code, chaque décision n’est prise qu’une fois et part vite en production.",
-      "ar": "أنا أحمد المعول، مطوّر full-stack. أبني بنفسي تطبيق الويب والخلفية وإضافة Chrome وتطبيق الجوال، انطلاقًا من تصاميمك أو من ملخص مكتوب. ولأن مطوّرًا واحدًا يملك الشيفرة كاملة، تُتخذ القرارات مرة واحدة وتنتقل إلى الإنتاج بسرعة.",
+      "ar": "أنا أحمد ماجول، مطوّر full-stack. أبني بنفسي تطبيق الويب والخلفية وإضافة Chrome وتطبيق الجوال، انطلاقًا من تصاميمك أو من ملخص مكتوب. ولأن مطوّرًا واحدًا يملك الشيفرة كاملة، تُتخذ القرارات مرة واحدة وتنتقل إلى الإنتاج بسرعة.",
       "es": "Soy Ahmed Majoul, desarrollador full-stack. Construyo yo mismo la aplicación web, el backend, la extensión de Chrome y la app móvil, a partir de sus diseños o de un brief escrito. Como un solo desarrollador se encarga de todo el código, cada decisión se toma una sola vez y llega rápido a producción.",
       "de": "Ich bin Ahmed Majoul, Full-Stack-Entwickler. Web-App, Backend, Chrome-Erweiterung und Mobile App baue ich selbst, nach Ihren Entwürfen oder einem schriftlichen Briefing. Weil ein Entwickler den gesamten Code verantwortet, werden Entscheidungen nur einmal getroffen und gehen schnell live.",
       "it": "Sono Ahmed Majoul, sviluppatore full-stack. Sviluppo io stesso la web app, il backend, l'estensione Chrome e l'app mobile, partendo dai tuoi design o da un brief scritto. Poiché un solo sviluppatore segue l'intero codice, le decisioni si prendono una volta sola e si arriva online in fretta."
@@ -86,7 +86,7 @@
           "en": "Tunis, Tunisia · works remotely",
           "fr": "Tunis, Tunisie · en télétravail",
           "ar": "تونس · يعمل عن بُعد",
-          "es": "Túnez, Túnez · trabaja de forma remota",
+          "es": "Ciudad de Túnez, Túnez · trabaja de forma remota",
           "de": "Tunis, Tunesien · arbeitet remote",
           "it": "Tunisi, Tunisia · lavora da remoto"
         }
@@ -101,12 +101,12 @@
           "it": "Lanciati nel 2026"
         },
         "value": {
-          "en": "3 products, 2 Chrome extensions, 1 Android app",
-          "fr": "3 produits, 2 extensions Chrome, 1 app Android",
-          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android واحد",
-          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android",
-          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App",
-          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android"
+          "en": "3 products, 2 Chrome extensions, 1 Android app in testing",
+          "fr": "3 produits, 2 extensions Chrome, 1 app Android en test",
+          "ar": "3 منتجات، وإضافتا Chrome، وتطبيق Android قيد الاختبار",
+          "es": "3 productos, 2 extensiones de Chrome, 1 app para Android en pruebas",
+          "de": "3 Produkte, 2 Chrome-Erweiterungen, 1 Android-App im Test",
+          "it": "3 prodotti, 2 estensioni Chrome, 1 app Android in test"
         }
       },
       {
@@ -124,7 +124,7 @@
           "ar": "أكثر من 2,400 في PromptVar وViewportKit",
           "es": "Más de 2400 entre PromptVar y ViewportKit",
           "de": "Über 2.400 in PromptVar und ViewportKit",
-          "it": "2,400+ tra PromptVar e ViewportKit"
+          "it": "2.400+ tra PromptVar e ViewportKit"
         }
       },
       {
@@ -192,11 +192,46 @@
           "it": "Dal brief o da un file Figma a interfacce accessibili e responsive, basate su un sistema di componenti riutilizzabile."
         },
         "tools": [
-          "Component systems",
-          "Responsive UI",
-          "Accessibility",
-          "Working from Figma",
-          "UX writing"
+          {
+            "en": "Component systems",
+            "fr": "Systèmes de composants",
+            "ar": "أنظمة المكوّنات",
+            "es": "Sistemas de componentes",
+            "de": "Komponentensysteme",
+            "it": "Sistemi di componenti"
+          },
+          {
+            "en": "Responsive UI",
+            "fr": "UI responsive",
+            "ar": "واجهات متجاوبة",
+            "es": "Interfaz adaptable",
+            "de": "Responsive Oberflächen",
+            "it": "UI responsive"
+          },
+          {
+            "en": "Accessibility",
+            "fr": "Accessibilité",
+            "ar": "إمكانية الوصول",
+            "es": "Accesibilidad",
+            "de": "Barrierefreiheit",
+            "it": "Accessibilità"
+          },
+          {
+            "en": "Working from Figma",
+            "fr": "Travail depuis Figma",
+            "ar": "العمل من Figma",
+            "es": "Trabajo desde Figma",
+            "de": "Arbeit mit Figma",
+            "it": "Lavoro da Figma"
+          },
+          {
+            "en": "UX writing",
+            "fr": "Rédaction d’interface",
+            "ar": "كتابة نصوص الواجهة",
+            "es": "Redacción UX",
+            "de": "UX-Texte",
+            "it": "Testi UX"
+          }
         ]
       },
       {
@@ -299,8 +334,22 @@
         "tools": [
           "LLM APIs",
           "MCP servers",
-          "Prompt design",
-          "AI coding agents"
+          {
+            "en": "Prompt design",
+            "fr": "Conception de prompts",
+            "ar": "تصميم الأوامر",
+            "es": "Diseño de prompts",
+            "de": "Prompt-Design",
+            "it": "Progettazione di prompt"
+          },
+          {
+            "en": "AI coding agents",
+            "fr": "Agents de code IA",
+            "ar": "وكلاء البرمجة بالذكاء الاصطناعي",
+            "es": "Agentes de programación con IA",
+            "de": "KI-Coding-Agenten",
+            "it": "Agenti di coding AI"
+          }
         ]
       },
       {
@@ -325,7 +374,14 @@
           "Vitest",
           "Playwright",
           "Lighthouse",
-          "Accessibility audits"
+          {
+            "en": "Accessibility audits",
+            "fr": "Audits d’accessibilité",
+            "ar": "مراجعات إمكانية الوصول",
+            "es": "Auditorías de accesibilidad",
+            "de": "Barrierefreiheits-Audits",
+            "it": "Audit di accessibilità"
+          }
         ]
       },
       {
@@ -349,9 +405,30 @@
         "tools": [
           "Vercel",
           "Search Console",
-          "SEO in 42 languages",
-          "Analytics",
-          "Store listings"
+          {
+            "en": "Multilingual SEO",
+            "fr": "SEO multilingue",
+            "ar": "SEO متعدد اللغات",
+            "es": "SEO multilingüe",
+            "de": "Mehrsprachiges SEO",
+            "it": "SEO multilingue"
+          },
+          {
+            "en": "Analytics",
+            "fr": "Mesure d’audience",
+            "ar": "التحليلات",
+            "es": "Analítica",
+            "de": "Analytics",
+            "it": "Analytics"
+          },
+          {
+            "en": "Store listings",
+            "fr": "Fiches store",
+            "ar": "صفحات المتاجر",
+            "es": "Fichas de tienda",
+            "de": "Store-Einträge",
+            "it": "Schede store"
+          }
         ]
       }
     ]
@@ -427,12 +504,12 @@
           "it": "Sviluppo con Next.js e React, con autenticazione Supabase, funzioni edge e pagamenti."
         },
         {
-          "en": "Multilingual SEO at scale: one of my products runs in 42 languages.",
-          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 42 langues.",
-          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 42 لغة.",
-          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 42 idiomas.",
-          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 42 Sprachen.",
-          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 42 lingue."
+          "en": "Multilingual SEO at scale: one of my products runs in 20 languages.",
+          "fr": "SEO multilingue à grande échelle : un de mes produits tourne en 20 langues.",
+          "ar": "SEO متعدد اللغات على نطاق واسع: أحد منتجاتي يعمل بـ 20 لغة.",
+          "es": "SEO multilingüe a gran escala: uno de mis productos funciona en 20 idiomas.",
+          "de": "Mehrsprachiges SEO in großem Maßstab: Eines meiner Produkte läuft in 20 Sprachen.",
+          "it": "SEO multilingue su larga scala: uno dei miei prodotti è disponibile in 20 lingue."
         }
       ],
       "featured": true
@@ -474,7 +551,7 @@
         },
         {
           "en": "Chrome Web Store listing, screenshots, demo video and review preparation.",
-          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la revue.",
+          "fr": "Fiche Chrome Web Store, captures, vidéo de démo et préparation à la validation.",
           "ar": "صفحة Chrome Web Store ولقطات الشاشة وفيديو تجريبي والتحضير للمراجعة.",
           "es": "Ficha en la Chrome Web Store, capturas de pantalla, video de demostración y preparación para la revisión.",
           "de": "Chrome-Web-Store-Eintrag, Screenshots, Demovideo und Vorbereitung auf die Prüfung.",

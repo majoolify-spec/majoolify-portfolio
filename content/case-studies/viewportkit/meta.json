@@ -102,7 +102,14 @@
         "de": "Automatisierte Tests",
         "it": "Test automatici"
       },
-      "value": "781"
+      "value": {
+        "en": "1,400+",
+        "fr": "1 400+",
+        "ar": "+1,400",
+        "es": "Más de 1400",
+        "de": "1.400+",
+        "it": "1.400+"
+      }
     },
     {
       "label": {
@@ -125,6 +132,14 @@
   ],
   "highlights": [
     {
+      "en": "Share one review link: your client comments on the screenshots without an account.",
+      "fr": "Un seul lien de revue : votre client commente les captures sans créer de compte.",
+      "ar": "رابط مراجعة واحد: يعلّق عميلك على اللقطات دون إنشاء حساب.",
+      "es": "Un solo enlace de revisión: su cliente comenta las capturas sin crear una cuenta.",
+      "de": "Ein Review-Link: Ihr Kunde kommentiert die Screenshots ohne Konto.",
+      "it": "Un solo link di revisione: il cliente commenta gli screenshot senza account."
+    },
+    {
       "en": "Full-page captures at several device widths, in light and dark mode, in one run.",
       "fr": "Captures pleine page sur plusieurs largeurs d’écran, en mode clair et sombre, en une seule fois.",
       "ar": "لقطات كاملة للصفحة بعدة عروض أجهزة، في الوضعين الفاتح والداكن، في تشغيل واحد.",
@@ -141,12 +156,12 @@
       "it": "Confronta l'acquisizione precedente e l'ultima affiancate, con una sovrapposizione delle differenze."
     },
     {
-      "en": "Chrome extension that captures the current tab and saves it to your account.",
-      "fr": "Extension Chrome qui capture l’onglet actif et l’enregistre dans votre compte.",
-      "ar": "إضافة Chrome تلتقط التبويب الحالي وتحفظه في حسابك.",
-      "es": "Extensión de Chrome que captura la pestaña actual y la guarda en su cuenta.",
-      "de": "Chrome-Erweiterung, die den aktuellen Tab erfasst und in Ihrem Konto speichert.",
-      "it": "Estensione Chrome che cattura la scheda corrente e la salva nel tuo account."
+      "en": "Chrome extension that captures the current tab, with or without an account.",
+      "fr": "Extension Chrome qui capture l’onglet actif, avec ou sans compte.",
+      "ar": "إضافة Chrome تلتقط التبويب الحالي، بحساب أو بدونه.",
+      "es": "Extensión de Chrome que captura la pestaña actual, con o sin cuenta.",
+      "de": "Chrome-Erweiterung, die den aktuellen Tab erfasst, mit oder ohne Konto.",
+      "it": "Estensione Chrome che cattura la scheda corrente, con o senza account."
     },
     {
       "en": "Recurring captures, cropping, exports and an MCP integration for coding assistants.",

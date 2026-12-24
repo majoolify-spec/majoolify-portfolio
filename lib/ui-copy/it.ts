@@ -81,7 +81,7 @@ export const it: UiCopy = {
       },
       {
         title: "Dove viene inviato",
-        body: "Quando l'invio email è configurato, la richiesta viene recapitata a Majoolify via email tramite il provider di email transazionali configurato.",
+        body: "La richiesta viene inviata a Majoolify via email tramite Brevo. Il sito è ospitato da Vercel, che conserva per breve tempo i log tecnici.",
       },
       {
         title: "Conservazione e richieste",
@@ -92,7 +92,7 @@ export const it: UiCopy = {
     analyticsBody: [
       "Con il tuo consenso, Google Analytics imposta dei cookie per contare le visite e vedere quali pagine vengono lette. Non viene mai usato per la pubblicità e nulla viene caricato finché non scegli Consenti.",
       "Un contatore senza cookie (Umami) può registrare le visualizzazioni di pagina e gli invii del modulo di contatto senza identificarti. Resta disattivato se rifiuti qui sotto o se il tuo browser invia Global Privacy Control.",
-      "Ahrefs Web Analytics, senza cookie e aggregato, misura le visite senza cookie e senza identificarti.",
+      "Ahrefs Web Analytics fornisce conteggi aggregati delle visite, senza cookie e senza identificarti.",
     ],
   },
   caseStudy: {
@@ -110,6 +110,7 @@ export const it: UiCopy = {
     nextTitle: "Vuoi che realizzi qualcosa di simile?",
   },
   contactForm: {
+    emailShort: "Email",
     name: "Il tuo nome",
     email: "Indirizzo email",
     company: "Azienda o prodotto",

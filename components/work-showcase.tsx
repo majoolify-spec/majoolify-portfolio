@@ -58,6 +58,8 @@ export function WorkShowcase({ locale, caseStudies, copy, serviceNames = {}, sho
   const [activeFilter, setActiveFilter] = useState<string>(filters[0]?.key ?? "all");
   const deferredFilter = useDeferredValue(activeFilter);
   const isFiltering = deferredFilter !== activeFilter;
+  // The work page has only its h1 above the cards; the home page has a section h2.
+  const CardHeading = showFilters ? "h2" : "h3";
   const filteredStudies =
     deferredFilter === "all"
       ? caseStudies
@@ -133,16 +135,16 @@ export function WorkShowcase({ locale, caseStudies, copy, serviceNames = {}, sho
                 <p className="text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
                   {localizeText(study.clientLabel, locale)} · {study.year}
                 </p>
-                <h3 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-balance">
+                <CardHeading className="mt-3 text-2xl font-bold tracking-[-0.03em] text-balance">
                   <Link href={href} className="after:absolute after:inset-0 after:content-['']">
                     {localizeCopy(study.title, locale)}
                   </Link>
-                </h3>
+                </CardHeading>
                 <p className="mt-3 flex-1 text-pretty text-sm leading-7 text-[var(--muted)]">
                   {localizeCopy(study.summary, locale)}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {study.stack.slice(0, 4).map((item) => (
+                  {study.stack.slice(0, 4).map((entry) => localizeText(entry, locale)).map((item) => (
                     <span key={item} className="chip">
                       {item}
                     </span>

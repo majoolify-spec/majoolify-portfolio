@@ -6,7 +6,7 @@
   "nav": {
     "work": "Réalisations",
     "services": "Services",
-    "process": "Process",
+    "process": "Méthode",
     "about": "À propos",
     "contact": "Contact"
   },
@@ -23,10 +23,10 @@
       },
       {
         "value": "2",
-        "label": "extensions Chrome développées et packagées"
+        "label": "extensions Chrome publiées"
       },
       {
-        "value": "42",
+        "value": "20",
         "label": "langues prises en charge par Wishfora"
       },
       {
@@ -60,7 +60,7 @@
     "intro": "Des projets plus petits ou en pause, où j’ai exploré une idée sous forme de concept ou de prototype avant de décider quoi lancer."
   },
   "process": {
-    "eyebrow": "Process",
+    "eyebrow": "Méthode",
     "title": "Du brief au lancement en quatre étapes.",
     "intro": "Le même process que pour mes propres produits : vous voyez toujours un logiciel qui fonctionne, pas seulement des comptes rendus.",
     "steps": [

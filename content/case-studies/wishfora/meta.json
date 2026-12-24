@@ -90,7 +90,7 @@
         "de": "Sprachen",
         "it": "Lingue"
       },
-      "value": "42"
+      "value": "20"
     },
     {
       "label": {
@@ -131,12 +131,12 @@
   ],
   "highlights": [
     {
-      "en": "Envelope-opening invitation pages with wax seals, stationery and eight envelope styles.",
-      "fr": "Pages d’invitation qui s’ouvrent comme une enveloppe, avec sceaux de cire, papeterie et huit styles d’enveloppe.",
-      "ar": "صفحات دعوات تنفتح كظرف، بأختام شمع وقرطاسية وثمانية أنماط للأظرف.",
-      "es": "Páginas de invitación que se abren como un sobre, con sellos de cera, papelería y ocho estilos de sobre.",
-      "de": "Einladungsseiten, die sich wie ein Umschlag öffnen, mit Wachssiegeln, Papier und acht Umschlagstilen.",
-      "it": "Pagine d'invito con apertura della busta, sigilli di ceralacca, cartoleria e otto stili di busta."
+      "en": "Envelope-opening invitation pages with wax seals, stationery and more than 20 envelope styles.",
+      "fr": "Pages d’invitation qui s’ouvrent comme une enveloppe, avec sceaux de cire, papeterie et plus de 20 styles d’enveloppe.",
+      "ar": "صفحات دعوات تنفتح كظرف، بأختام شمع وقرطاسية وأكثر من 20 نمطًا للأظرف.",
+      "es": "Páginas de invitación que se abren como un sobre, con sellos de cera, papelería y más de 20 estilos de sobre.",
+      "de": "Einladungsseiten, die sich wie ein Umschlag öffnen, mit Wachssiegeln, Papier und mehr als 20 Umschlagstilen.",
+      "it": "Pagine d'invito con apertura della busta, sigilli di ceralacca, cartoleria e più di 20 stili di busta."
     },
     {
       "en": "Guests RSVP in the browser without an account; hosts get post-event photo albums.",
@@ -155,12 +155,12 @@
       "it": "App Android Expo che condivide logica di base, traduzioni e tema con la web app Next.js."
     },
     {
-      "en": "42 languages and more than a thousand localized public pages, checked by an automated contract test.",
-      "fr": "42 langues et plus d’un millier de pages publiques localisées, vérifiées par un test de contrat automatisé.",
-      "ar": "42 لغة وأكثر من ألف صفحة عامة مترجمة، يفحصها اختبار عقد آلي.",
-      "es": "42 idiomas y más de mil páginas públicas localizadas, verificadas por una prueba de contrato automatizada.",
-      "de": "42 Sprachen und mehr als tausend lokalisierte öffentliche Seiten, geprüft durch einen automatisierten Contract-Test.",
-      "it": "42 lingue e più di mille pagine pubbliche localizzate, verificate da un test di contratto automatico."
+      "en": "20 languages and more than a thousand localized public pages, checked by an automated contract test.",
+      "fr": "20 langues et plus d’un millier de pages publiques localisées, vérifiées par un test de contrat automatisé.",
+      "ar": "20 لغة وأكثر من ألف صفحة عامة مترجمة، تُفحص باختبار آلي.",
+      "es": "20 idiomas y más de mil páginas públicas localizadas, verificadas por una prueba de contrato automatizada.",
+      "de": "20 Sprachen und mehr als tausend lokalisierte öffentliche Seiten, geprüft durch einen automatisierten Contract-Test.",
+      "it": "20 lingue e più di mille pagine pubbliche localizzate, verificate da un test di contratto automatico."
     }
   ],
   "publicLinks": {

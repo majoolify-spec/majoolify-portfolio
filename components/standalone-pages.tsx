@@ -259,7 +259,7 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
                 <p className="text-sm font-semibold tracking-[0.12em] text-[var(--accent-strong)]">{study.year}</p>
                 <div className="min-w-0">
                   <h3 className="text-xl font-bold tracking-[-0.02em]">
-                    <Link href={`/${locale}/work/${study.slug}`} className="hover:text-[var(--accent-strong)]">
+                    <Link href={`/${locale}/work/${study.slug}`} className="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent-strong)]">
                       {localizeCopy(study.title, locale)}
                     </Link>
                   </h3>
@@ -308,7 +308,7 @@ export function AboutPage({ locale, site, home, caseStudies }: WorkIndexPageProp
           </div>
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#141414]"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#141414] transition hover:bg-white hover:text-[#141414]"
           >
             {home.hero.primaryCtaLabel}
             <ArrowRight className="h-4 w-4" aria-hidden />

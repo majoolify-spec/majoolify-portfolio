@@ -68,7 +68,7 @@ describe("case study and work index structured data", () => {
     expect(article?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(article?.author.name).toBe("Ahmed Majoul");
     expect(article?.inLanguage).toBe("de");
-    expect(product?.offers).toMatchObject({ price: "0", priceCurrency: "USD" });
+    expect(product?.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: "0", priceCurrency: "USD" });
     expect(product?.image).toContain("https://");
     expect(JSON.stringify(graph)).not.toMatch(/SoftwareApplication|aggregateRating|"review"/);
   });

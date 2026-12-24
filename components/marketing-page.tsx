@@ -297,16 +297,25 @@ export function MarketingPage({ locale, site, home, caseStudies }: MarketingPage
               <p className="mt-5 max-w-xl text-pretty leading-7 text-[var(--muted)]">{home.contact.intro}</p>
               <dl className="mt-8 grid gap-4 text-sm">
                 <div>
-                  <dt className="text-[var(--muted)]">Email</dt>
+                  <dt className="text-[var(--muted)]">{ui(locale).contactForm.emailShort}</dt>
                   <dd className="mt-1 text-lg font-semibold">
-                    <a href={`mailto:${site.contact.email}`} className="hover:text-[var(--accent-strong)]">
+                    <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center hover:text-[var(--accent-strong)]">
                       {site.contact.email}
                     </a>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[var(--muted)]">WhatsApp</dt>
-                  <dd className="mt-1 text-lg font-semibold">{site.contact.whatsapp}</dd>
+                  <dd className="mt-1 text-lg font-semibold">
+                    <a
+                      href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center hover:text-[var(--accent-strong)]"
+                    >
+                      {site.contact.whatsapp}
+                    </a>
+                  </dd>
                 </div>
               </dl>
               <div className="mt-8 space-y-2 text-sm leading-6 text-[var(--muted)]">
@@ -392,7 +401,7 @@ function ShippedProduct({
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-1.5">
-          {study.stack.map((item) => (
+          {study.stack.map((entry) => localizeText(entry, locale)).map((item) => (
             <span key={item} className="chip">
               {item}
             </span>
